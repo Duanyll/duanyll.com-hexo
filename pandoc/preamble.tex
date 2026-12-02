@@ -1,0 +1,24 @@
+% PDF 输出用的导言区，由 utils/make-pdf.js 传给 pandoc。
+\usepackage{ctex}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=newest}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable}
+\usepackage{caption} % 盒子里的图用 \captionof 加图注
+
+% 提示框和折叠，对应 pandoc/filters/callout.lua 输出的 callout-类型
+\tcbset{
+  callout/.style={
+    breakable,
+    colback=#1!4!white,
+    colframe=#1!60!black,
+    fonttitle=\bfseries,
+    boxrule=0.5pt,
+    arc=2mm,
+  },
+  callout-note/.style={callout=blue},
+  callout-tip/.style={callout=green},
+  callout-warning/.style={callout=orange},
+  callout-danger/.style={callout=red},
+}
