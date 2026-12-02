@@ -90,6 +90,7 @@ $$
 - 证明是一致连续, 可通过放缩找到 Lipschitz 连续的系数 $M$
 - 在 $[0,+\infty)$ 一致连续 $\implies\exist A,B,|f(x)|\leq Ax+B$
 - 利用极限相关证明的常见技巧, $|a-b|\leq|a-c|+|c-b|\leq2\epsilon$
+
 :::
 
 ## 闭区间上连续函数的性质

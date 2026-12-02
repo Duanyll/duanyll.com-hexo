@@ -56,9 +56,11 @@ function migrateBody(lines) {
     out.push(line);
     skipBlank = true;
   };
-  // 块的结尾：去掉正文末尾的空行，后面补一个空行
+  // 块的结尾：去掉正文末尾的空行，后面补一个空行。
+  // 正文以列表或引用结尾时，结尾的 ::: 前面要留一个空行，否则 prettier 会把它并进列表项里
   const close = () => {
     while (out.length && out[out.length - 1].trim() === "") out.pop();
+    if (out.length && /^\s*([-*+]|\d+[.)])\s|^\s*>|^\s{2,}\S/.test(out[out.length - 1])) out.push("");
     out.push(":::");
     needBlank = true;
   };

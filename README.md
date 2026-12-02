@@ -29,7 +29,7 @@ https://github.com/duanyll/duanyll.com-hexo
 
 ### Callouts and Folds
 
-Fenced divs named `note`, `tip`, `warning` or `danger` become callouts. A first paragraph that is entirely bold is the title. `fold` (collapsed) and `fold-open` (expanded) become `<details>`, with the first paragraph as the summary. The two can be combined as `::: {.fold .warning}`. A blank line is required before the opening `:::`.
+Fenced divs named `note`, `tip`, `warning` or `danger` become callouts. A first paragraph that is entirely bold is the title. `fold` (collapsed) and `fold-open` (expanded) become `<details>`, with the first paragraph as the summary. The two can be combined as `::: {.fold .warning}`. A blank line is required before the opening `:::`, and before the closing `:::` when the body ends with a list or a quote (otherwise Prettier folds the fence into the last item). The build warns about any `:::` that ends up as plain text.
 
 ```markdown
 ::: warning
