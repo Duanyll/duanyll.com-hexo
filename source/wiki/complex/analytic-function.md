@@ -204,7 +204,8 @@ $$
 > u_r=\frac{1}{r}v_\theta,v_r=-\frac{1}{r}u_\theta
 > $$
 
-{% folding open:true 说明 %}
+::: fold-open
+说明
 
 $f(z)$ 在区域 $D$ 内解析, 以下条件彼此等价
 
@@ -215,8 +216,7 @@ $f(z)$ 在区域 $D$ 内解析, 以下条件彼此等价
 - $\re(f(z))$ 是常数函数
 - $\im(f(z))$ 是常数函数
 - $\arg(f(z))$ 是常数函数
-
-{% endfolding %}
+:::
 
 ## 初等解析函数
 
@@ -450,7 +450,8 @@ $$
 3. $n$ 不能整除 $N\iff\infty$ 是支点
 4. $n$ 能整除 $\alpha_1,\alpha_2,\cdots\alpha_m$ 中若干个之和, 则对应的几个可以连接成割线抱成团, 变点在抱团内部简单闭曲线转一整周后函数值不变. 抱团可以不止一个, 不能抱团的点 $a_i$ 和 $\infty$ 连接成割线.
 
-{% folding open:true 说明 %}
+::: fold-open
+说明
 
 由单值解析分支上一点的初值 $f(z_1)$ 计算另一点的终值 $f(z_2)$: 先计算沿曲线不通过支割线到达终点的辐角连续改变量 $\Delta_C\arg f(z)$, 再计算终值
 
@@ -459,8 +460,7 @@ f(z_2)=|f(z_2)|e^{i\Delta_C\arg f(z)}\cdot e^{i\arg f(z_1)}
 $$
 
 ![还是要看例题才明白](https://img.duanyll.com/img/20230226232820.png)
-
-{% endfolding %}
+:::
 
 ### 反三角函数
 

@@ -8,7 +8,7 @@ source: http://codeforces.com/problemset/problem/273/D
 author: duanyll
 ---
 
-{% link http://codeforces.com/problemset/problem/273/D desc:true %}
+http://codeforces.com/problemset/problem/273/D
 
 ## 题意
 

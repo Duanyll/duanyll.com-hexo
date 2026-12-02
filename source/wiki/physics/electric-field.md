@@ -242,7 +242,7 @@ $$
 ![Uniformly charged rod](https://img.duanyll.com/img/20230214160240.png)
 
 $$
-V_a=\frac{\lambda}{4\pi\varepsilon_0}\ln\frac{d+L}{d}\\
+V_a=\frac{\lambda}{4\pi\varepsilon_0}\ln\frac{d+L}{d}
 $$
 
 ![Uniformly charged ring](https://img.duanyll.com/img/20230214160440.png)

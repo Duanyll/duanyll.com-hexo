@@ -9,7 +9,7 @@ author: duanyll
 source: https://www.luogu.org/problemnew/show/CF615D
 ---
 
-{% link https://www.luogu.org/problemnew/show/CF615D desc:true %}
+https://www.luogu.org/problemnew/show/CF615D
 
 > 垃圾JSON！！！有空去把`/posts.json`改成`/posts.xml`，JSON的转义符太恶心了。以上是吐槽。
 
@@ -21,7 +21,7 @@ source: https://www.luogu.org/problemnew/show/CF615D
 
 首先肯定要~~对n质因数分解~~已经分好了，只用把相同的因子合并一下指数，记做`tim[i]`，表示第i个质因子的次数。
 
-我们单独考虑每个质因子对答案的贡献，则答案是$\prod p_i^k_i$，$k_i$即因数$p_i$在所有因子里的出现次数，显然
+我们单独考虑每个质因子对答案的贡献，则答案是$\prod p_i^{k_i}$，$k_i$即因数$p_i$在所有因子里的出现次数，显然
 
 $$
 k_i = (tim_1 + 1)(tim_2 + 1) \cdots (tim_{i-1}+1)(tim_{i+1}+1) \cdots (tim_n+1) \times \sum_{j=1}^tim_i j

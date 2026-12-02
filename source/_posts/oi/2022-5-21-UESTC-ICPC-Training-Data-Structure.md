@@ -8,7 +8,7 @@ tags:
 source: http://acm-uestc-edu-cn-s.vpn.uestc.edu.cn:8118/contest/171/summary
 ---
 
-{% link http://acm-uestc-edu-cn-s.vpn.uestc.edu.cn:8118/contest/171/summary desc:true %}
+http://acm-uestc-edu-cn-s.vpn.uestc.edu.cn:8118/contest/171/summary
 
 ## A
 

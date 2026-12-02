@@ -18,7 +18,7 @@ tags:
 
 需要在交换机上启用 RoCEv2 相关特性。请参阅官方文档
 
-{% link https://enterprise-support.nvidia.com/s/article/recommended-network-configuration-examples-for-roce-deployment %}
+https://enterprise-support.nvidia.com/s/article/recommended-network-configuration-examples-for-roce-deployment
 
 自从 Onyx OS `3.8.2008` 版本起，交换机自带了 `roce` 命令，可以一键启用 RoCEv2 特性。使用 SSH 或 Console 登陆交换机命令行，执行以下命令：
 
@@ -402,7 +402,8 @@ ip link set dev mce0 up
 
 再次运行 `show_gids`，应该就能看到 IPv4 地址的行了。
 
-{% box Systemd 服务依赖顺序问题的解决思路 %}
+::: note
+**Systemd 服务依赖顺序问题的解决思路**
 
 systemd 的服务依赖顺序有时会比较难以控制，尤其是当服务的启动时机依赖于硬件状态（如网卡 link up）时。解决这个问题的一种思路是创建一个自定义的 systemd 服务单元，专门在启动阶段的最后重新把网卡 `link down` 然后 `link up`. 创建 `/etc/systemd/system/fix-roce-networkmanager.service` 文件，写入以下内容：
 
@@ -430,8 +431,7 @@ WantedBy=multi-user.target
 systemctl daemon-reload
 systemctl enable fix-roce-networkmanager.service
 ```
-
-{% endbox %}
+:::
 
 接下来可以运行 `ib_write_bw` 来测个速。在一边运行
 

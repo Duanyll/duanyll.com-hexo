@@ -11,7 +11,8 @@ order: 702
 
 ### 分布函数弱收敛
 
-{% folding open:true 说明 %}
+::: fold-open
+说明
 
 希望随机变量序列 $\xi_1,\xi_2,\cdots$ 的分布函数收敛到 $\xi$ 的分布函数. 对于分布
 
@@ -29,8 +30,7 @@ F(x)=\begin{cases}
 $$
 
 而 $\lim_{n\to\infty}F_n(0)=0\neq F(0)$. 则不应将依分布函数收敛定义为逐点收敛. 应当去除不连续点.
-
-{% endfolding %}
+:::
 
 **定义** 对于分布函数列 $\{F_n(x)\}$ 如果存在非降函数 $F(x)$ 使得
 
@@ -187,7 +187,8 @@ $$
 
 **独立**, **期望存在**, **方差一致有界**的随机变量序列服从弱大数定律.
 
-{% folding open:true 说明 %}
+::: fold-open
+说明
 
 $$
 \begin{aligned}
@@ -203,8 +204,7 @@ $$
 $$
 \lim_{n\to\infty}P\left\{\left|\frac{1}{n}\sum_{k=1}^n\xi_k-\frac{1}{n}\sum_{k=1}^nE(\xi_k)\right|<\epsilon\right\}=1
 $$
-
-{% endfolding %}
+:::
 
 ### 泊松大数定律
 

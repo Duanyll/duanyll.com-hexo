@@ -8,9 +8,9 @@ hidden: true
 
 ## Flow-GRPO
 
-{% link https://arxiv.org/abs/2505.05470 %}
+https://arxiv.org/abs/2505.05470
 
-{% link https://github.com/yifan123/flow_grpo %}
+https://github.com/yifan123/flow_grpo
 
 1. 载入 DiT 模型和文本编码器，VAE 等，冻结参数。LoRA 微调则载入 LoRA Adapter。
    - Trick: 前 20x8 次更新使用 EMA，$\lambda = 0.9$

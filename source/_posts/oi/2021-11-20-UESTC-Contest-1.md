@@ -7,7 +7,7 @@ tags:
 source: https://acm.uestc.edu.cn/contest/151/summary
 ---
 
-{% link https://acm.uestc.edu.cn/contest/151/summary desc:true %}
+https://acm.uestc.edu.cn/contest/151/summary
 
 ## A. 双十一
 

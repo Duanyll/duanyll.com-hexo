@@ -251,7 +251,8 @@ $$
 C_i=\left\{z\in\mathbb{C}:|z-a_{ii}|\leq\sum_{j=1,j\neq i}^n|a_{ij}|\right\}(1\leq i\leq n)
 $$
 
-{% folding open:true 说明 %}
+::: fold-open
+说明
 
 $$
 Ax=\lambda x
@@ -270,8 +271,7 @@ $$
 $$
 |\lambda-a_{ii}|\leq\sum_{j=1,j\neq i}^na_{ij}\frac{|x_j|}{|x_i|}
 $$
-
-{% endfolding %}
+:::
 
 圆心是对角线元素, 半径是每一行的和. $A^\top$ 特征值与 $A$ 相同, 对于列也有
 

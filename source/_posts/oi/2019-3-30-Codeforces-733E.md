@@ -8,7 +8,7 @@ author: duanyll
 source: https://www.luogu.org/problemnew/show/CF733E
 ---
 
-{% link https://www.luogu.org/problemnew/show/CF733E desc:true %}
+https://www.luogu.org/problemnew/show/CF733E
 
 ## 题意
 

@@ -8,7 +8,7 @@ author: duanyll
 source: https://www.luogu.org/problemnew/show/CF696A
 ---
 
-{% link https://www.luogu.org/problemnew/show/CF696A desc:true %}
+https://www.luogu.org/problemnew/show/CF696A
 
 > 我打赌这道题如果`n=1e5`，绝对八成的人都会打树剖
 

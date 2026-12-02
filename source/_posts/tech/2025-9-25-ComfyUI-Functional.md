@@ -20,11 +20,11 @@ cover: https://img.duanyll.com/img/f60c2562.png
 
 函数可以有多个参数，但只能有一个返回值。定义具有多个输入参数的函数时，给 `Function Parameter` 增加编号来区分不同的参数。
 
-{% box 提示 %}
+::: tip
+**提示**
 
 函数只能有一个返回值的限制是因为在 ComfyUI 的 Python 代码中很难声明输出数量可变的节点。如果你需要返回多个值，可以把它们打包成一个 `LIST`。
-
-{% endbox %}
+:::
 
 ![定义 x + y 函数](https://img.duanyll.com/img/e0222031.png)
 
@@ -32,27 +32,27 @@ cover: https://img.duanyll.com/img/f60c2562.png
 
 ![Inpaint 函数](https://img.duanyll.com/img/472052a6.png)
 
-{% box 提示 %}
+::: tip
+**提示**
 
 可以在函数里使用不依赖于 `Function Parameter` 的节点，这些节点只会在函数定义时执行一次，并在函数调用时复用它们的输出。这样就可以在函数里使用加载的模型，或者固定的文本 Condition 等，就像在普通工作流中使用它们一样。
+:::
 
-{% endbox %}
-
-{% box 提示 %}
+::: tip
+**提示**
 
 可以双击修改 `Function Parameter` 节点的标题，备注参数的含义。
-
-{% endbox %}
+:::
 
 ## 调用函数
 
 定义函数后函数不会立刻运行，`Function End` 节点的输出是一个函数对象，需要使用 `Call Function` 节点来调用它。
 
-{% box 提示 %}
+::: tip
+**提示**
 
 如果立刻运行上面例子里的工作流，就会产生一个 "Prompt has no outputs" 错误。
-
-{% endbox %}
+:::
 
 将 `Function End` 节点的输出连接到 `Call Function` 节点的 `Function` 输入端口，然后依次连接参数，就可以从 `Call Function` 节点的输出端口获得函数的返回值。
 
@@ -70,7 +70,8 @@ cover: https://img.duanyll.com/img/f60c2562.png
 
 ![在函数中调用其他函数](https://img.duanyll.com/img/e24a5f02.png)
 
-{% folding 高级技巧：递归函数 %}
+::: fold
+高级技巧：递归函数
 
 甚至可以实现递归的函数调用！只需要把函数对象本身作为参数传入 `Call Function` 节点即可。下面的例子定义了这个函数：
 
@@ -86,8 +87,7 @@ $$
 计算 $f(3)$ 的结果是 7.
 
 使用递归函数时，要非常小心地设置终止条件，以免造成无限递归。尽管递归函数结合 `if/else` 节点就可以实现图灵完备的计算，使用下面介绍的高阶函数来实现循环通常会更简单、更安全。
-
-{% endfolding %}
+:::
 
 ## 使用高阶函数
 
@@ -95,13 +95,13 @@ $$
 
 高阶函数是指以函数作为输入或输出的函数。ComfyUI-Functional 提供了几个常用的高阶函数节点，能让你更方便地实现循环等复杂控制结构。
 
-{% box 重要提示 color:yellow %}
+::: warning
+**重要提示**
 
 使用本节点包的函数处理数组时，请务必使用 [Basic Data Handling](https://github.com/StableLlama/ComfyUI-basic_data_handling) 节点包提供的 `LIST` 数据类型来传递列表，而**不要使用 ComfyUI 自带的 Data List 功能**！
 
 将 Data List 作为函数的参数和返回值会导致不可预期的错误或卡顿，且由于 ComfyUI 的限制，目前暂时无法检测到这种错误。你可以使用 [Basic Data Handling](https://github.com/StableLlama/ComfyUI-basic_data_handling) 节点包的 `convert to Data List` 和 `convert to LIST` 节点在 `LIST` 和 Data List 之间转换。
-
-{% endbox %}
+:::
 
 ![Map 高阶函数](https://img.duanyll.com/img/1459c201.png)
 
@@ -120,13 +120,14 @@ $$
 
 结合高阶函数，在工作流中实现流程控制非常容易。
 
-{% box 提示 %}
+::: tip
+**提示**
 
 需要在循环体中对多个变量应用迭代？请考虑将多个变量打包成一个 `LIST`，然后在循环体中使用 `LIST` 的解包功能来访问各个变量。
+:::
 
-{% endbox %}
-
-{% folding 实现更多的高阶函数 %}
+::: fold
+实现更多的高阶函数
 
 编写一点 Python 代码以实现更多高阶函数非常容易！ComfyUI-Functional 节点包使用 Python 协程来实现多次函数调用。请看 `NestWhile` 节点的实现：
 
@@ -159,8 +160,7 @@ class NestWhile(CoroutineNodeBase):
 ```
 
 `NestWhile` 节点继承自 `CoroutineNodeBase`，并实现了 `run_coroutine` 方法。这个方法是一个 Python 协程，使用 `yield` 语句来多次调用传入的函数。
-
-{% endfolding %}
+:::
 
 ## 利用副作用
 
@@ -170,11 +170,11 @@ class NestWhile(CoroutineNodeBase):
 
 ![使用 Sow 和 Reap 在循环中收集数据](https://img.duanyll.com/img/f60c2562.png)
 
-{% box 提示 %}
+::: tip
+**提示**
 
 为了保证在反复运行同一个工作流时得到完整的结果，运行带有副作用的工作流时，将会按需要禁用 ComfyUI 的缓存功能，这意味着可能会进行重复的计算，从而增加运行时间。
-
-{% endbox %}
+:::
 
 对于带有副作用的节点来说，节点之间执行的先后顺序会影响结果。为了控制执行顺序，本节点包提供的有副作用的节点都具有一个 `signal` 输入端口和对应的输出端口，节点会原封不动地传递这个值。为了确保副作用节点在某个节点之后执行，将这个节点的输出连接到副作用节点的 `signal` 输入端口；为了使副作用节点在某个节点之前执行，将 `signal` 串联到这个节点的输入连接上。
 
@@ -188,10 +188,10 @@ class NestWhile(CoroutineNodeBase):
 
 如果函数运行太快，导致结果一闪而过，可以在 `Inspect` 节点前面或后面增加一个 `Sleep` 节点来延长观察时间。
 
-{% box 提示 %}
+::: tip
+**提示**
 
 `Inspect` 节点实际的行为是只有它的输出 `signal` 被依赖时，才触发 `value` 绑定的输出节点。因此在使用时确保它的 `signal` 在恰当的位置被连接。
 
 即使不在函数体中，`Inspect` 节点也非常有用。在 If/Else 的分支中，使用 `Inspect` 节点可以防止强制对某个分支求值，只有在分支被选中时才会更新结果。
-
-{% endbox %}
+:::

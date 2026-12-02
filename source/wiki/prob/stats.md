@@ -157,7 +157,8 @@ $$
    是总体方差 $\sigma^2$ 的无偏估计量
 4. 已知总体均值 $\mu$, $\frac{1}{n}\sum_{i=1}^n(\xi_i-\mu)^2$ 是总体方差 $\sigma^2$ 的无偏估计量
 
-{% folding open:true 说明 %}
+::: fold-open
+说明
 
 样本方差 $S^2$ 是总体方差 $\sigma^2$ 的有偏估计量
 
@@ -172,8 +173,7 @@ $$
     E(S^2)&=\frac{n-1}{n}\sigma^2
 \end{aligned}
 $$
-
-{% endfolding %}
+:::
 
 #### 有效性
 

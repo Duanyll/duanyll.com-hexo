@@ -128,7 +128,8 @@ $$
 
 ![Chebyshev 多项式是区间上值域最小的首一多项式](https://img.duanyll.com/img/20230618171446.png)
 
-{% folding open:true 说明 %}
+::: fold-open
+说明
 
 ![](https://img.duanyll.com/img/20230618171659.png)
 
@@ -139,8 +140,7 @@ q(x)=\tilde{P}(x)-2^{1-n}T_n(x)
 $$
 
 是 $n-1$ 次多项式且有 $n$ 个零点, 则恒为零, $\tilde{P}(x)=2^{1-n}T_n(x)$
-
-{% endfolding %}
+:::
 
 在标准区间 $[-1,1]$ 上选取 Chebyshev 多项式的根作为插值结点, 误差满足
 

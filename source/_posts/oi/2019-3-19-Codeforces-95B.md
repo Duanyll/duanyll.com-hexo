@@ -9,7 +9,7 @@ author: duanyll
 source: https://www.luogu.org/problemnew/show/CF95B
 ---
 
-{% link https://www.luogu.org/problemnew/show/CF95B desc:true %}
+https://www.luogu.org/problemnew/show/CF95B
 
 其实代码用不着这么多goto，不过写着方便~
 

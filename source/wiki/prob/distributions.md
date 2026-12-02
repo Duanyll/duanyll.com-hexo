@@ -412,7 +412,8 @@ $$
 
   ![](https://img.duanyll.com/img/20230624181803.png)
 
-{% folding open:true 说明 %}
+::: fold-open
+说明
 
 ## 抽样分布定理
 
@@ -446,5 +447,4 @@ $$
   $$
   S_w=\sqrt{\frac{n_1S_1^2+n_2S_2^2}{n_1+n_2-2}}
   $$
-
-{% endfolding %}
+:::

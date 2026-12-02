@@ -79,7 +79,8 @@ $$
 f(x)+\epsilon g(x)=0\implies x=r+\Delta r
 $$
 
-{% folding open:true 说明 %}
+::: fold-open
+说明
 
 $$
 f(r+\Delta r)+\epsilon g(r+\Delta r)=0
@@ -94,8 +95,7 @@ $$
 $$
 (\Delta r)(f'(r)+\epsilon g'(r))\approx-f(r)-\epsilon g(r)=\epsilon g(r)
 $$
-
-{% endfolding %}
+:::
 
 得到**根的敏感公式**:
 

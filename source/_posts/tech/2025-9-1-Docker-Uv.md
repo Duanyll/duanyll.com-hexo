@@ -197,7 +197,7 @@ HUGGINGFACE_MIRROR=https://hf-mirror.com
 
 我写了一个 `setup_env.sh` 脚本，放入工作区目录后运行可自动生成 `.env` 文件。
 
-{% link https://github.com/Duanyll/torch-devcontainer/blob/main/setup_env.sh %}
+https://github.com/Duanyll/torch-devcontainer/blob/main/setup_env.sh
 
 有了 `docker-compose.yml` 和 `.env` 文件记录启动容器的参数，启动容器的命令就很简洁：
 
@@ -325,7 +325,8 @@ uv add torch torchvision
 uv add -r requirements.txt
 ```
 
-{% box 特殊包的安装方式 %}
+::: note
+**特殊包的安装方式**
 
 uv 支持在 `pyproject.toml` 中声明特殊包的安装方式，以便在其他地方以相同的方式安装。
 
@@ -366,8 +367,7 @@ flash-attn = [
 ```sh
 uv add flash-attn
 ```
-
-{% endbox %}
+:::
 
 ### 使用 venv
 

@@ -39,7 +39,7 @@ tags:
 
 由于 CUDA 的编译器和调试器都依赖于 MSVC，所以我们直接安装一个完整的 Visual Studio 来减少麻烦。
 
-{% link https://visualstudio.microsoft.com/zh-hans/downloads/ %}
+https://visualstudio.microsoft.com/zh-hans/downloads/
 
 下载 Visual Studio Community 2022，安装时选择 C++ 工作负载。安装过程略，只需要一直点下一步。
 
@@ -51,7 +51,7 @@ tags:
 
 安装完 Visual Studio 之后，按提示重启电脑。随后下载并安装 CUDA Toolkit。
 
-{% link https://developer.nvidia.com/cuda-downloads?target_os=Windows&target_arch=x86_64&target_version=10&target_type=exe_local %}
+https://developer.nvidia.com/cuda-downloads?target_os=Windows&target_arch=x86_64&target_version=10&target_type=exe_local
 
 ![直接安装你看到的最新版本，无论你想用的深度学习库要求使用哪个版本的 CUDA](https://img.duanyll.com/img/20240630231108.png)
 
@@ -69,7 +69,7 @@ tags:
 
 如果找不到 `wsl` 命令说明需要手动安装 WSL2。参考官方教程：
 
-{% link https://learn.microsoft.com/en-us/windows/wsl/install-manual %}
+https://learn.microsoft.com/en-us/windows/wsl/install-manual
 
 对于有 `wsl` 命令的用户，直接运行 `wsl --install` 即可。安装中会多次请求 UAC 权限，确保有 [好的网络连接](#step-1---访问互联网)。
 
@@ -106,7 +106,8 @@ sudo sed -i 's/security.ubuntu.com/mirrors.ustc.edu.cn/g' /etc/apt/sources.list
 sudo apt update
 ```
 
-{% box 注意 %}
+::: warning
+**注意**
 
 为了使用 Docker 的 apt 源，还需要设置 apt 代理, 或者也可以按下文的方式使用 apt 国内镜像：
 
@@ -115,28 +116,27 @@ echo "Acquire::http::Proxy \"http://$(hostname).local:7890\";" | sudo tee /etc/a
 echo "Acquire::https::Proxy \"http://$(hostname).local:7890\";" | sudo tee -a /etc/apt/apt.conf.d/99proxy
 sudo apt update
 ```
-
-{% endbox %}
+:::
 
 ## Step 5 - 在 WSL 中安装 CUDA
 
 无论最后需要用什么版本的 CUDA，都在 WSL 中安装最新版的 CUDA Toolkit。
 
-{% link https://developer.nvidia.com/cuda-downloads?target_os=Linux&target_arch=x86_64&Distribution=WSL-Ubuntu&target_version=2.0&target_type=deb_network %}
+https://developer.nvidia.com/cuda-downloads?target_os=Linux&target_arch=x86_64&Distribution=WSL-Ubuntu&target_version=2.0&target_type=deb_network
 
-{% box 注意 color:yellow %}
+::: warning
+**注意**
 
 在官网给出的三种安装方式中, 最推荐使用 `deb (network)` 的方式安装 CUDA Toolkit, 这样符合一般使用 APT 的操作习惯, 在需要升级 CUDA 版本时最为方便, 其他两种方式都非常容易把 APT 搞爆炸. 目前英伟达的国内 CDN 已经正常使用, 使用官网的下载源会自动重定向到 `nvidia.cn` 域名, 速度很快.
+:::
 
-{% endbox %}
-
-{% box 警告：为什么你的显卡驱动在 apt upgrade 之后就挂了？ color:red %}
+::: danger
+**警告：为什么你的显卡驱动在 apt upgrade 之后就挂了？**
 
 因为你使用了 **runfile (local)** 的方式安装了 nvidia 驱动，这是 **完全不推荐** 的做法。runfile **不会** 向 APT 注册它添加的内核模块和库文件，当 apt 尝试升级内核或其他依赖库时，就不会自动重新编译和安装这些模块和库文件，导致重启后系统无法正常工作。请务必使用 APT 安装 NVIDIA 驱动。至少也要使用 `deb (local)` 的方式安装 CUDA Toolkit，这样才能确保 APT 能正确管理 NVIDIA 驱动和 CUDA 相关的库文件。**当然，最好的方法是使用 `deb (network)`。**
 
 `apt upgrade` 和高版本的 CUDA Toolkit 和 nvidia 驱动没那么多毛病，升级后出现错误多半因为之前安装的驱动的方法不对。
-
-{% endbox %}
+:::
 
 ```bash
 wget https://developer.download.nvidia.com/compute/cuda/repos/wsl-ubuntu/x86_64/cuda-keyring_1.1-1_all.deb
@@ -157,7 +157,8 @@ sudo apt-get -y install cuda-toolkit-12-9
 sudo apt-get remove --purge '^cuda.*' 'nvidia-.*' 'libnvidia-.*'
 ```
 
-{% box 注意 %}
+::: warning
+**注意**
 
 在 WSL 中只需安装 CUDA Toolkit, 不需要安装 NVIDIA 驱动. 在一般 Debian 裸机上还需安装 NVIDIA 驱动.
 
@@ -174,8 +175,7 @@ sudo apt-get install -y datacenter-gpu-manager nvidia-fabricmanager
 ```
 
 否则可能出现 nvidia-smi 正常但 PyTorch 报错 `system not yet initialized` 的问题。
-
-{% endbox %}
+:::
 
 ![](https://img.duanyll.com/img/20240701001112.png)
 
@@ -187,7 +187,7 @@ sudo apt-get install -y datacenter-gpu-manager nvidia-fabricmanager
 
 不要使用 Docker Desktop，它有太多的 Bug。我们直接在 WSL 中安装 Docker。
 
-{% link https://docs.docker.com/engine/install/ubuntu/ %}
+https://docs.docker.com/engine/install/ubuntu/
 
 粘到 WSL 里运行（已加入代理设置）：
 
@@ -209,7 +209,8 @@ sudo apt-get update
 sudo apt-get install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
 ```
 
-{% box 说明 %}
+::: note
+**说明**
 
 也可以考虑使用国内 Docker APT 镜像源, 例如北外镜像. 仍然需要按照上面五行命令从 Docker 官网获得 GPG 密钥。
 
@@ -219,8 +220,7 @@ echo \
   "$(. /etc/os-release && echo "$VERSION_CODENAME")" stable" | \
   tee /etc/apt/sources.list.d/docker.list > /dev/null
 ```
-
-{% endbox %}
+:::
 
 随后在 Docker Daemon 的 Systemd 单元文件中配置代理环境变量
 
@@ -263,7 +263,7 @@ echo "{\"proxies\":{\"default\":{\"httpProxy\":\"http://$(hostname):7890\",\"htt
 
 在 WSL 中可以直接安装 Ubuntu 版本的 NVIDIA Container Toolkit。
 
-{% link https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html#installing-on-ubuntu-and-debian %}
+https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html#installing-on-ubuntu-and-debian
 
 ```bash
 curl -fsSL https://nvidia.github.io/libnvidia-container/gpgkey | sudo gpg --dearmor -o /usr/share/keyrings/nvidia-container-toolkit-keyring.gpg \

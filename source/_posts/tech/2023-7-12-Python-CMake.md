@@ -17,15 +17,16 @@ tags:
 
 ## 使用原生 Python.h 与 numpy.h
 
-{% link https://github.com/src-d/kmcuda/blob/master/src/CMakeLists.txt %}
+https://github.com/src-d/kmcuda/blob/master/src/CMakeLists.txt
 
 [kmcuda](https://github.com/src-d/kmcuda) 项目通过原生的 Python 和 Numpy 头文件实现了从 Python 调用 C++ 库, 并通过 Numpy ndarray 传递数据, 通过手动在 CMake 文件中配置 CUDA 相关静态链接库来使用 CUDA 加速计算. 原仓库的 `CMakeLists.txt` 文件无法在 Windows 上正常使用, 其 CUDA 命令行参数和 macOS 上的 Workaround 也很可能过时.
 
-{% link https://github.com/Duanyll/kmcuda/blob/windows-build/src/CMakeLists.txt %}
+https://github.com/Duanyll/kmcuda/blob/windows-build/src/CMakeLists.txt
 
 这个分支的 `CMakeLists.txt` 文件能在 Windows 上工作.
 
-{% folding 完整 CMakeLists.txt %}
+::: fold
+完整 CMakeLists.txt
 
 ```cmake
 cmake_minimum_required(VERSION 3.16 FATAL_ERROR)
@@ -93,8 +94,7 @@ if (SUFFIX)
   set_target_properties(KMCUDA PROPERTIES SUFFIX ${SUFFIX})
 endif()
 ```
-
-{% endfolding %}
+:::
 
 ### 使用正确的 Conda 环境
 
@@ -140,11 +140,12 @@ find_package(PythonLibs 3 REQUIRED)
 
 ## 使用 SWIG 和 Numpy.i
 
-{% link https://www.swig.org/ %}
+https://www.swig.org/
 
 SWIG 用于生成 C++ 的 Python 接口, 能生成将 C++ 类和 STL 容器翻译为 Python 类和容器的胶水代码. [这个仓库](https://github.com/hijkzzz/alpha-zero-gomoku/blob/master/CMakeLists.txt) 实现了通过 SWIG, 在 Python 代码中操作 C++ 类并传递 Numpy 数组. 也实现了在 C++ 代码中链接并调用 PyTorch 实现 CUDA 加速. 然而, 这个配置文件没有实现直接向 C++ 代码传递 PyTorch Tensor.
 
-{% folding 完整 CMakeLists.txt %}
+::: fold
+完整 CMakeLists.txt
 
 ```cmake
 cmake_minimum_required(VERSION 3.14.0)
@@ -251,8 +252,7 @@ if(UNIT_TEST)
     target_link_libraries(mcts_test test_lib)
 endif()
 ```
-
-{% endfolding %}
+:::
 
 ### 编写 SWIG 接口
 
@@ -264,7 +264,7 @@ pip install swig
 
 SWIG 将 `.i` 文件展开成胶水 C++ 代码.
 
-{% link https://github.com/Duanyll/alpha-zero-gomoku/blob/b05f3327f28e8e0b1a4088536aae23d5c66d54d4/src/libzerogomoku.i %}
+https://github.com/Duanyll/alpha-zero-gomoku/blob/b05f3327f28e8e0b1a4088536aae23d5c66d54d4/src/libzerogomoku.i
 
 ```swig
 %module(threads="1") libzerogomoku
@@ -302,7 +302,7 @@ namespace std {
 
 ### 为 SWIG 接口添加 Numpy 支持
 
-{% link https://numpy.org/doc/stable/reference/swig.interface-file.html %}
+https://numpy.org/doc/stable/reference/swig.interface-file.html
 
 Numpy 提供对 SWIG 的支持, 可以不在 C 代码中引用 Numpy 的头文件, 而是让 SWIG 把 Numpy 数组对象转换成特定的 C 函数原型 (参数中包含指向数据的裸指针和数组长度). 需要在 SWIG 接口文件中引入 `numpy.i` 并选择需要转换的原型
 
@@ -394,7 +394,8 @@ message(STATUS "Python_LIBRARIES: ${Python_LIBRARIES}")
 
 很遗憾, PyTorch 的 C++ 接口的 API 文档十分简略. 将就着猜猜怎么用吧!
 
-{% folding 完整 CMakeLists.txt %}
+::: fold
+完整 CMakeLists.txt
 
 ```cmake
 cmake_minimum_required (VERSION 3.21)
@@ -436,8 +437,7 @@ target_link_libraries(conv_by_cluster
 )
 target_compile_definitions(conv_by_cluster PRIVATE TORCH_EXTENSION_NAME=conv_by_cluster)
 ```
-
-{% endfolding %}
+:::
 
 ### 在 C++ 中调用 PyTorch
 

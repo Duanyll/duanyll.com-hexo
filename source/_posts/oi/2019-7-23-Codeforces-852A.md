@@ -9,7 +9,7 @@ tags:
 source: https://www.luogu.org/problemnew/show/CF852A
 ---
 
-{% link https://www.luogu.org/problemnew/show/CF852A desc:true %}
+https://www.luogu.org/problemnew/show/CF852A
 
 > 好久都没写过题解了...
 

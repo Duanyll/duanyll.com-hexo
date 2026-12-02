@@ -8,7 +8,7 @@ tags:
 source: https://www.luogu.org/problemnew/show/CF852C
 ---
 
-{% link https://www.luogu.org/problemnew/show/CF852C desc:true %}
+https://www.luogu.org/problemnew/show/CF852C
 
 ## 题意
 

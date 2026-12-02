@@ -8,7 +8,7 @@ repo: Duanyll/paste-and-upload
 
 ![](https://img.duanyll.com/img/c9d59d9e.png)
 
-{% link https://marketplace.visualstudio.com/items?itemName=Duanyll.paste-and-upload %}
+https://marketplace.visualstudio.com/items?itemName=Duanyll.paste-and-upload
 
 ## 简介
 

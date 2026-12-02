@@ -33,13 +33,10 @@ PY32F002A 是一款极具性价比的 32 位 MCU, 部分封装仅售 0.3 元起,
 - Type-A 接口使用沉板封装
 - Type-C 接口使用 0.8mm 板厚的夹板封装
 
-{% swiper width:max effect:cards/coverflow %}
-
-![> Type-A 版本原理图](https://img.duanyll.com/img/dd87637249734f70830abc0f47738be7.webp)
-
-![> Type-C 版本原理图](https://img.duanyll.com/img/5e91cd42e5514ca3b46c4b7bc7e314bf.webp)
-
-{% endswiper %}
+::: gallery
+![Type-A 版本原理图](https://img.duanyll.com/img/dd87637249734f70830abc0f47738be7.webp)
+![Type-C 版本原理图](https://img.duanyll.com/img/5e91cd42e5514ca3b46c4b7bc7e314bf.webp)
+:::
 
 ## 4. 注意事项
 
@@ -54,24 +51,19 @@ PY32F002A 是一款极具性价比的 32 位 MCU, 部分封装仅售 0.3 元起,
 
 ## 5. 实物图片
 
-{% swiper width:max effect:cards/coverflow %}
-
-![> ](https://img.duanyll.com/img/awYfqH1dpJ643vbNNRvqTferAtY7e9I48dW5dbw6.jpeg)
-
-![> Type-A 版本实测，可达到 340MB/s 速度](https://img.duanyll.com/img/cuxbVfwYRXHUKGTbSKphGzy4ZpL5yusviPWQd6RW.png)
-
-![> 背面电路](https://img.duanyll.com/img/SyLlkOayCz4kegrm1zdWc3purpefwUJec9W1kxKV.png)
-
-![> Type-C 版本实测，可到到 340MB/s 数据传输速度并驱动 4k 60Hz 显示器](https://img.duanyll.com/img/BtGcKHHeAabptwQRh9o13LbfsDKzcUuZhogENd3M.png)
-
-{% endswiper %}
+::: gallery
+![](https://img.duanyll.com/img/awYfqH1dpJ643vbNNRvqTferAtY7e9I48dW5dbw6.jpeg)
+![Type-A 版本实测，可达到 340MB/s 速度](https://img.duanyll.com/img/cuxbVfwYRXHUKGTbSKphGzy4ZpL5yusviPWQd6RW.png)
+![背面电路](https://img.duanyll.com/img/SyLlkOayCz4kegrm1zdWc3purpefwUJec9W1kxKV.png)
+![Type-C 版本实测，可到到 340MB/s 数据传输速度并驱动 4k 60Hz 显示器](https://img.duanyll.com/img/BtGcKHHeAabptwQRh9o13LbfsDKzcUuZhogENd3M.png)
+:::
 
 ## 6. 相关链接
 
 嘉立创开源广场（原理图、PCB、BOM 和 `hex` 固件）
 
-{% link https://oshwhub.com/duanyll/simple-current-meter %}
+https://oshwhub.com/duanyll/simple-current-meter
 
 代码仓库
 
-{% link https://github.com/Duanyll/py32-ina219-usb-meter %}
+https://github.com/Duanyll/py32-ina219-usb-meter

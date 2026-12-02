@@ -8,7 +8,7 @@ author: duanyll
 source: http://codeforces.com/problemset/problem/360/E
 ---
 
-{% link http://codeforces.com/problemset/problem/360/E desc:true %}
+http://codeforces.com/problemset/problem/360/E
 
 ## 题意
 

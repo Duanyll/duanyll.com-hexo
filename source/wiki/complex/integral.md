@@ -42,7 +42,8 @@ $$
 \left|\int_Cf(z)\d z\right|\leq ML
 $$
 
-{% folding open:true 说明 %}
+::: fold-open
+说明
 
 ![绕奇点的圆周上的积分](https://img.duanyll.com/img/20230227172458.png)
 
@@ -57,8 +58,7 @@ $$
     \label{label2}
 \end{aligned}
 $$
-
-{% endfolding %}
+:::
 
 ## Cauchy 积分定理
 

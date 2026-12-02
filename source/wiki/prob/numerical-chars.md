@@ -40,7 +40,8 @@ $$
 > E(\xi)=\int_{-\infty}^{+\infty}x\d F(x)
 > $$
 
-{% folding open:true 说明 %}
+::: fold-open
+说明
 
 #### Riemann–Stieltjes 积分
 
@@ -105,8 +106,7 @@ $$
    $$
    \int_a^bf(x)\d g(x)=\sum_{k=-\infty}^{+\infty}f(C_k)(g(C_k+0)-g(C_k-0))
    $$
-
-{% endfolding %}
+:::
 
 > 离散型随机变量对应广义 R-S 积分情况 2, 连续型随机变量对应广义 R-S 积分情况 1
 
@@ -160,7 +160,8 @@ $$
 
 > 方差刻画了随机变量关于数学期望的偏离程度, 随机变量关于数学期望的偏离程度比关于其他任何值的偏离程度小.
 
-{% folding open:true 说明 %}
+::: fold-open
+说明
 
 $\xi$ 的标准化随机变量
 
@@ -169,8 +170,7 @@ $$
 $$
 
 期望为 0, 方差为 1
-
-{% endfolding %}
+:::
 
 ### 矩
 

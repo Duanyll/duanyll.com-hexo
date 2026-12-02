@@ -12,8 +12,6 @@ tags:
 
 ## posts.json
 
-{% raw %}
-
 ```liquid
 ---
 layout: null
@@ -45,8 +43,6 @@ permalink: /posts.json
 	]
 }
 ```
-
-{% endraw %}
 
 ## HTTP请求
 

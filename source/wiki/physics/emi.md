@@ -162,7 +162,7 @@ where $V$ denotes the volume.
 ![Inductance of coaxial cable](https://img.duanyll.com/img/20230215120444.png)
 
 $$
-B=\frac{\mu_0I}{2\pi r}\
+B=\frac{\mu_0I}{2\pi r}
 $$
 
 $$

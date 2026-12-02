@@ -67,7 +67,8 @@ tags:
 
 以下命令在具有管理员权限的 PowerShell 中执行。
 
-{% box 注意 color:yellow %}
+::: warning
+**注意**
 
 按照上面分析的方案，我们不能在所有 IP Interface 上都开启 IP 路由转发功能。确保全局 IP 路由转发注册表项没有设置：
 
@@ -95,8 +96,7 @@ Set-Service RemoteAccess -StartupType Manual
 ```
 
 另外，本文所有配置均是在关闭 Windows Defender 防火墙的情况下进行的。已知火绒默认的防火墙配置不会带来麻烦。我个人建议使用火绒安全软件，并使用专门的防火墙硬件（运营商提供的光猫和家用路由器通常自带了防火墙功能，进阶用户可以考虑使用 pfSense、OPNSense 等开源防火墙）来保护 Windows 电脑的网络安全。
-
-{% endbox %}
+:::
 
 首先配置 Hyper-V 虚拟交换机和 macvlan。确保启用了 Hyper-V 功能：
 
@@ -164,11 +164,11 @@ vEthernet (vmbr0)               10 D8-XX-XX-XX-XX-33
 - `192.168.1.129/25` Windows 电脑 vmbr0.1 虚拟网卡
 - `192.168.1.128/25` 需要科学上网的设备在此网段内手动配置静态 IP 地址并将网关设为 `192.168.1.129`。
 
-{% folding open:true 说明 %}
+::: fold-open
+说明
 
 对于支持忽略 DHCP 并手动配置 IP 的设备（Android、iOS、PlayStation 等），以上方案无需 VLAN 可共享同一个二层广播域。如果有不支持手动配置 IP 的设备（如某些智能家居设备），则可能需要配置 VLAN（本文略），或者使用支持 DHCP Snooping 的交换机来隔离设备（很多家用路由器的 DHCP 不能关闭），手动搭建 DHCP 服务器。Windows 爱好者可以使用 [Technitium DNS Server](https://technitium.com/dns/) 搭建 DNS 和 DHCP 服务器，本文不详述。
-
-{% endfolding %}
+:::
 
 接下来将 vmbr0 和 vmbr0.1 都配置为静态 IP 地址，使用之前查看的 `ifIndex`：
 
@@ -199,7 +199,7 @@ Set-NetIPInterface -InterfaceIndex 23 -Forwarding Enabled
 
 在需要科学上网的设备上，连接同一个 LAN，设置静态 IP 地址为 `192.168.1.130`，子网掩码为 `255.255.255.128`，网关为 `192.168.1.129`，即可实现全局上网。同时 WSL 也能通过此 TUN 模式访问互联网。
 
-{% frame iphone11 img:https://img.duanyll.com/img/d355ce1d.png %}
+![](https://img.duanyll.com/img/d355ce1d.png){width=320px}
 
 ## 实现 Wireguard 分流
 
@@ -230,7 +230,8 @@ proxies:
 
 则可以按需求编写分流规则，使用 `Wireguard-TUN` 作为出站代理。
 
-{% box 注意 color:yellow %}
+::: warning
+**注意**
 
 如果 WireGuard Peer 的外网 IP 地址位于需要通过 Peer 访问的范围内（如都在校园网、教育网网段），则需要在 Meta 中针对该 Peer 的 IP 地址添加更高优先级的 DIRECT 规则，否则就会形成循环路由，导致无法访问。
 
@@ -241,22 +242,21 @@ rules:
   - DOMAIN-SUFFIX,example.com,Wireguard-TUN
   - ...
 ```
-
-{% endbox %}
+:::
 
 ## 实现 WSL 入站
 
 在 Windows 10 的 WSL2 中，很难给 WSL2 配置静态的 IP 地址并允许外部访问 WSL2 上的服务，自动端口转发只绑定 Windows 上的 `127.0.0.1` 地址不允许外部访问。手动配置 WSL2 的网络接口（并允许外部路由）总是会被重置。实现从其他机器上访问 WSL2 的服务最简单的方法恐怕是在 WSL2 中配置 WireGuard 连接到自己的 VPN 对端服务器。
 
-{% folding open:true 说明 %}
+::: fold-open
+说明
 
 如果专门上网搜索 `wsl wireguard` 关键词，有不少文章说 WSL2 的内核不支持 WireGuard，需要手动编译内核。实际上最新的 WSL2 内核已经支持 WireGuard 了。只需要确保在使用最新版本的 WSL2。
 
 ```powershell
 wsl --update
 ```
-
-{% endfolding %}
+:::
 
 只需要使用 apt 安装 WireGuard 前端
 
