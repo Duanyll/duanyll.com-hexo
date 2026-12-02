@@ -96,14 +96,13 @@ theme: stellar
 deploy:
   type: ''
 
+# 公式在构建时由 scripts/mathjax.js 渲染成 SVG；utils/make-pdf.js 也读这里的 macros
 mathjax:
-  tags: all # or 'ams' or 'all'
+  tags: all # none / ams / all
   single_dollars: true # enable single dollar signs as in-line math delimiters
   cjk_width: 0.9 # relative CJK char width
   normal_width: 0.6 # relative normal (monospace) width
-  append_css: true # add CSS to pages rendered by MathJax
-  every_page: true # if true, every page will be rendered by MathJax regardless the `mathjax` setting in Front-matter
-  packages: # extra packages to load
+  font_cache: none # none / global，取舍见 scripts/mathjax.js
   extension_options:
     macros:
       R: "\\mathbb{R}"

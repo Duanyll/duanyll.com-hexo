@@ -3881,15 +3881,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"hexo-filter-mathjax@npm:^0.9.1":
-  version: 0.9.1
-  resolution: "hexo-filter-mathjax@npm:0.9.1"
-  dependencies:
-    mathjax-full: "npm:3.2.2"
-  checksum: 10c0/62e9672d4a38fbdc5638884be43390b340aab19dc9e3baefce69ca0ff032169d32ffa0569c6057880f4864d6ae57b6af9ce356abd0cb71c44fe70d054e805edd
-  languageName: node
-  linkType: hard
-
 "hexo-front-matter@npm:^4.2.1":
   version: 4.2.1
   resolution: "hexo-front-matter@npm:4.2.1"
@@ -4097,7 +4088,6 @@ __metadata:
     ali-oss: "npm:^6.23.0"
     commander: "npm:^15.0.0"
     hexo: "npm:^8.1.2"
-    hexo-filter-mathjax: "npm:^0.9.1"
     hexo-fs: "npm:^5.0.1"
     hexo-generator-archive: "npm:^2.0.0"
     hexo-generator-category: "npm:^2.0.0"
@@ -4116,6 +4106,7 @@ __metadata:
     js-yaml: "npm:^5.0.0"
     lint-staged: "npm:^17.0.8"
     lodash: "npm:^4.18.1"
+    mathjax-full: "npm:3.2.2"
     moment: "npm:^2.30.1"
     node-fetch: "npm:^3.3.2"
     node-tikzjax: "npm:^1.0.5"
