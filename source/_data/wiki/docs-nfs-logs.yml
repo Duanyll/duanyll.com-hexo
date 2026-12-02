@@ -1,0 +1,17 @@
+name: NFS 日志图鉴
+title: NFS 日志图鉴
+subtitle: 'by duanyll'
+tags: 文档
+description: GPU 集群上 NFS 客户端挂死时见过的内核日志，附原文和分析。
+path: /wiki/nfs-logs
+toc:
+  - overview
+  - rdma
+  - client
+  - hung-task
+  - server
+  - disk
+  - iommu
+  - downstream
+license: true
+share: true

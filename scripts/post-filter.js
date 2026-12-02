@@ -25,7 +25,7 @@ hexo.extend.filter.register("before_post_render", async (data) => {
       // remove leading /source and trailing .md
       file = file.replace(/^\/source/, '').replace(/\.md$/, '/');
       if (anchor) {
-        url += `#${anchor}`;
+        file += `#${anchor}`;
       }
       return `[${text}](${file})`;
     }
