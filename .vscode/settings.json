@@ -19,7 +19,7 @@
     "\\b": "\\mathbf{#1}"
   },
   "markdown.styles": [
-    ".vscode/cobalt.css"
+    ".vscode/stellar.css"
   ],
   "search.exclude": {
     "**/.yarn": true,
