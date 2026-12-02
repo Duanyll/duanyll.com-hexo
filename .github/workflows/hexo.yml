@@ -27,6 +27,10 @@ jobs:
         run: corepack prepare && yarn install --immutable
       - name: Run build
         run: yarn build
+      # Hexo logs a page that fails to render and carries on with exit code 0.
+      # Do not deploy a build that is missing its home page or stylesheet.
+      - name: Check build output
+        run: test -s public/index.html && test -s public/css/main.css
       - name: Normalize URLs
         run: yarn normalize-slash
       - name: Deploy
