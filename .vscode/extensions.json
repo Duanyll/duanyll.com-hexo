@@ -1,7 +1,5 @@
 {
   "recommendations": [
-    "bierner.markdown-mermaid",
-    "bpruitt-goddard.mermaid-markdown-syntax-highlighting",
     "yzhang.markdown-all-in-one",
     "arcanis.vscode-zipfs",
     "esbenp.prettier-vscode",

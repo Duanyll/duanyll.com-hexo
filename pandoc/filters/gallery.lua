@@ -1,0 +1,44 @@
+-- 多图并排。
+--
+--   ::: gallery
+--   ![](a.png)
+--   ![](b.png)
+--   :::
+--
+-- 网页输出：<div class="gallery"><img ...><img ...></div>，横向排开，放不下时左右滑动。
+-- PDF 输出：几张图等宽排成一行。
+
+local is_html = FORMAT:match('html') ~= nil
+local is_latex = FORMAT:match('latex') ~= nil
+
+function Div(el)
+  if not el.classes:includes('gallery') then return nil end
+  if not is_html and not is_latex then return nil end
+
+  -- 不管里面怎么分段，只把图片挑出来
+  local images = pandoc.Inlines({})
+  el:walk({
+    Image = function(image)
+      images:insert(image)
+    end,
+  })
+  if #images == 0 then return nil end
+
+  if is_latex then
+    local width = string.format('%d%%', math.floor(96 / #images))
+    local row = pandoc.Inlines({})
+    for _, image in ipairs(images) do
+      image.attributes.width = width
+      row:insert(image)
+      row:insert(pandoc.RawInline('latex', '\\hfill '))
+    end
+    row:remove(#row)
+    return {
+      pandoc.RawBlock('latex', '\\begin{center}'),
+      pandoc.Plain(row),
+      pandoc.RawBlock('latex', '\\end{center}'),
+    }
+  end
+
+  return pandoc.Div({ pandoc.Plain(images) }, pandoc.Attr(el.identifier, { 'gallery' }))
+end

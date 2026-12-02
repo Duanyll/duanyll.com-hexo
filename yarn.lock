@@ -2575,15 +2575,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"deep-assign@npm:^2.0.0":
-  version: 2.0.0
-  resolution: "deep-assign@npm:2.0.0"
-  dependencies:
-    is-obj: "npm:^1.0.0"
-  checksum: 10c0/ee43bfec130c5a35212fbec0f34a75dfa8b1b43f6e6d4056ae85bc372e4b552a5d66de0603361d8cf2e9be1060df1cd983fb327ee00a29a12c614b12b774ab10
-  languageName: node
-  linkType: hard
-
 "deepmerge@npm:^4.2.2":
   version: 4.3.1
   resolution: "deepmerge@npm:4.3.1"
@@ -3899,35 +3890,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"hexo-filter-mermaid-diagrams@npm:^1.0.5":
-  version: 1.0.5
-  resolution: "hexo-filter-mermaid-diagrams@npm:1.0.5"
-  dependencies:
-    deep-assign: "npm:^2.0.0"
-  checksum: 10c0/b4a03f7a6b4ab0b3c8fb2ab3bda57f46a13abac40504c24c908231ff4c331a0336c23e2e9f13bd2e8cfb0dffc46c5a2ae65c8c28ea6ee8a02f14cb6ed880c420
-  languageName: node
-  linkType: hard
-
-"hexo-filter-tikzjax@npm:1.0.3":
-  version: 1.0.3
-  resolution: "hexo-filter-tikzjax@npm:1.0.3"
-  dependencies:
-    node-localstorage: "npm:^3.0.5"
-    node-tikzjax: "npm:^1.0.5"
-  checksum: 10c0/ebed93e593b48319fff7f033a64f8a09651f40bb12a2e000e72dd8c7dc02dc9d368c9df349d2a7e977f849696a5915db45990b859828749ac3102e5c4e25bd02
-  languageName: node
-  linkType: hard
-
-"hexo-filter-tikzjax@patch:hexo-filter-tikzjax@npm%3A1.0.3#~/.yarn/patches/hexo-filter-tikzjax-npm-1.0.3-3ddd6b6c3b.patch":
-  version: 1.0.3
-  resolution: "hexo-filter-tikzjax@patch:hexo-filter-tikzjax@npm%3A1.0.3#~/.yarn/patches/hexo-filter-tikzjax-npm-1.0.3-3ddd6b6c3b.patch::version=1.0.3&hash=5658e7"
-  dependencies:
-    node-localstorage: "npm:^3.0.5"
-    node-tikzjax: "npm:^1.0.5"
-  checksum: 10c0/262c4d71a862e50874a04bff41ae7c99e412f3b0870b31e451e20d0538ed903862e53c70426ab89064b87af1949070361c8fd44cb93ba343628cebaf53bd8604
-  languageName: node
-  linkType: hard
-
 "hexo-front-matter@npm:^4.2.1":
   version: 4.2.1
   resolution: "hexo-front-matter@npm:4.2.1"
@@ -4100,13 +4062,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"hexo-renderer-pandoc@npm:^0.5.0":
-  version: 0.5.0
-  resolution: "hexo-renderer-pandoc@npm:0.5.0"
-  checksum: 10c0/c154698998f6e5a90bc002e551ab00e300df8fed70033eaaa9a925db0b9aa1af16b1fab8417e215bd2dced0f44af81cf22612085b2ebf8bd35f8b3de2372c77c
-  languageName: node
-  linkType: hard
-
 "hexo-renderer-stylus@npm:^3.0.1":
   version: 3.0.1
   resolution: "hexo-renderer-stylus@npm:3.0.1"
@@ -4143,8 +4098,6 @@ __metadata:
     commander: "npm:^15.0.0"
     hexo: "npm:^8.1.2"
     hexo-filter-mathjax: "npm:^0.9.1"
-    hexo-filter-mermaid-diagrams: "npm:^1.0.5"
-    hexo-filter-tikzjax: "patch:hexo-filter-tikzjax@npm%3A1.0.3#~/.yarn/patches/hexo-filter-tikzjax-npm-1.0.3-3ddd6b6c3b.patch"
     hexo-fs: "npm:^5.0.1"
     hexo-generator-archive: "npm:^2.0.0"
     hexo-generator-category: "npm:^2.0.0"
@@ -4156,7 +4109,6 @@ __metadata:
     hexo-hide-posts: "npm:^0.4.3"
     hexo-related-popular-posts: "npm:^5.0.1"
     hexo-renderer-ejs: "npm:^2.0.0"
-    hexo-renderer-pandoc: "npm:^0.5.0"
     hexo-renderer-stylus: "npm:^3.0.1"
     hexo-server: "npm:^3.0.0"
     hexo-util: "npm:^4.0.0"
@@ -4166,6 +4118,7 @@ __metadata:
     lodash: "npm:^4.18.1"
     moment: "npm:^2.30.1"
     node-fetch: "npm:^3.3.2"
+    node-tikzjax: "npm:^1.0.5"
     prettier: "npm:^3.9.4"
     prompt-sync: "npm:^4.2.0"
   languageName: unknown
@@ -4698,13 +4651,6 @@ __metadata:
   version: 7.0.0
   resolution: "is-number@npm:7.0.0"
   checksum: 10c0/b4686d0d3053146095ccd45346461bc8e53b80aeb7671cc52a4de02dbbf7dc0d1d2a986e2fe4ae206984b4d34ef37e8b795ebc4f4295c978373e6575e295d811
-  languageName: node
-  linkType: hard
-
-"is-obj@npm:^1.0.0":
-  version: 1.0.1
-  resolution: "is-obj@npm:1.0.1"
-  checksum: 10c0/5003acba0af7aa47dfe0760e545a89bbac89af37c12092c3efadc755372cdaec034f130e7a3653a59eb3c1843cfc72ca71eaf1a6c3bafe5a0bab3611a47f9945
   languageName: node
   linkType: hard
 
@@ -5877,15 +5823,6 @@ __metadata:
   version: 1.0.1
   resolution: "node-hex@npm:1.0.1"
   checksum: 10c0/de7ba2d1531306bcd9ab73973048c9220f10cbb2c2e69682635f1051fb999674674104105ca2bb2313dc6a01a4ea664df44afc8157c726aebe51b78279ae7a92
-  languageName: node
-  linkType: hard
-
-"node-localstorage@npm:^3.0.5":
-  version: 3.0.5
-  resolution: "node-localstorage@npm:3.0.5"
-  dependencies:
-    write-file-atomic: "npm:^5.0.1"
-  checksum: 10c0/ab042511e44bbeb0c18df4418bd0ec65fe574fa4bf492d8b7f2d96a0eccad722f9a26147cdf5c42c1c9d64da7b64b343f39a2d9862b7d7f4543fcb4ebec6f7da
   languageName: node
   linkType: hard
 
@@ -7062,7 +6999,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"signal-exit@npm:^4.0.1, signal-exit@npm:^4.1.0":
+"signal-exit@npm:^4.1.0":
   version: 4.1.0
   resolution: "signal-exit@npm:4.1.0"
   checksum: 10c0/41602dce540e46d599edba9d9860193398d135f7ff72cab629db5171516cfae628d21e7bfccde1bbfdf11c48726bc2a6d1a8fb8701125852fbfda7cf19c6aa83
@@ -8399,16 +8336,6 @@ __metadata:
   version: 1.0.2
   resolution: "wrappy@npm:1.0.2"
   checksum: 10c0/56fece1a4018c6a6c8e28fbc88c87e0fbf4ea8fd64fc6c63b18f4acc4bd13e0ad2515189786dd2c30d3eec9663d70f4ecf699330002f8ccb547e4a18231fc9f0
-  languageName: node
-  linkType: hard
-
-"write-file-atomic@npm:^5.0.1":
-  version: 5.0.1
-  resolution: "write-file-atomic@npm:5.0.1"
-  dependencies:
-    imurmurhash: "npm:^0.1.4"
-    signal-exit: "npm:^4.0.1"
-  checksum: 10c0/e8c850a8e3e74eeadadb8ad23c9d9d63e4e792bd10f4836ed74189ef6e996763959f1249c5650e232f3c77c11169d239cbfc8342fc70f3fe401407d23810505d
   languageName: node
   linkType: hard
 

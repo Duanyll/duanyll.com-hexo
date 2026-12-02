@@ -221,46 +221,6 @@ footer:
   # 主题用户越多，开发者维护和更新的积极性就越高，如果您喜欢本主题，请在适当的位置显示主题信息和仓库链接以表支持。
 
 
-######## Tag Plugins ########
-tag_plugins:
-  # {% ablock %} / {% note %}
-  note:
-    default_color: '' # light, dark, red, orange, yellow, green, cyan, blue, purple, warning, error
-    border: true # true / false
-  # {% checkbox %}
-  checkbox:
-    interactive: false # enable interactive for user
-  # {% quot %}
-  quot:
-    default: # 可以自行配置多种图标方案
-      prefix: https://bu.dusays.com/2022/10/24/63567d3e092ff.png
-      suffix: https://bu.dusays.com/2022/10/24/63567d3e0ab55.png
-    hashtag:
-      prefix: https://bu.dusays.com/2022/10/24/63567d3e07da3.png
-  # {% emoji %}
-  emoji:
-    default: https://gcore.jsdelivr.net/gh/cdn-x/emoji/qq/${name}.gif
-    twemoji: https://gcore.jsdelivr.net/gh/twitter/twemoji/assets/svg/${name}.svg
-    qq: https://gcore.jsdelivr.net/gh/cdn-x/emoji/qq/${name}.gif
-    aru: https://gcore.jsdelivr.net/gh/cdn-x/emoji/aru-l/${name}.gif
-    tieba: https://gcore.jsdelivr.net/gh/cdn-x/emoji/tieba/${name}.png
-    blobcat: https://gcore.jsdelivr.net/gh/norevi/waline-blobcatemojis@1.0/blobs/${name}.png
-  # {% image %}
-  image:
-    fancybox: true # true, false
-    parse_markdown: false # 把 markdown 格式的图片解析成图片标签
-
-  # {% timeline %}
-  timeline:
-    max-height: 80vh
-  # {% mark %}
-  mark:
-    default_color: dark # light, dark, red, orange, yellow, green, cyan, blue, purple, warning, error
-  # {% tag %}
-  tag:
-    default_color: yellow # red, orange, yellow, green, cyan, blue, purple
-
-
 ######## JS Plugins ########
 plugins:
   ## required plugins ##
@@ -290,7 +250,7 @@ plugins:
   # image lazyload
   # https://www.npmjs.com/package/vanilla-lazyload
   lazyload:
-    enable: true # [hexo clean && hexo s] is required after changing this value.
+    enable: false # 文章图片用浏览器原生的 loading=lazy
     js: https://gcore.jsdelivr.net/npm/vanilla-lazyload@17.8.3/dist/lazyload.min.js
     transition: blur # blur, fade
 
@@ -304,7 +264,7 @@ plugins:
     scale: 1 # 0.1~1
 
   # https://fancyapps.com/docs/ui/fancybox/
-  # available for {% image xxx %}
+  # 文章里的图片点击放大
   fancybox:
     enable: true
     js: https://gcore.jsdelivr.net/npm/@fancyapps/ui@4.0/dist/fancybox.umd.js
@@ -312,14 +272,7 @@ plugins:
     # 可以处理评论区的图片（不支持 iframe 类评论系统）例如：
     # 使用twikoo评论可以写: .tk-content img:not([class*="emo"])
     # 使用waline评论可以写: #waline_container .vcontent img
-    selector: .swiper-slide:not(.swiper-slide-duplicate) img # 多个选择器用英文逗号隔开
-
-  # swiper
-  swiper:
-    enable: true
-    css: https://unpkg.com/swiper@8.4.5/swiper-bundle.min.css
-    js: https://unpkg.com/swiper@8.4.5/swiper-bundle.min.js
-
+    selector: .md-text.content img # 多个选择器用英文逗号隔开
 
   # 赫蹏 (Heti) - 专为中文网页内容设计的排版样式增强
   # https://github.com/sivan/heti
@@ -344,23 +297,6 @@ plugins:
     min_css: <link rel="stylesheet" href="https://gcore.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css" integrity="sha384-vKruj+a13U8yHIkAyGgK1J3ArTLzrFGBbBc0tDp4ad/EyewESeXE/Iv67Aj8gKZ0" crossorigin="anonymous">
     min_js: <script defer src="https://gcore.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.js" integrity="sha384-PwRUT/YqbnEjkZO0zZxNqcxACrXe+j766U2amXcgMg5457rve2Y7I6ZJSm2A0mS4" crossorigin="anonymous"></script>
     auto_render_min_js: <script defer src="https://gcore.jsdelivr.net/npm/katex@0.16.4/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous"onload="renderMathInElement(document.body);"></script>
-
-  # Mermaid - markdwon to flow chart, seq chart, class chart ...
-  # 需要安装 npm install --save hexo-filter-mermaid-diagrams
-  # 使用时 需要在Markdown文件开头加入 mermaid: true
-  # 使用示例：
-  # ```mermaid
-  # graph LR
-  #   A(Section A) -->|option 1| B(Section A)
-  #   B -->|option 2| C(Section C)
-  # ```
-  mermaid:
-    enable: true
-    # js: https://unpkg.com/mermaid@9.0.0/dist/mermaid.min.js
-    js: https://cdn.jsdelivr.net/npm/mermaid@10.9.0/dist/mermaid.min.js
-    # Available themes: default | dark | forest | neutral
-    # 推荐使用 dark 主题 在夜间模式下显示效果更好
-    theme: default
 
   # 代码块复制按钮
   copycode:

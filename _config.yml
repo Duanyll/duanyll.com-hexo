@@ -45,18 +45,8 @@ render_drafts: false
 post_asset_folder: false
 relative_link: false
 future: true
-highlight:
-  enable: true
-  line_number: true
-  auto_detect: false
-  tab_replace: ''
-  wrap: true
-  hljs: false
-prismjs:
-  enable: false
-  preprocess: true
-  line_number: true
-  tab_replace: ''
+# 代码高亮交给 pandoc，关掉 Hexo 自带的
+syntax_highlighter: ''
 
 # Home page setting
 # path: Root path for your blogs index page. (default = '')
@@ -114,51 +104,39 @@ mathjax:
   append_css: true # add CSS to pages rendered by MathJax
   every_page: true # if true, every page will be rendered by MathJax regardless the `mathjax` setting in Front-matter
   packages: # extra packages to load
-  extension_options: {
-    macros: {
-      "R": "\\mathbb{R}",
-      "N": "\\mathbb{N}",
-      "Z": "\\mathbb{Z}",
-      "C": "\\mathbb{C}",
-      "lrArr": "\\Leftrightarrow",
-      "lrarr": "\\leftrightarrow",
-      "exist": "\\exists",
-      "argmin": "\\operatorname*{arg\\,min}",
-      "argmax": "\\operatorname*{arg\\,max}",
-      "lArr": "\\Leftarrow",
-      "larr": "\\leftarrow",
-      "rArr": "\\Rightarrow",
-      "rarr": "\\rightarrow",
-      "sub": "\\subset",
-      "d": "\\mathrm{d}",
-      "p": "\\partial",
-      "underbar": ["\\underline{#1}", 1],
-      "un": ["\\,\\mathrm{#1}", 1],
-      "re": "\\operatorname{Re}",
-      "im": "\\operatorname{Im}",
-      "conj": ["\\overline{#1}", 1],
-      "Arg": "\\operatorname{Arg}",
-      "plusmn": "\\pm",
-      "Ln": "\\operatorname{Ln}",
-      "Res": "\\operatorname*{Res}",
-      "Cov": "\\operatorname{Cov}",
-      "suchthat": "\\;\\mathrm{s.t.}\\;",
-      "ord": "\\operatorname*{ord}",
-      "empty": "\\varnothing",
-      "rank": "\\operatorname{rank}",
-      "b": ["\\mathbf{#1}", 1]
-    }
-  }
-    # you can put your extension options here
-    # see http://docs.mathjax.org/en/latest/options/input/tex.html#tex-extension-options for more detail
-
-pandoc:
-  timeout: 5000
-  args: 
-    - --mathjax
-    - --wrap=none
-    # --wrap=none is a workaround for getting broken `<spanclass="math">` tags in the input of mathjax 
-    # filter. It is unknown why this happens with the default `--wrap=auto` option.
+  extension_options:
+    macros:
+      R: "\\mathbb{R}"
+      N: "\\mathbb{N}"
+      Z: "\\mathbb{Z}"
+      C: "\\mathbb{C}"
+      lrArr: "\\Leftrightarrow"
+      lrarr: "\\leftrightarrow"
+      exist: "\\exists"
+      argmin: "\\operatorname*{arg\\,min}"
+      argmax: "\\operatorname*{arg\\,max}"
+      lArr: "\\Leftarrow"
+      larr: "\\leftarrow"
+      rArr: "\\Rightarrow"
+      rarr: "\\rightarrow"
+      sub: "\\subset"
+      d: "\\mathrm{d}"
+      p: "\\partial"
+      underbar: ["\\underline{#1}", 1]
+      un: ["\\,\\mathrm{#1}", 1]
+      re: "\\operatorname{Re}"
+      im: "\\operatorname{Im}"
+      conj: ["\\overline{#1}", 1]
+      Arg: "\\operatorname{Arg}"
+      plusmn: "\\pm"
+      Ln: "\\operatorname{Ln}"
+      Res: "\\operatorname*{Res}"
+      Cov: "\\operatorname{Cov}"
+      suchthat: "\\;\\mathrm{s.t.}\\;"
+      ord: "\\operatorname*{ord}"
+      empty: "\\varnothing"
+      rank: "\\operatorname{rank}"
+      b: ["\\mathbf{#1}", 1]
 
 search:
   path: search.xml
@@ -179,12 +157,6 @@ feed:
   autodiscovery: true
   template:
 
-mermaid: ## mermaid url https://github.com/knsv/mermaid
-  enable: true  # default true
-  version: "7.1.2" # default v7.1.2
-  options:  # find more api options from https://github.com/knsv/mermaid/blob/master/src/mermaidAPI.js
-    #startOnload: true  // default true
-
 hide_posts:
   # 是否启用 hexo-hide-posts
   enable: true
@@ -202,16 +174,3 @@ hide_posts:
   # 设置黑名单，黑名单中的 generator 不可以访问隐藏文章
   # 如果同时设置了黑名单和白名单，白名单的优先级更高
   # blocklist_generators: ['*']
-
-tikzjax:
-  # Enable TikZ rendering for all posts and pages.
-  # Or you can enable it per post by adding `tikzjax: true` to the front-matter.
-  every_page: false
-  # Add CSS to pages which contain TikZ graphs.
-  append_css: true
-  # URL of the font CSS file.
-  font_css_url: 'https://cdn.jsdelivr.net/npm/node-tikzjax@latest/css/fonts.css'
-  # Additional options that will be passed to node-tikzjax.
-  # See: https://github.com/prinsss/node-tikzjax/#usage
-  # tikzjax_options:
-  #   showConsole: false

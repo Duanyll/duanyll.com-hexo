@@ -1,0 +1,19 @@
+# 网页和 PDF 共用的 pandoc 设置。
+#
+#   pandoc -d pandoc/defaults.yaml -t html5 --math-method=mathjax 文章.md
+#
+# 输出格式由调用方决定：scripts/pandoc.js 出 HTML，utils/make-pdf.js 出 LaTeX。
+# filter 按下面的顺序执行，每个文件开头写了它处理的写法。
+
+from: markdown+autolink_bare_uris
+wrap: none
+
+filters:
+  - ${.}/filters/lint.lua
+  - ${.}/filters/links.lua
+  - ${.}/filters/card.lua
+  - ${.}/filters/callout.lua
+  - ${.}/filters/gallery.lua
+  - ${.}/filters/image.lua
+  - ${.}/filters/tikz.lua
+  - ${.}/filters/code.lua
