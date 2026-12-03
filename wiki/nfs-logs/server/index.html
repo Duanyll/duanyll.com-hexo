@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang='zh-CN'>
+
+<head>
+  <meta name="generator" content="Hexo 8.1.2">
+  <meta name="hexo-theme" content="https://github.com/xaoxuu/hexo-theme-stellar/tree/1.21.0">
+  <meta charset="utf-8">
+  
+
+  <meta http-equiv='x-dns-prefetch-control' content='on' />
+  <link rel='dns-prefetch' href='https://gcore.jsdelivr.net'>
+  <link rel="preconnect" href="https://gcore.jsdelivr.net" crossorigin>
+  <link rel='dns-prefetch' href='//unpkg.com'>
+
+  <meta name="renderer" content="webkit">
+  <meta name="force-rendering" content="webkit">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+  <meta name="HandheldFriendly" content="True" >
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="theme-color" content="#f8f8f8">
+
+  
+  
+  <title>NFS 日志图鉴：NFS 日志图鉴 - 服务端 nfsd 与 ZFS - duanyll</title>
+
+  
+    <meta name="description" content="这一页是服务端的日志。服务端是 PVE 9 上的 knfsd，内核 6.17 和 7.0。还有一台 5 月退役的 TrueNAS SCALE，内核 5.15。存储都是 ZFS。客户端看到 B1 的 not responding 时，原因基本都在这一页。 D1 nfsd D 在 zio_wait ← zfs_read ← nfsd_splice_read # &#x2F;proc&#x2F;&lt;pid&gt;&#x2F;st">
+<meta property="og:type" content="website">
+<meta property="og:title" content="NFS 日志图鉴 - 服务端 nfsd 与 ZFS">
+<meta property="og:url" content="https://duanyll.com/wiki/nfs-logs/server">
+<meta property="og:site_name" content="duanyll">
+<meta property="og:description" content="这一页是服务端的日志。服务端是 PVE 9 上的 knfsd，内核 6.17 和 7.0。还有一台 5 月退役的 TrueNAS SCALE，内核 5.15。存储都是 ZFS。客户端看到 B1 的 not responding 时，原因基本都在这一页。 D1 nfsd D 在 zio_wait ← zfs_read ← nfsd_splice_read # &#x2F;proc&#x2F;&lt;pid&gt;&#x2F;st">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-03T10:02:24.455Z">
+<meta property="article:modified_time" content="2026-12-03T10:02:24.455Z">
+<meta property="article:author" content="duanyll">
+<meta name="twitter:card" content="summary">
+  
+  
+  
+  
+
+  <!-- feed -->
+  
+    <link rel="alternate" href="/atom.xml" title="duanyll" type="application/atom+xml">
+  
+
+  
+    <link rel="stylesheet" href="/css/main.css?v=c055d91f">
+  
+
+  
+    <link rel="shortcut icon" href="https://cdn.duanyll.com/favicon.ico">
+  
+
+  
+
+  
+
+
+  
+
+  
+    <script>
+      var darkmodeSettings = localStorage.getItem('darkmode') || 'auto';
+      var enableDarkmode = darkmodeSettings == 'true' 
+        || (darkmodeSettings == 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      if (enableDarkmode) {
+        document.documentElement.classList.add('global-darkmode');
+      }
+      window.currentTheme = enableDarkmode ? 'dark' : 'light';
+    </script>
+  
+</head>
+
+<body>
+  
+
+
+
+
+  <div class='l_body' id='start'>
+    <aside class='l_left' layout='wiki'>
+    
+
+  
+
+
+
+
+<div class="widgets"><widget class="widget-wrapper logo-wrap wiki"><div class="widget-body"><a style="filter: grayscale(100%)" class="wiki-home cap" href="/"><svg aria-hidden="true" viewBox="0 0 16 16" width="1.2em" height="1.2em" fill="currentColor"><path fill-rule="evenodd" d="M7.78 12.53a.75.75 0 01-1.06 0L2.47 8.28a.75.75 0 010-1.06l4.25-4.25a.75.75 0 011.06 1.06L4.81 7h7.44a.75.75 0 010 1.5H4.81l2.97 2.97a.75.75 0 010 1.06z"></path></svg>所有 Wiki</a><a class="title" href="/wiki/nfs-logs/overview"><div class="main" ff="title">NFS 日志图鉴</div><div class="sub cap">by duanyll</div></a></div></widget>
+<widget class="widget-wrapper search"><div class="widget-body"><div class="search-wrapper" id="search"><form class="search-form"><input type="text" class="search-input" id="search-input" data-filter="/wiki/nfs-logs/" placeholder="文章搜索"><svg t="1670596976048" class="icon search-icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2676" width="200" height="200"><path d="M938.2 832.6L723.8 618.1c-2.5-2.5-5.3-4.4-7.9-6.4 36.2-55.6 57.3-121.8 57.3-193.1C773.3 222.8 614.6 64 418.7 64S64 222.8 64 418.6c0 195.9 158.8 354.6 354.6 354.6 71.3 0 137.5-21.2 193.2-57.4 2 2.7 3.9 5.4 6.3 7.8L832.5 938c14.6 14.6 33.7 21.9 52.8 21.9 19.1 0 38.2-7.3 52.8-21.8 29.2-29.1 29.2-76.4 0.1-105.5M418.7 661.3C284.9 661.3 176 552.4 176 418.6 176 284.9 284.9 176 418.7 176c133.8 0 242.6 108.9 242.6 242.7 0 133.7-108.9 242.6-242.6 242.6" p-id="2677"></path></svg></form><div id="search-result"></div><div class="search-no-result">没有找到内容！</div></div></div></widget>
+
+
+
+
+<widget class="widget-wrapper toc multi" id="data-toc"><div class="widget-body fs14"><div class="doc-tree"><a class="doc-tree-link" href="/wiki/nfs-logs/overview#start"><span class="toc-text">NFS 日志图鉴 - 总览</span></a></div><div class="doc-tree"><a class="doc-tree-link" href="/wiki/nfs-logs/rdma"><span class="toc-text">NFS 日志图鉴 - RDMA 传输层</span></a></div><div class="doc-tree"><a class="doc-tree-link" href="/wiki/nfs-logs/client"><span class="toc-text">NFS 日志图鉴 - 客户端 RPC 与会话</span></a></div><div class="doc-tree"><a class="doc-tree-link" href="/wiki/nfs-logs/hung-task"><span class="toc-text">NFS 日志图鉴 - hung task 和 D 态栈</span></a></div><div class="doc-tree active"><a class="doc-tree-link active" href="/wiki/nfs-logs/server"><span class="toc-text">NFS 日志图鉴 - 服务端 nfsd 与 ZFS</span></a><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#d1"><span class="toc-text">D1 nfsd D 在 zio_wait ← zfs_read ← nfsd_splice_read</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#d2"><span class="toc-text">D2 zed: ... class&#x3D;deadman pool&#x3D;...</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#d3"><span class="toc-text">D3 INFO: task txg_sync:N blocked for more than 120 seconds.</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#d4"><span class="toc-text">D4 rpc-srv&#x2F;tcp: nfsd: ... shutting down socket</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#d5"><span class="toc-text">D5 INFO: task nfsd:N blocked 在 zil_commit_impl</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#d6"><span class="toc-text">D6 nfsd invoked oom-killer</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#d7"><span class="toc-text">D7 nfsd 在 reconnect_path → zfs_get_name 里空转</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#d8"><span class="toc-text">D8 mm_vmscan_wakeup_kswapd order&#x3D;10，来自 spl_kmem_cache：ARC 贴在 c_min</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#d9"><span class="toc-text">D9 BUG nfsd_file (Tainted: ...): Objects remaining on __kmem_cache_shutdown()</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#d10"><span class="toc-text">D10 &#x2F;proc&#x2F;fs&#x2F;nfsd&#x2F;clients&#x2F;*&#x2F;info：服务端眼里的挂死客户端</span></a></li></ol></div><div class="doc-tree"><a class="doc-tree-link" href="/wiki/nfs-logs/disk"><span class="toc-text">NFS 日志图鉴 - 硬盘</span></a></div><div class="doc-tree"><a class="doc-tree-link" href="/wiki/nfs-logs/iommu"><span class="toc-text">NFS 日志图鉴 - IOMMU</span></a></div><div class="doc-tree"><a class="doc-tree-link" href="/wiki/nfs-logs/downstream"><span class="toc-text">NFS 日志图鉴 - 下游症状和噪声</span></a></div></div></widget>
+
+
+
+<widget class="widget-wrapper related"><div class="widget-header cap theme dis-select"><span class="name">更多「文档」</span></div><div class="widget-body related-posts"><a class="item wiki" href="/wiki/uestc-internet/cn"><span class="title">UESTC 上网指南</span><span class="excerpt">电子科技大学清水河校区教学区和生活区网络使用指南。</span></a></div></widget>
+</div>
+
+
+    </aside>
+    <div class='l_main'>
+      
+
+      
+        
+
+  
+  
+<div class="bread-nav fs12"><div class="left"><div id="breadcrumb"><a class="cap breadcrumb" id="home" href="/">主页</a><span class="sep"></span><a class="cap breadcrumb" id="menu" href="/wiki/">Wiki</a><span class="sep"></span><a class="cap breadcrumb" id="proj" href="/wiki/nfs-logs/overview">NFS 日志图鉴</a></div><div id="post-meta">
+    <span>更新于&nbsp;<time datetime="2026-12-03T10:02:24.455Z">2026-12-03</time></span>
+    </div></div></div>
+
+  <article class='md-text content wiki'>
+  <h1 class="article-title"><span>NFS 日志图鉴 - 服务端 nfsd 与 ZFS</span></h1>
+  <p>这一页是服务端的日志。服务端是 PVE 9 上的 knfsd，内核 6.17 和 7.0。还有一台 5 月退役的 TrueNAS SCALE，内核 5.15。存储都是 ZFS。客户端看到 <a href="/wiki/nfs-logs/client#b1">B1</a> 的 not responding 时，原因基本都在这一页。</p>
+<h2 id="d1">D1 nfsd D 在 <code>zio_wait</code> ← <code>zfs_read</code> ← <code>nfsd_splice_read</code></h2>
+<div class="sourceCode" id="cb1" data-lang="text"><pre class="sourceCode default"><code class="sourceCode default"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a># /proc/&lt;pid&gt;/stack，node11，2026-04-25，摘自当时的记录。64 个 nfsd 里有 32 个是这个栈</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>[&lt;0&gt;] __cv_timedwait_io+0x19/0x30 [spl]</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>[&lt;0&gt;] zio_wait+0x146/0x2f0 [zfs]</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>[&lt;0&gt;] dmu_buf_hold_array_by_dnode+0x47f/0x730 [zfs]</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>[&lt;0&gt;] dmu_read_uio_dnode+0x6b/0x170 [zfs]</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>[&lt;0&gt;] dmu_read_uio_dbuf+0x26/0x40 [zfs]</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>[&lt;0&gt;] zfs_read+0x4de/0x670 [zfs]</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>[&lt;0&gt;] nfsd_splice_read+0x119/0x130 [nfsd]</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>[&lt;0&gt;] nfsd4_encode_splice_read.isra.0+0x63/0x120 [nfsd]</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>[&lt;0&gt;] nfsd4_proc_compound+0x1da/0x770 [nfsd]</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>[&lt;0&gt;] svc_process+0x136/0x1f0 [sunrpc]</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>[&lt;0&gt;] nfsd+0x90/0xf0 [nfsd]</span></code></pre></div>
+<p>nfsd 线程都在等 ZFS 从盘上读数据。我们见过三次：</p>
+<ol type="1">
+<li>node11（PVE 9，6.17）：8 块 HDD 的 raidz2 里，有一块盘已经 FAULTED，但还在接收 I/O，单条 I/O 能拖到 48 秒（<a href="/wiki/nfs-logs/disk#e2">E2</a>）。</li>
+<li>9/13 node36（PVE 9，7.0）：64 个 nfsd 全部 D 态，栈是 <code>nfsd4_encode_read_plus</code> → <code>nfsd_splice_read</code> → <code>zfs_read</code> → <code>dmu_buf_hold_array_by_dnode</code> → <code>cv_wait</code>。原因是平均 60 KB 的随机小读打在 recordsize=1M 的 raidz2 上，每次都要从所有数据盘拉起整条 1M 记录。两组 raidz2 的随机读能力大约只等于两块盘，再叠上月度 scrub，就打满了。</li>
+<li>旧 TrueNAS：16 个 nfsd 全部 D 态，写路径上是 <code>dmu_tx_wait</code>、<code>dnode_hold_impl</code>。这是写事务分不到空间，当时 hot1 池 97.8% 满。</li>
+</ol>
+<p>TCP 客户端这时只看到 <a href="/wiki/nfs-logs/client#b1">B1</a>。RDMA 客户端的 60 秒超时会先拆连接，迟到的回复撞上作废的 rkey，就变成了 <a href="/wiki/nfs-logs/rdma#a1">A1</a>、<a href="/wiki/nfs-logs/rdma#a2">A2</a>。</p>
+<p>排查时看 <code>/proc/pressure/io</code>、<code>zpool iostat -vl</code> 和单盘的 cmd_age。scrub 可以用 <code>zpool scrub -p</code> 暂停，之后从断点继续。热点数据集可以挪到节点本地的 scratch。如果是 <code>dmu_tx_wait</code>，就腾空间，把池降到 80% 以下。我们后来给 node36 加了 L2ARC，同样的负载下 I/O 压力降了一个数量级。</p>
+<h2 id="d2">D2 <code>zed: ... class=deadman pool=...</code></h2>
+<div class="sourceCode" id="cb2" data-lang="text"><pre class="sourceCode default"><code class="sourceCode default"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>Apr 30 15:32:07 truenas zed[2028429]: eid=25159 class=deadman pool=&#39;cold1&#39; vdev=e8b13ae6-9619-4691-9fab-fa24427b44bf size=4096 offset=10613032730624 priority=2 err=0 flags=0x180880 bookmark=0:0:0:0</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>Apr 30 15:32:07 truenas zed[2028431]: eid=25156 class=deadman pool=&#39;cold1&#39; vdev=ccc3cad5-be74-4b57-bb97-28987a3ff6aa size=4096 offset=11644571742208 priority=2 err=0 flags=0x180880 bookmark=0:0:0:0</span></code></pre></div>
+<p>来自旧 TrueNAS SCALE 22.12（内核 5.15，ZFS 2.1），cold1 是 8 块 16T 盘组成的 raidz2。3/12 到 4/30 一共 25,885 次，其中 24,213 次集中在 3/14 01:19 到 02:51 之间，8 块盘每块约 3000 次。</p>
+<p>某个 I/O 在队列里超过 <code>zfs_deadman_synctime_ms</code>（600 秒）还没完成，就会记一次。8 块盘均匀出现，说明是整个池停滞了：txg_sync 落后，队列整体积压。如果集中在一块盘上，才是那块盘的问题。这台机器的根源是池太满（cold1 84%，hot1 98%）、碎片多、内存紧张，8 块盘的 SMART 全部干净。客户端都走 TCP，只觉得慢。</p>
+<p>deadman 事件不进 dmesg，只在 zed 的日志和 <code>zpool events</code> 里。可以把 <code>zpool events | grep -c deadman</code> 接进监控。</p>
+<h2 id="d3">D3 <code>INFO: task txg_sync:N blocked for more than 120 seconds.</code></h2>
+<div class="sourceCode" id="cb3" data-lang="text"><pre class="sourceCode default"><code class="sourceCode default"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>Jun 25 00:08:30 truenas kernel: INFO: task txg_sync:6094 blocked for more than 120 seconds.</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>Jun 25 00:08:30 truenas kernel: task:txg_sync        state:D stack:    0 pid: 6094 ppid:     2 flags:0x00004000</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>Jun 25 00:08:30 truenas kernel: Call Trace:</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>Jun 25 00:08:30 truenas kernel:  arc_read+0x1eb/0x1400 [zfs]</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>Jun 25 00:08:30 truenas kernel:  ? arc_evict_cb_check+0x10/0x10 [zfs]</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>Jun 25 00:08:30 truenas kernel:  spa_sync_iterate_to_convergence+0x11f/0x1e0 [zfs]</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>Jun 25 00:08:30 truenas kernel:  spa_sync+0x2e9/0x5d0 [zfs]</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>Jun 25 00:08:30 truenas kernel:  txg_sync_thread+0x295/0x350 [zfs]</span></code></pre></div>
+<p>TXG 同步线程等 I/O 超过了 120 秒，池的写入在停滞，所有同步写和 COMMIT 都排在后面。TrueNAS、node11 和 node36 上都有。node36 在 5/14 到 5/18 之间报了 10 次，那时正在迁入 cold1 的数据，又在跑 scrub，栈顶是 <code>__cv_timedwait_common</code> → <code>io_schedule_timeout</code>。5/12 node36 导入 cold1 时还出过 <code>INFO: task zpool:N blocked</code>，栈是 <code>taskq_wait</code> → <code>vdev_load</code> → <code>spa_import</code>，这是大池导入的正常现象。</p>
+<p>偶发一次、随后恢复，说明是负载问题（scrub、迁移、池太满）。如果一直在报，就要查盘了。</p>
+<h2 id="d4">D4 <code>rpc-srv/tcp: nfsd: ... shutting down socket</code></h2>
+<div class="sourceCode" id="cb4" data-lang="text"><pre class="sourceCode default"><code class="sourceCode default"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>Jun 30 01:41:03 truenas kernel: rpc-srv/tcp: nfsd: sent 596624 when sending 1048704 bytes - shutting down socket</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>Jul  7 20:15:15 truenas kernel: rpc-srv/tcp: nfsd: got error -104 when sending 112 bytes - shutting down socket</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>2026-05-12T21:04:15+08:00 villa-Super-Server-36 kernel: rpc-srv/tcp: nfsd: got error -32 when sending 20 bytes - shutting down socket</span></code></pre></div>
+<p>nfsd 往 TCP socket 里写回复，没写完，就直接关掉了连接：</p>
+<ul>
+<li><code>sent X when sending Y</code>：一个 1 MiB 的 READ 回复只发出去了一部分；</li>
+<li><code>-104</code>（ECONNRESET）：客户端先断开了；</li>
+<li><code>-32</code>（EPIPE）：连接已经关了。</li>
+</ul>
+<p>客户端会重连并重发。单次出现是自愈的扰动。成片出现，说明服务端回复太慢，客户端在超时重连。node36 的那几次都在 5/12 21:04:15 前后，也就是 cold1 的 IP 切过来、nfsd 刚启动的那一秒。</p>
+<h2 id="d5">D5 <code>INFO: task nfsd:N blocked</code> 在 <code>zil_commit_impl</code></h2>
+<div class="sourceCode" id="cb5" data-lang="text"><pre class="sourceCode default"><code class="sourceCode default"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>2026-11-08T09:42:44+08:00 villa-Super-Server-36 kernel: INFO: task nfsd:8141 blocked for more than 122 seconds.</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>2026-11-08T09:42:44+08:00 villa-Super-Server-36 kernel:       Tainted: P           OE       7.0.14-25-pve #1</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>2026-11-08T09:42:44+08:00 villa-Super-Server-36 kernel: task:nfsd            state:D stack:0     pid:8141  tgid:8141  ppid:2      task_flags:0x280140 flags:0x00080000</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>2026-11-08T09:42:44+08:00 villa-Super-Server-36 kernel: Call Trace:</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>2026-11-08T09:42:44+08:00 villa-Super-Server-36 kernel:  &lt;TASK&gt;</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>2026-11-08T09:42:44+08:00 villa-Super-Server-36 kernel:  __schedule+0x448/0x1670</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>2026-11-08T09:42:44+08:00 villa-Super-Server-36 kernel:  schedule+0x27/0xb0</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>2026-11-08T09:42:44+08:00 villa-Super-Server-36 kernel:  cv_wait_common+0x10a/0x140 [spl]</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>2026-11-08T09:42:44+08:00 villa-Super-Server-36 kernel:  ? __pfx_autoremove_wake_function+0x10/0x10</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>2026-11-08T09:42:44+08:00 villa-Super-Server-36 kernel:  __cv_wait+0x15/0x30 [spl]</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>2026-11-08T09:42:44+08:00 villa-Super-Server-36 kernel:  zil_commit_impl+0x305/0x1750 [zfs]</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>2026-11-08T09:42:44+08:00 villa-Super-Server-36 kernel:  zil_commit_flags+0x54/0x180 [zfs]</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>2026-11-08T09:42:44+08:00 villa-Super-Server-36 kernel:  zil_commit+0x13/0x20 [zfs]</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>2026-11-08T09:42:44+08:00 villa-Super-Server-36 kernel:  zfs_fsync+0x87/0x130 [zfs]</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>2026-11-08T09:42:44+08:00 villa-Super-Server-36 kernel:  zpl_commit_metadata+0x63/0xa0 [zfs]</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>2026-11-08T09:42:44+08:00 villa-Super-Server-36 kernel:  commit_metadata.isra.0+0x34/0x60 [nfsd]</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>2026-11-08T09:42:44+08:00 villa-Super-Server-36 kernel:  nfsd_create_setattr+0x96/0x160 [nfsd]</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>2026-11-08T09:42:44+08:00 villa-Super-Server-36 kernel:  nfsd4_open+0xbfa/0xe30 [nfsd]</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>2026-11-08T09:42:44+08:00 villa-Super-Server-36 kernel:  nfsd4_proc_compound+0x3ca/0x7e0 [nfsd]</span></code></pre></div>
+<p>服务端 node36（PVE 9，7.0.14），hybrid 池月度 scrub 期间出现，之后自愈了。这是一个带创建的 OPEN：nfsd 创建文件以后，要先把元数据同步提交（<code>commit_metadata</code> → <code>zfs_fsync</code> → <code>zil_commit</code>），才能回复客户端。ZIL 的写被 scrub 和读负载挤在后面，于是 nfsd 在这里等了两分钟以上。客户端看到的是创建文件卡住。</p>
+<h2 id="d6">D6 <code>nfsd invoked oom-killer</code></h2>
+<div class="sourceCode" id="cb6" data-lang="text"><pre class="sourceCode default"><code class="sourceCode default"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>2026-11-08T18:00:13+08:00 villa-Super-Server-36 kernel: nfsd invoked oom-killer: gfp_mask=0x100cc0(GFP_USER), order=0, oom_score_adj=0</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>2026-11-08T18:00:14+08:00 villa-Super-Server-36 kernel: oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=/,mems_allowed=0-1,global_oom,task_memcg=/qemu.slice/175.scope,task=kvm,pid=10725,uid=0</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>2026-11-08T18:00:14+08:00 villa-Super-Server-36 kernel: Out of memory: Killed process 10725 (kvm) total-vm:56918948kB, anon-rss:54516464kB, file-rss:2232kB, shmem-rss:84kB, UID:0 pgtables:107644kB oom_score_adj:0</span></code></pre></div>
+<p>node36（PVE 9，7.0）同时是 NFS 服务端和虚拟机宿主，没有 swap。nfsd 只是恰好触发这次内存分配的那个进程。全局 OOM 挑了占用最大的进程，也就是一台 52 G、VFIO 直通的虚拟机。被杀的是虚拟机，NFS 本身没事。</p>
+<p>账算不过来的原因是：直通 VM 的内存全部被钉死，没有 swap，匿名页回收不了，<code>zfs_arc_min</code> 不让 ARC 再缩，内核侧的 slab 又在半小时内多出约 29 G。超融合主机要按峰值记账：直通 VM、其他不可回收的内存、<code>zfs_arc_min</code>、非 ARC 的内核内存峰值，加起来要小于物理内存。OOM 的更多例子见<a href="/2026/12/1/NFS-Saga/#oom-陷阱">这篇文章</a>。</p>
+<h2 id="d7">D7 nfsd 在 <code>reconnect_path</code> → <code>zfs_get_name</code> 里空转</h2>
+<p>这一条没有任何日志，dmesg 是干净的。7/07 node36（PVE 9，7.0.14）重启后的几个小时里，SysRq-l 的每核回溯显示 nfsd 线程都停在同一串帧上：<code>nfsd4_putfh</code> → <code>exportfs_decode_fh_raw</code> → <code>reconnect_path</code> → <code>zpl_get_name</code> → <code>zfs_get_name</code> → <code>zap_value_search</code> → <code>zap_cursor_retrieve</code> → <code>fzap_cursor_retrieve</code> → <code>zap_entry_read_name</code>。</p>
+<p>客户端拿着文件句柄来访问（PUTFH），服务端 dcache 里没有对应的 dentry，因为刚重启，缓存是冷的。exportfs 要把这个 dentry 接回目录树，<code>zfs_get_name</code> 用 object id 反查文件名，在一个有上百万条目的 fat-ZAP 目录里线性扫描。每个操作都扫一遍目录，每秒 297 个 compound 就把 16 个 nfsd 线程全部占满，112 个核里有 96 个闲着。dcache 热起来以后，吞吐回到每秒约 2 万个 compound。</p>
+<p>这是自愈的停顿，但每次重启都会再来一遍，换 NFSv3 也一样。我们把 nfsd 线程从 16 加到了 64。根治是把上百万条目的目录拆开。</p>
+<h2 id="d8">D8 <code>mm_vmscan_wakeup_kswapd</code> order=10，来自 <code>spl_kmem_cache</code>：ARC 贴在 c_min</h2>
+<p>这一条没有日志行。9/13 我们在 node36 上开了 20 秒 <code>mm_vmscan_wakeup_kswapd</code> tracepoint，抓到 38 次，全部来自 <code>spl_kmem_cache</code> 线程，字段是 <code>nid=0 order=10 gfp_flags=GFP_ATOMIC|__GFP_HIGHMEM|__GFP_NOWARN</code>。同期 arcstats 的 <code>memory_indirect_count</code> 60 秒涨了 34366，<code>c</code> 同期下降了 606 MB。</p>
+<p>环境是 node36，PVE 9，7.0，ZFS 2.4.3-pve1，<code>zfs_arc_max</code> 64 G，<code>zfs_arc_min</code> 0，<code>zfs_arc_shrinker_limit=0</code>，空闲内存 60 G 以上。</p>
+<p>过程是这样的：</p>
+<ol type="1">
+<li>SPL 给大对象的 kmem cache（<code>zio_buf_comb_*</code>，48K 到 1M）扩 slab 时，会先试着要一块 order-10（4 MiB）的连续页，带着 <code>__GFP_NOWARN</code>，失败了就退回去要零散的页。</li>
+<li>node0 上没有 order-9、order-10 的空闲块，所以每次都失败，每次都唤醒 kswapd。</li>
+<li>kswapd 对每个 memcg 跑一遍 shrink_slab，ARC 的 shrinker 没有上限，一路压低 arc target。</li>
+</ol>
+<p>结果 ARC 整周停在 7 到 16 G，<code>zfs_arc_max</code> 没有任何作用，而 <code>pgscan_kswapd</code> 几乎不动：kswapd 几乎不扫 LRU，只是在调 shrinker。</p>
+<p>这是服务端的慢性问题，会让每次 I/O 饱和都更严重。空闲内存再多也会发生。这种情况下，ARC 的实际大小由 <code>zfs_arc_min</code> 决定，我们后来直接把它设成了 64 G。kswapd 调的是所有注册的 shrinker，nfsd 6.14 起注册的会话 slot shrinker 也在其中，见 <a href="/wiki/nfs-logs/client#b4">B4</a>。</p>
+<h2 id="d9">D9 <code>BUG nfsd_file (Tainted: ...): Objects remaining on __kmem_cache_shutdown()</code></h2>
+<div class="sourceCode" id="cb7" data-lang="text"><pre class="sourceCode default"><code class="sourceCode default"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>2026-04-24T20:36:10+08:00 villa-Super-Server-23 kernel: BUG nfsd_file (Tainted: P           OE      ): Objects remaining on __kmem_cache_shutdown()</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>2026-04-24T20:36:10+08:00 villa-Super-Server-23 kernel:  nfsd_file_cache_shutdown+0x94/0x190 [nfsd]</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>2026-03-12T16:40:22+08:00 villa-Super-Server-11 kernel: CPU: 20 UID: 0 PID: 2992624 Comm: nfsdctl Tainted: P    B      O        6.17.4-1-pve #1 PREEMPT(voluntary) </span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>2026-03-12T16:40:22+08:00 villa-Super-Server-11 kernel: kmem_cache_destroy nfsd_file: Slab cache still has objects when called from nfsd_file_cache_shutdown+0x94/0x190 [nfsd]</span></code></pre></div>
+<p>服务端 PVE 9（6.17）停 nfsd 的时候，nfsd_file 缓存里还有对象没释放，<code>kmem_cache_destroy</code> 报 BUG，并附带一串 WARNING。每次都出现在停 nfs-server、准备重启的那一秒，由 nfsdctl 触发，一次打十几份。它发生在关闭路径上，机器随即重启，没有后果。Tainted 里的 B 就是它自己留下的。这是良性噪声。</p>
+<h2 id="d10">D10 <code>/proc/fs/nfsd/clients/*/info</code>：服务端眼里的挂死客户端</h2>
+<div class="sourceCode" id="cb8" data-lang="text"><pre class="sourceCode default"><code class="sourceCode default"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a># node23 看 node33，2026-06-12 第一次挂死期间，摘自当时的记录，其余字段省略</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>...</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>callback state: DOWN</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>...</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>session slots: 1107</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a># node36，2026-07-07，打了禁止缩减 slot 的补丁之后</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>...</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>session target slots: 1217</span></code></pre></div>
+<p>这是诊断信息，内核不会主动打印。6/12 那次，租约几秒前刚续过，说明客户端还在正常发 SEQUENCE。callback DOWN 说明 backchannel 断了（<a href="/wiki/nfs-logs/client#b10">B10</a>）。1107 个 slot 被永远回不来的请求占着，客户端那边有 130 个任务在等 slot（<a href="/wiki/nfs-logs/client#b2">B2</a>）。服务端什么都不缺，问题卡在客户端。</p>
+<p><code>session target slots: 1217</code> 是另一回事。6.14 起会话 slot 是动态的，客户端用满时会增加。我们禁止缩减以后，slot 只增不减，几个重负载的客户端涨到了 1217（默认是 64）。</p>
+<p>如果确认是 <a href="/wiki/nfs-logs/client#b4">B4</a> 的 SEQ_MISORDERED 活锁，就在服务端对这个客户端执行 <code>echo expire &gt; /proc/fs/nfsd/clients/&lt;id&gt;/ctl</code>。</p>
+
+  
+  
+<div class="article-footer reveal fs14">
+    <section id="license">
+      <div class="header"><span>许可协议</span></div>
+      <div class="body"><p>本文采用 <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/4.0/">署名-相同方式共享 4.0 国际</a> 许可协议，转载请注明出处。</p>
+</div>
+    </section>
+    
+    <section id="share">
+      <div class="header"><span>分享文章</span></div>
+      <div class="body">
+        <div class="link"><input class="copy-area" readonly="true" id="copy-link" value="https://duanyll.com/wiki/nfs-logs/server" /></div>
+        <div class="social-wrap dis-select"><a class="social share-item wechat" onclick="util.toggle(&quot;qrcode-wechat&quot)"><img src="https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.9/social/b32ef3da1162a.svg"/></a><a class="social share-item weibo" target="_blank" rel="external nofollow noopener noreferrer" href="https://service.weibo.com/share/share.php?url=https://duanyll.com/wiki/nfs-logs/server&title=NFS 日志图鉴 - 服务端 nfsd 与 ZFS - duanyll&summary=这一页是服务端的日志。服务端是 PVE 9 上的 knfsd，内核 6.17 和 7.0。还有一台 5 月退役的 TrueNAS SCALE，内核 5.15。存储都是 ZFS。客户端看到 B1 的 not responding 时，原..."><img src="https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.9/social/80c07e4dbb303.svg"/></a><a class="social share-item email" href="mailto:?subject=NFS 日志图鉴 - 服务端 nfsd 与 ZFS - duanyll&amp;body=https://duanyll.com/wiki/nfs-logs/server"><img src="https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.9/social/a1b00e20f425d.svg"/></a><a class="social share-item link" onclick="util.copy(&quot;copy-link&quot;, &quot;复制成功&quot;)"><img src="https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.9/social/8411ed322ced6.svg"/></a><a class="social share-item print" onclick="window.print()"><img src="/img/print.svg" /></a><a class="social share-item source" target="_blank" rel="noopener" href="https://github.com/duanyll/duanyll.com-hexo/blob/master/source/wiki/nfs-logs/server.md"><img src="https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.9/social/08a41b181ce68.svg"/></a></div>
+        
+        <div class="qrcode" id="qrcode-wechat" style="visibility:hidden;height:0">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=256x256&data=https://duanyll.com/wiki/nfs-logs/server"/>
+        </div>
+        
+      </div>
+    </section>
+    
+      <section id="star">
+        <div class="body">
+          <span class="github-button-wrap">
+            <a class="github-button" 
+               target="_blank" rel="noopener" href="https://github.com/duanyll/duanyll.com-hexo" 
+               data-color-scheme="no-preference: light; light: light; dark: dark;" 
+               data-size="large" 
+               data-show-count="true" 
+               aria-label="Star this site on GitHub">Star</a>
+            <span>喜欢这个网站？在 GitHub 上给它一个 Star 吧！</span>
+          </span>
+        </div>
+      </section>
+    </div>
+
+  </article>
+  
+<div class="related-wrap reveal" id="read-next"><section class="body"><div class="item" id="prev"><div class="note">回顾上一篇</div><a href="/wiki/nfs-logs/hung-task">NFS 日志图鉴 - hung task 和 D 态栈</a></div><div class="item" id="next"><div class="note">接下来阅读</div><a href="/wiki/nfs-logs/disk">NFS 日志图鉴 - 硬盘</a></div></section></div>
+
+  
+
+  <div class='related-wrap md-text reveal' id="comments">
+    <section class='header cmt-title cap theme'>
+      快来参与讨论吧
+    </section>
+    <section class='body cmt-body utterances'>
+      
+
+<!-- <svg class="loading" style="vertical-align: middle;fill: currentColor;overflow: hidden;" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2709"><path d="M832 512c0-176-144-320-320-320V128c211.2 0 384 172.8 384 384h-64zM192 512c0 176 144 320 320 320v64C300.8 896 128 723.2 128 512h64z" p-id="2710"></path></svg> -->
+
+<div id="utterances" repo="duanyll/duanyll.com-comment" issue-term="pathname" theme="switch" label="Comment" enabled="true" issue_term="pathname"></div>
+
+    </section>
+  </div>
+
+
+
+
+      
+      
+<footer class="page-footer reveal fs12"><hr><div class="sitemap"><div class="sitemap-group"><span class="fs14">博客</span><a href="/">近期</a><a href="/categories">分类</a><a href="/tags">标签</a><a href="/archives">归档</a></div><div class="sitemap-group"><span class="fs14">项目</span><a target="_blank" rel="noopener" href="https://github.com/duanyll">开源库</a><a href="/wiki/">文档</a><a target="_blank" rel="noopener" href="https://github.com/duanyll/scoop-bucket">Scoop Bucket</a></div><div class="sitemap-group"><span class="fs14">社交</span><a href="/about/#comments">留言板</a><a target="_blank" rel="noopener" href="https://netunion.org">NetUnion</a><a target="_blank" rel="noopener" href="https://www.travellings.cn/go.html">开往</a></div><div class="sitemap-group"><span class="fs14">更多</span><a href="/about">关于本站</a><a target="_blank" rel="noopener" href="https://github.com/duanyll/duanyll.com-hexo">GitHub 源码</a><a target="_blank" rel="noopener" href="https://duanyll.cloudflareaccess.com">Dashboard</a></div></div><div class="text"><p>本站由 <a target="_blank" rel="noopener" href="https://github.com/duanyll">duanyll</a> 使用 <a target="_blank" rel="noopener" href="https://github.com/xaoxuu/hexo-theme-stellar">Stellar</a> 主题创建。 本博客所有文章除特别声明外，均采用 <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> 许可协议，转载请注明出处。</p>
+</div></footer>
+
+      <div class='float-panel mobile-only blur' style='display:none'>
+  <button type='button' class='sidebar-toggle mobile' onclick='sidebar.toggle()'>
+    <svg class="icon" style="width: 1em; height: 1em;vertical-align: middle;fill: currentColor;overflow: hidden;" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="15301"><path d="M566.407 808.3c26.9-0.1 49.3-20.8 51.6-47.6-1.9-27.7-23.9-49.7-51.6-51.6h-412.6c-28.2-1.4-52.6 19.5-55.5 47.6 2.3 26.8 24.6 47.5 51.6 47.6h416.5v4z m309.3-249.9c26.9-0.1 49.3-20.8 51.6-47.6-2.2-26.8-24.6-47.5-51.6-47.6h-721.9c-27.7-2.8-52.5 17.4-55.3 45.1-0.1 0.8-0.1 1.7-0.2 2.5 0.9 27.2 23.6 48.5 50.7 47.6H875.707z m-103.1-245.9c26.9-0.1 49.3-20.8 51.6-47.6-0.4-28.3-23.2-51.1-51.5-51.6h-618.9c-29.5-1.1-54.3 21.9-55.5 51.4v0.2c1.4 27.8 25.2 49.2 53 47.8 0.8 0 1.7-0.1 2.5-0.2h618.8z" p-id="15302"></path><path d="M566.407 808.3c26.9-0.1 49.3-20.8 51.6-47.6-1.9-27.7-23.9-49.7-51.6-51.6h-412.6c-28.2-1.4-52.6 19.5-55.5 47.6 1.9 27.7 23.9 49.7 51.6 51.6h416.5z m309.3-249.9c26.9-0.1 49.3-20.8 51.6-47.6-2.2-26.8-24.6-47.5-51.6-47.6h-721.9c-27.7-2.8-52.5 17.4-55.3 45.1-0.1 0.8-0.1 1.7-0.2 2.5 0.9 27.2 23.6 48.5 50.7 47.6H875.707z m-103.1-245.9c26.9-0.1 49.3-20.8 51.6-47.6-0.4-28.3-23.2-51.1-51.5-51.6h-618.9c-29.5-1.1-54.3 21.9-55.5 51.4v0.2c1.4 27.8 25.2 49.2 53 47.8 0.8 0 1.7-0.1 2.5-0.2h618.8z" p-id="15303"></path></svg>
+  </button>
+</div>
+
+    </div>
+  </div>
+  <div class='scripts'>
+    <script type="text/javascript">
+  const stellar = {
+    // 懒加载 css https://github.com/filamentgroup/loadCSS
+    loadCSS: (href, before, media, attributes) => {
+      var doc = window.document;
+      var ss = doc.createElement("link");
+      var ref;
+      if (before) {
+        ref = before;
+      } else {
+        var refs = (doc.body || doc.getElementsByTagName("head")[0]).childNodes;
+        ref = refs[refs.length - 1];
+      }
+      var sheets = doc.styleSheets;
+      if (attributes) {
+        for (var attributeName in attributes) {
+          if (attributes.hasOwnProperty(attributeName)) {
+            ss.setAttribute(attributeName, attributes[attributeName]);
+          }
+        }
+      }
+      ss.rel = "stylesheet";
+      ss.href = href;
+      ss.media = "only x";
+      function ready(cb) {
+        if (doc.body) {
+          return cb();
+        }
+        setTimeout(function () {
+          ready(cb);
+        });
+      }
+      ready(function () {
+        ref.parentNode.insertBefore(ss, before ? ref : ref.nextSibling);
+      });
+      var onloadcssdefined = function (cb) {
+        var resolvedHref = ss.href;
+        var i = sheets.length;
+        while (i--) {
+          if (sheets[i].href === resolvedHref) {
+            return cb();
+          }
+        }
+        setTimeout(function () {
+          onloadcssdefined(cb);
+        });
+      };
+      function loadCB() {
+        if (ss.addEventListener) {
+          ss.removeEventListener("load", loadCB);
+        }
+        ss.media = media || "all";
+      }
+      if (ss.addEventListener) {
+        ss.addEventListener("load", loadCB);
+      }
+      ss.onloadcssdefined = onloadcssdefined;
+      onloadcssdefined(loadCB);
+      return ss;
+    },
+
+    // 从 butterfly 和 volantis 获得灵感
+    loadScript: (src, opt) => new Promise((resolve, reject) => {
+      var script = document.createElement('script');
+      if (src.startsWith('/')){
+        // 主题自己的脚本带上版本号，见 scripts/helpers/asset_version.js
+        src = stellar.config.root + src.substring(1) + '?v=' + stellar.assetVersion;
+      }
+      script.src = src;
+      if (opt) {
+        for (let key of Object.keys(opt)) {
+          script[key] = opt[key]
+        }
+      } else {
+        // 默认异步，如果需要同步，第二个参数传入 {} 即可
+        script.async = true
+      }
+      script.onerror = reject
+      script.onload = script.onreadystatechange = function() {
+        const loadState = this.readyState
+        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+        script.onload = script.onreadystatechange = null
+        resolve()
+      }
+      document.head.appendChild(script)
+    }),
+
+    // https://github.com/jerryc127/hexo-theme-butterfly
+    jQuery: (fn) => {
+      if (typeof jQuery === 'undefined') {
+        stellar.loadScript(stellar.plugins.jQuery).then(fn)
+      } else {
+        fn()
+      }
+    }
+  };
+  stellar.version = '1.21.0';
+  stellar.assetVersion = 'c055d91f';
+  stellar.github = 'https://github.com/xaoxuu/hexo-theme-stellar/tree/1.21.0';
+  stellar.config = {
+    date_suffix: {
+      just: '刚刚',
+      min: '分钟前',
+      hour: '小时前',
+      day: '天前',
+      month: '个月前',
+    },
+    root : '/',
+  };
+
+  // required plugins (only load if needs)
+  stellar.plugins = {
+    jQuery: 'https://gcore.jsdelivr.net/npm/jquery@3.6.2/dist/jquery.min.js'
+  };
+
+  if ('local_search') {
+    stellar.search = {};
+    stellar.search.service = 'local_search';
+    if (stellar.search.service == 'local_search') {
+      let service_obj = Object.assign({}, {"field":"all","path":"/search.json","content":true,"sort":"-date"});
+      stellar.search[stellar.search.service] = service_obj;
+    }
+  }
+
+  // stellar js
+  stellar.plugins.stellar = Object.assign({"sites":"/js/plugins/sites.js","friends":"/js/plugins/friends.js","ghinfo":"/js/plugins/ghinfo.js","timeline":"/js/plugins/timeline.js","linkcard":"/js/plugins/linkcard.js","fcircle":"/js/plugins/fcircle.js","weibo":"/js/plugins/weibo.js","memos":"/js/plugins/memos.js"});
+
+  stellar.plugins.marked = Object.assign("https://cdn.bootcdn.net/ajax/libs/marked/4.0.18/marked.min.js");
+  // optional plugins
+  if ('false' == 'true') {
+    stellar.plugins.lazyload = Object.assign({"enable":false,"js":"https://gcore.jsdelivr.net/npm/vanilla-lazyload@17.8.3/dist/lazyload.min.js","transition":"blur"});
+  }
+  if ('' == 'true') {
+    stellar.plugins.scrollreveal = Object.assign({"enable":null,"js":"https://gcore.jsdelivr.net/npm/scrollreveal@4.0.9/dist/scrollreveal.min.js","distance":"8px","duration":500,"interval":100,"scale":1});
+  }
+  if ('true' == 'true') {
+    stellar.plugins.preload = Object.assign({"enable":true,"service":"flying_pages","instant_page":"https://gcore.jsdelivr.net/gh/volantis-x/cdn-volantis@4.1.2/js/instant_page.js","flying_pages":"https://gcore.jsdelivr.net/gh/gijo-varghese/flying-pages@2.1.2/flying-pages.min.js"});
+  }
+  if ('true' == 'true') {
+    stellar.plugins.fancybox = Object.assign({"enable":true,"js":"https://gcore.jsdelivr.net/npm/@fancyapps/ui@4.0/dist/fancybox.umd.js","css":"https://gcore.jsdelivr.net/npm/@fancyapps/ui@4.0/dist/fancybox.css","selector":".md-text.content img:not(.article-footer img)"});
+  }
+  if ('false' == 'true') {
+    stellar.plugins.heti = Object.assign({"enable":false,"css":"https://unpkg.com/heti@0.9.2/umd/heti.min.css","js":"https://unpkg.com/heti@0.9.2/umd/heti-addon.min.js"});
+  }
+  if ('true' == 'true') {
+    stellar.plugins.copycode = Object.assign({"enable":true,"js":"/js/plugins/copycode.js","default_text":"Copy","success_text":"Copied"});
+  }
+  if ('true' == 'true') {
+    stellar.plugins.plot = Object.assign({"enable":true,"js":"/js/plugins/plot.js","plotly":"https://gcore.jsdelivr.net/npm/plotly.js-dist-min@4.1.1/plotly.min.js"});
+  }
+</script>
+
+<!-- required -->
+
+  <script src="/js/main.js?v=c055d91f" async></script>
+
+
+<!-- optional -->
+
+  <script>
+  function loadUtterances() {
+    const els = document.querySelectorAll("#comments #utterances");
+    if (els.length === 0) return;
+    els.forEach((el, i) => {
+      try {
+        el.innerHTML = '';
+      } catch (error) {
+        console.error(error);
+      }
+      var script = document.createElement('script');
+      script.src = 'https://utteranc.es/client.js';
+      script.async = true;
+      for (let key of Object.keys(el.attributes)) {
+        let attr = el.attributes[key];
+        if (['class', 'id'].includes(attr.name) === false) {
+          var name = attr.name;
+          var value = attr.value;
+          if (name == 'theme' && value == 'switch') {
+            value = window.currentTheme == 'dark' ? 'github-dark' : 'github-light';
+          }
+          script.setAttribute(name, value);
+        }
+      }
+      el.appendChild(script);
+    });
+  }
+  window.addEventListener('DOMContentLoaded', (event) => {
+      loadUtterances();
+  });
+</script>
+
+
+
+
+
+  
+<script src="https://buttons.github.io/buttons.js" async></script>
+
+
+
+<!-- inject -->
+
+
+  </div>
+</body>
+</html>

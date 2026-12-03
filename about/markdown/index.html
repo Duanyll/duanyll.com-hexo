@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang='zh-CN'>
+
+<head>
+  <meta name="generator" content="Hexo 8.1.2">
+  <meta name="hexo-theme" content="https://github.com/xaoxuu/hexo-theme-stellar/tree/1.21.0">
+  <meta charset="utf-8">
+  
+
+  <meta http-equiv='x-dns-prefetch-control' content='on' />
+  <link rel='dns-prefetch' href='https://gcore.jsdelivr.net'>
+  <link rel="preconnect" href="https://gcore.jsdelivr.net" crossorigin>
+  <link rel='dns-prefetch' href='//unpkg.com'>
+
+  <meta name="renderer" content="webkit">
+  <meta name="force-rendering" content="webkit">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+  <meta name="HandheldFriendly" content="True" >
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="theme-color" content="#f8f8f8">
+
+  
+  
+  <title>Markdown Writing Extensions - duanyll</title>
+
+  
+    <meta name="description" content="Posts on this site are written in Pandoc Markdown and rendered by Pandoc for both the website and the PDF export. Everything beyond plain Pandoc is implemented as a Lua filter in pandoc&#x2F;filters; each">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Markdown Writing Extensions">
+<meta property="og:url" content="https://duanyll.com/about/markdown">
+<meta property="og:site_name" content="duanyll">
+<meta property="og:description" content="Posts on this site are written in Pandoc Markdown and rendered by Pandoc for both the website and the PDF export. Everything beyond plain Pandoc is implemented as a Lua filter in pandoc&#x2F;filters; each">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://img.duanyll.com/img/1725195123578.jpg">
+<meta property="og:image" content="https://img.duanyll.com/img/1725195123586.jpg">
+<meta property="og:image" content="https://img.duanyll.com/img/1725195123578.jpg">
+<meta property="og:image" content="https://img.duanyll.com/img/1725195123586.jpg">
+<meta property="og:image" content="https://img.duanyll.com/img/1725195123565.jpg">
+<meta property="og:image" content="https://img.duanyll.com/img/1725195123565.jpg">
+<meta property="og:image" content="https://img.duanyll.com/img/1725195123578.jpg">
+<meta property="og:image" content="https://img.duanyll.com/img/1725195123586.jpg">
+<meta property="og:image" content="https://img.duanyll.com/img/1725195123578.jpg">
+<meta property="og:image" content="https://img.duanyll.com/img/1725195123586.jpg">
+<meta property="og:image" content="https://img.duanyll.com/img/1725195123565.jpg">
+<meta property="og:image" content="https://img.duanyll.com/img/1725195123578.jpg">
+<meta property="og:image" content="https://img.duanyll.com/img/1725195123586.jpg">
+<meta property="article:published_time" content="2026-12-03T10:02:24.453Z">
+<meta property="article:modified_time" content="2026-12-03T10:02:24.453Z">
+<meta property="article:author" content="duanyll">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://img.duanyll.com/img/1725195123578.jpg">
+  
+  
+  
+  
+
+  <!-- feed -->
+  
+    <link rel="alternate" href="/atom.xml" title="duanyll" type="application/atom+xml">
+  
+
+  
+    <link rel="stylesheet" href="/css/main.css?v=c055d91f">
+  
+
+  
+    <link rel="shortcut icon" href="https://cdn.duanyll.com/favicon.ico">
+  
+
+  
+
+  
+
+
+  
+
+  
+    <script>
+      var darkmodeSettings = localStorage.getItem('darkmode') || 'auto';
+      var enableDarkmode = darkmodeSettings == 'true' 
+        || (darkmodeSettings == 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      if (enableDarkmode) {
+        document.documentElement.classList.add('global-darkmode');
+      }
+      window.currentTheme = enableDarkmode ? 'dark' : 'light';
+    </script>
+  
+</head>
+
+<body>
+  
+
+
+  <div class='l_body' id='start'>
+    <aside class='l_left' layout='page'>
+    
+
+  
+
+<header class="header"><div class="logo-wrap"><a class="avatar" href="/about/"><div class="bg" style="opacity:0;background-image:url(https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.4/avatar/round/rainbow64@3x.webp);"></div><img no-lazy class="avatar" src="https://cdn.duanyll.com/android-chrome-192x192.png"></a><a class="title" href="/"><div class="main" ff="title">duanyll</div><div class="sub normal cap">qwq</div><div class="sub hover cap" style="opacity:0"> QWQ</div></a></div>
+
+<nav class="menu dis-select"><a class="nav-item" href="/">文章</a><a class="nav-item" href="/wiki/">Wiki</a><a class="nav-item active" href="/about/">关于</a></nav>
+</header>
+
+
+<div class="widgets">
+
+<widget class="widget-wrapper toc single" id="data-toc"><div class="widget-header cap dis-select"><span class="name">Markdown Writing Extensions</span></div><div class="widget-body fs14"><div class="doc-tree active"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#link-cards"><span class="toc-text">Link Cards</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#callouts-and-folds"><span class="toc-text">Callouts and Folds</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#figures-and-galleries"><span class="toc-text">Figures and Galleries</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#wide-layouts"><span class="toc-text">Wide Layouts</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#math"><span class="toc-text">Math</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#links-to-other-posts"><span class="toc-text">Links to Other Posts</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#tikz-graphics"><span class="toc-text">TikZ Graphics</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#notebook-posts"><span class="toc-text">Notebook Posts</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#plain-markdown"><span class="toc-text">Plain Markdown</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#examples-in-this-page"><span class="toc-text">Examples in This Page</span></a></li></ol></div></div></widget>
+
+<widget class="widget-wrapper search"><div class="widget-body"><div class="search-wrapper" id="search"><form class="search-form"><input type="text" class="search-input" id="search-input" placeholder="文章搜索"><svg t="1670596976048" class="icon search-icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2676" width="200" height="200"><path d="M938.2 832.6L723.8 618.1c-2.5-2.5-5.3-4.4-7.9-6.4 36.2-55.6 57.3-121.8 57.3-193.1C773.3 222.8 614.6 64 418.7 64S64 222.8 64 418.6c0 195.9 158.8 354.6 354.6 354.6 71.3 0 137.5-21.2 193.2-57.4 2 2.7 3.9 5.4 6.3 7.8L832.5 938c14.6 14.6 33.7 21.9 52.8 21.9 19.1 0 38.2-7.3 52.8-21.8 29.2-29.1 29.2-76.4 0.1-105.5M418.7 661.3C284.9 661.3 176 552.4 176 418.6 176 284.9 284.9 176 418.7 176c133.8 0 242.6 108.9 242.6 242.7 0 133.7-108.9 242.6-242.6 242.6" p-id="2677"></path></svg></form><div id="search-result"></div><div class="search-no-result">没有找到内容！</div></div></div></widget>
+</div>
+<footer class="footer dis-select"><div class="social-wrap"><a class="social" href="https://github.com/duanyll" target="_blank" rel="external nofollow noopener noreferrer"><img src="https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.9/social/08a41b181ce68.svg"/></a><a class="social" href="/about/#comments" rel="noopener noreferrer"><img src="https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.9/social/942ebbf1a4b91.svg"/></a><a class="social" href="https://www.travellings.cn/go.html" target="_blank" rel="external nofollow noopener noreferrer"><img src="https://www.travellings.cn/assets/favicon-fluent-emoji.svg"/></a><a class="social" href="javascript:darkmode.next()" rel="noopener noreferrer"><img src="/img/half-moon.svg"/></a></div></footer>
+
+    </aside>
+    <div class='l_main'>
+      
+  
+
+<header class="header mobile-only"><div class="logo-wrap"><a class="avatar" href="/about/"><div class="bg" style="opacity:0;background-image:url(https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.4/avatar/round/rainbow64@3x.webp);"></div><img no-lazy class="avatar" src="https://cdn.duanyll.com/android-chrome-192x192.png"></a><a class="title" href="/"><div class="main" ff="title">duanyll</div><div class="sub normal cap">qwq</div><div class="sub hover cap" style="opacity:0"> QWQ</div></a></div></header>
+
+
+
+      
+        
+
+
+
+    <div class="bread-nav fs12">
+      <div class="left">
+        <div id="breadcrumb">
+          <a class="cap breadcrumb" href="/">主页</a>
+          <span class="sep"></span>
+          <a class="cap breadcrumb" href="/about/markdown">Markdown Writing Extensions</a>
+        </div>
+      </div>
+    </div>
+    
+<article class="md-text content page"><h1 class="article-title"><span>Markdown Writing Extensions</span></h1><p>Posts on this site are written in <a target="_blank" rel="noopener" href="https://pandoc.org/MANUAL.html#pandocs-markdown">Pandoc Markdown</a> and rendered by Pandoc for both the website and the PDF export. Everything beyond plain Pandoc is implemented as a Lua filter in <a target="_blank" rel="noopener" href="https://github.com/duanyll/duanyll.com-hexo/tree/master/pandoc/filters">pandoc/filters</a>; each file starts with a description of the syntax it handles. <a target="_blank" rel="noopener" href="https://github.com/duanyll/duanyll.com-hexo/blob/master/pandoc/defaults.yaml">pandoc/defaults.yaml</a> lists them in order, and <a target="_blank" rel="noopener" href="https://github.com/duanyll/duanyll.com-hexo/blob/master/scripts/pandoc.js">scripts/pandoc.js</a> is the glue that makes Hexo call Pandoc. No Hexo tag plugins (<code>{% ... %}</code>) are used.</p>
+<p>This page is the reference and the test page in one. Each example shows its source and then the result, and the result is rendered from that same source, so reading through the page checks how everything is styled. Notebook posts cannot be shown inside a Markdown page; they have <a href="/2026/12/3/Distill-Layout/">a demo post</a> of their own.</p>
+<h2 id="link-cards">Link Cards</h2>
+<p>A URL in a paragraph of its own becomes a card. The title, description and icon are fetched in the browser. To set the title yourself, write a normal link with the <code>card</code> class.</p>
+<div class="sourceCode" id="cb1" data-lang="markdown"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>https://github.com/duanyll/duanyll.com-hexo</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">A custom title</span><span class="co">](https://example.com)</span>{.card}</span></code></pre></div>
+<a target="_blank" rel="noopener" href="https://github.com/duanyll/duanyll.com-hexo" class="link-card" data-autofill="title"><span class="card-site"><span class="card-icon"></span><span class="card-url">https://github.com/duanyll/duanyll.com-hexo</span></span><span class="card-title">https://github.com/duanyll/duanyll.com-hexo</span><span class="card-desc"></span></a>
+<a target="_blank" rel="noopener" href="https://example.com" class="link-card"><span class="card-site"><span class="card-icon"></span><span class="card-url">https://example.com</span></span><span class="card-title">A custom title</span><span class="card-desc"></span></a>
+<h2 id="callouts-and-folds">Callouts and Folds</h2>
+<p>Fenced divs named <code>note</code>, <code>tip</code>, <code>warning</code> or <code>danger</code> become callouts. A first paragraph that is entirely bold is the title.</p>
+<div class="sourceCode" id="cb2" data-lang="markdown"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>::: note</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>A note without a title.</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>::: tip</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>**Optional title**</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>Body. Lists, code blocks and math all work here:</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>an item with <span class="in">`inline code`</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>an item with $e^{i\pi} + 1 = 0$</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>::: warning</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>**Warning**</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>Something to be careful about.</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>::: danger</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>**Danger**</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>Something that breaks things.</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div>
+<div class="callout note">
+<p>A note without a title.</p>
+</div>
+<div class="callout tip">
+<div class="callout-title">
+Optional title
+</div>
+<p>Body. Lists, code blocks and math all work here:</p>
+<ul>
+<li>an item with <code>inline code</code></li>
+<li>an item with <span class="math inline"><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.186ex;" xmlns="http://www.w3.org/2000/svg" width="10.751ex" height="2.064ex" role="img" focusable="false" viewBox="0 -830.4 4752 912.4"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="msup"><g data-mml-node="mi"><path data-c="1D452" d="M39 168Q39 225 58 272T107 350T174 402T244 433T307 442H310Q355 442 388 420T421 355Q421 265 310 237Q261 224 176 223Q139 223 138 221Q138 219 132 186T125 128Q125 81 146 54T209 26T302 45T394 111Q403 121 406 121Q410 121 419 112T429 98T420 82T390 55T344 24T281 -1T205 -11Q126 -11 83 42T39 168ZM373 353Q367 405 305 405Q272 405 244 391T199 357T170 316T154 280T149 261Q149 260 169 260Q282 260 327 284T373 353Z"></path></g><g data-mml-node="TeXAtom" transform="translate(499,363) scale(0.707)" data-mjx-texclass="ORD"><g data-mml-node="mi"><path data-c="1D456" d="M184 600Q184 624 203 642T247 661Q265 661 277 649T290 619Q290 596 270 577T226 557Q211 557 198 567T184 600ZM21 287Q21 295 30 318T54 369T98 420T158 442Q197 442 223 419T250 357Q250 340 236 301T196 196T154 83Q149 61 149 51Q149 26 166 26Q175 26 185 29T208 43T235 78T260 137Q263 149 265 151T282 153Q302 153 302 143Q302 135 293 112T268 61T223 11T161 -11Q129 -11 102 10T74 74Q74 91 79 106T122 220Q160 321 166 341T173 380Q173 404 156 404H154Q124 404 99 371T61 287Q60 286 59 284T58 281T56 279T53 278T49 278T41 278H27Q21 284 21 287Z"></path></g><g data-mml-node="mi" transform="translate(345,0)"><path data-c="1D70B" d="M132 -11Q98 -11 98 22V33L111 61Q186 219 220 334L228 358H196Q158 358 142 355T103 336Q92 329 81 318T62 297T53 285Q51 284 38 284Q19 284 19 294Q19 300 38 329T93 391T164 429Q171 431 389 431Q549 431 553 430Q573 423 573 402Q573 371 541 360Q535 358 472 358H408L405 341Q393 269 393 222Q393 170 402 129T421 65T431 37Q431 20 417 5T381 -10Q370 -10 363 -7T347 17T331 77Q330 86 330 121Q330 170 339 226T357 318T367 358H269L268 354Q268 351 249 275T206 114T175 17Q164 -11 132 -11Z"></path></g></g></g><g data-mml-node="mo" transform="translate(1418.2,0)"><path data-c="2B" d="M56 237T56 250T70 270H369V420L370 570Q380 583 389 583Q402 583 409 568V270H707Q722 262 722 250T707 230H409V-68Q401 -82 391 -82H389H387Q375 -82 369 -68V230H70Q56 237 56 250Z"></path></g><g data-mml-node="mn" transform="translate(2418.4,0)"><path data-c="31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z"></path></g><g data-mml-node="mo" transform="translate(3196.2,0)"><path data-c="3D" d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z"></path></g><g data-mml-node="mn" transform="translate(4252,0)"><path data-c="30" d="M96 585Q152 666 249 666Q297 666 345 640T423 548Q460 465 460 320Q460 165 417 83Q397 41 362 16T301 -15T250 -22Q224 -22 198 -16T137 16T82 83Q39 165 39 320Q39 494 96 585ZM321 597Q291 629 250 629Q208 629 178 597Q153 571 145 525T137 333Q137 175 145 125T181 46Q209 16 250 16Q290 16 318 46Q347 76 354 130T362 333Q362 478 354 524T321 597Z"></path></g></g></g></svg></mjx-container></span></li>
+</ul>
+</div>
+<div class="callout warning">
+<div class="callout-title">
+Warning
+</div>
+<p>Something to be careful about.</p>
+</div>
+<div class="callout danger">
+<div class="callout-title">
+Danger
+</div>
+<p>Something that breaks things.</p>
+</div>
+<p><code>fold</code> (collapsed) and <code>fold-open</code> (expanded) become <code>&lt;details&gt;</code>, with the first paragraph as the summary. The two kinds can be combined as <code>::: {.fold .warning}</code>.</p>
+<div class="sourceCode" id="cb3" data-lang="markdown"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>::: fold</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>Summary line, click to open</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>Body of the fold.</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>::: fold-open</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>This one starts open</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>Body of the fold.</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>::: {.fold .warning}</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>A fold in a callout color</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>Body of the fold.</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div>
+<details class="fold"><summary>
+Summary line, click to open
+</summary><div class="fold-body">
+<p>Body of the fold.</p>
+</div></details>
+<details class="fold" open=""><summary>
+This one starts open
+</summary><div class="fold-body">
+<p>Body of the fold.</p>
+</div></details>
+<details class="fold warning"><summary>
+A fold in a callout color
+</summary><div class="fold-body">
+<p>Body of the fold.</p>
+</div></details>
+<p>A blank line is required before the opening <code>:::</code>, and before the closing <code>:::</code> when the body ends with a list or a quote (otherwise Prettier folds the fence into the last item). The build warns about any <code>:::</code> that ends up as plain text.</p>
+<p>Any other <code>::: name</code> or <code>[text]{.name}</code> is passed through as a <code>&lt;div&gt;</code> or <code>&lt;span&gt;</code> with that class, so a new effect only needs CSS.</p>
+<h2 id="figures-and-galleries">Figures and Galleries</h2>
+<p>An image with alt text, alone in a paragraph, becomes a figure with the alt text as its caption (Markdown and math are allowed in it). An image with empty alt text has no caption. Clicking an image opens a viewer that steps through the images of the post.</p>
+<div class="sourceCode" id="cb4" data-lang="markdown"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="al">![A caption with *emphasis* and $x^2$](https://img.duanyll.com/img/1725195123578.jpg)</span>{width=60%}</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="al">![](https://img.duanyll.com/img/1725195123586.jpg)</span>{width=40%}</span></code></pre></div>
+<figure>
+<img src="https://img.duanyll.com/img/1725195123578.jpg" style="width:60.0%" loading="lazy" alt="A caption with emphasis and x^2">
+<figcaption aria-hidden="true">A caption with <em>emphasis</em> and <span class="math inline"><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.025ex;" xmlns="http://www.w3.org/2000/svg" width="2.282ex" height="1.912ex" role="img" focusable="false" viewBox="0 -833.9 1008.6 844.9"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="msup"><g data-mml-node="mi"><path data-c="1D465" d="M52 289Q59 331 106 386T222 442Q257 442 286 424T329 379Q371 442 430 442Q467 442 494 420T522 361Q522 332 508 314T481 292T458 288Q439 288 427 299T415 328Q415 374 465 391Q454 404 425 404Q412 404 406 402Q368 386 350 336Q290 115 290 78Q290 50 306 38T341 26Q378 26 414 59T463 140Q466 150 469 151T485 153H489Q504 153 504 145Q504 144 502 134Q486 77 440 33T333 -11Q263 -11 227 52Q186 -10 133 -10H127Q78 -10 57 16T35 71Q35 103 54 123T99 143Q142 143 142 101Q142 81 130 66T107 46T94 41L91 40Q91 39 97 36T113 29T132 26Q168 26 194 71Q203 87 217 139T245 247T261 313Q266 340 266 352Q266 380 251 392T217 404Q177 404 142 372T93 290Q91 281 88 280T72 278H58Q52 284 52 289Z"></path></g><g data-mml-node="mn" transform="translate(605,363) scale(0.707)"><path data-c="32" d="M109 429Q82 429 66 447T50 491Q50 562 103 614T235 666Q326 666 387 610T449 465Q449 422 429 383T381 315T301 241Q265 210 201 149L142 93L218 92Q375 92 385 97Q392 99 409 186V189H449V186Q448 183 436 95T421 3V0H50V19V31Q50 38 56 46T86 81Q115 113 136 137Q145 147 170 174T204 211T233 244T261 278T284 308T305 340T320 369T333 401T340 431T343 464Q343 527 309 573T212 619Q179 619 154 602T119 569T109 550Q109 549 114 549Q132 549 151 535T170 489Q170 464 154 447T109 429Z"></path></g></g></g></g></svg></mjx-container></span></figcaption>
+</figure>
+<p><img src="https://img.duanyll.com/img/1725195123586.jpg" style="width:40.0%" loading="lazy"></p>
+<p>Wrap several images in a <code>gallery</code> div to lay them out in a row. A row that does not fit scrolls sideways.</p>
+<div class="sourceCode" id="cb5" data-lang="markdown"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>::: gallery</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="al">![](https://img.duanyll.com/img/1725195123578.jpg)</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="al">![](https://img.duanyll.com/img/1725195123586.jpg)</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="al">![](https://img.duanyll.com/img/1725195123565.jpg)</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div>
+<div class="gallery">
+<img src="https://img.duanyll.com/img/1725195123578.jpg" loading="lazy"><img src="https://img.duanyll.com/img/1725195123586.jpg" loading="lazy"><img src="https://img.duanyll.com/img/1725195123565.jpg" loading="lazy">
+</div>
+<h2 id="wide-layouts">Wide Layouts</h2>
+<p>A block can be made wider than the text column with the layout classes from <a target="_blank" rel="noopener" href="https://distill.pub">Distill</a>. Put the class on an image, or wrap any other content (tables, code, galleries, TikZ) in a fenced div. The page is sidebar, text, then free space on the right, and the sidebar stays in the viewport while the text scrolls, so wide blocks grow to the right. Only <code>l-screen</code> crosses the sidebar, and the parts of the sidebar it touches fade out while it passes.</p>
+<table>
+<colgroup>
+<col style="width: 18%">
+<col style="width: 81%">
+</colgroup>
+<thead>
+<tr>
+<th>Class</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>l-body-outset</code></td>
+<td>Slightly wider than the text on both sides</td>
+</tr>
+<tr>
+<td><code>l-page</code></td>
+<td>Text column plus the free space on its right, up to 984px</td>
+</tr>
+<tr>
+<td><code>l-page-outset</code></td>
+<td>A little wider than <code>l-page</code></td>
+</tr>
+<tr>
+<td><code>l-screen</code></td>
+<td>The whole viewport width, drawn as a tinted band</td>
+</tr>
+<tr>
+<td><code>l-screen-inset</code></td>
+<td>The whole viewport width with a margin on both sides</td>
+</tr>
+<tr>
+<td><code>l-gutter</code></td>
+<td>A side note in the free space on the right, next to the block after it</td>
+</tr>
+</tbody>
+</table>
+<p>On narrow windows the free space disappears: <code>l-page</code> falls back to the text width, a side note moves into the text, and on phones every wide block spans the screen.</p>
+<p>A class on an image moves to its figure, and the caption stays in the text column:</p>
+<div class="sourceCode" id="cb6" data-lang="markdown"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="al">![An image with `l-body-outset`](https://img.duanyll.com/img/1725195123565.jpg)</span>{.l-body-outset}</span></code></pre></div>
+<figure class="l-body-outset">
+<img src="https://img.duanyll.com/img/1725195123565.jpg" loading="lazy" alt="An image with l-body-outset">
+<figcaption aria-hidden="true">An image with <code>l-body-outset</code></figcaption>
+</figure>
+<p>Anything else is wrapped in a div:</p>
+<div class="sourceCode" id="cb7" data-lang="markdown"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>::: l-body-outset</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="in">```python</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> cosine_with_warmup(step: <span class="bu">int</span>, total: <span class="bu">int</span>, warmup: <span class="bu">int</span>, peak: <span class="bu">float</span>) <span class="op">-&gt;</span> <span class="bu">float</span>:</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Linear warmup to the peak, then a cosine decay to zero. A slightly wider block fits a few more characters."""</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> step <span class="op">&lt;</span> warmup:</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> peak <span class="op">*</span> step <span class="op">/</span> warmup</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="fl">0.5</span> <span class="op">*</span> peak <span class="op">*</span> (<span class="dv">1</span> <span class="op">+</span> math.cos(math.pi <span class="op">*</span> (step <span class="op">-</span> warmup) <span class="op">/</span> (total <span class="op">-</span> warmup)))</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div>
+<div class="l-body-outset">
+<div class="sourceCode" id="cb8" data-lang="python"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> cosine_with_warmup(step: <span class="bu">int</span>, total: <span class="bu">int</span>, warmup: <span class="bu">int</span>, peak: <span class="bu">float</span>) <span class="op">-&gt;</span> <span class="bu">float</span>:</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Linear warmup to the peak, then a cosine decay to zero. A slightly wider block fits a few more characters."""</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> step <span class="op">&lt;</span> warmup:</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> peak <span class="op">*</span> step <span class="op">/</span> warmup</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="fl">0.5</span> <span class="op">*</span> peak <span class="op">*</span> (<span class="dv">1</span> <span class="op">+</span> math.cos(math.pi <span class="op">*</span> (step <span class="op">-</span> warmup) <span class="op">/</span> (total <span class="op">-</span> warmup)))</span></code></pre></div>
+</div>
+<p>To caption something that is not an image, wrap it in a <code>figure</code> div; its last paragraph is the caption.</p>
+<div class="sourceCode" id="cb9" data-lang="markdown"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>::: {.figure .l-page}</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Model <span class="pp">|</span> Parameters <span class="pp">|</span> Layers <span class="pp">|</span> Hidden size <span class="pp">|</span> Heads <span class="pp">|</span> Learning rate <span class="pp">|</span> Batch size <span class="pp">|</span> Top-1 <span class="pp">|</span> Top-5 <span class="pp">|</span> Training time <span class="pp">|</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="pp">| -----</span> <span class="pp">| ----------</span> <span class="pp">| ------</span> <span class="pp">| -----------</span> <span class="pp">| -----</span> <span class="pp">| -------------</span> <span class="pp">| ----------</span> <span class="pp">| -----</span> <span class="pp">| -----</span> <span class="pp">| -------------</span> <span class="pp">|</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Small <span class="pp">|</span> 22 M       <span class="pp">|</span> 12     <span class="pp">|</span> 384         <span class="pp">|</span> 6     <span class="pp">|</span> 5e-4          <span class="pp">|</span> 1024       <span class="pp">|</span> 71.2% <span class="pp">|</span> 90.4% <span class="pp">|</span> 14 hours      <span class="pp">|</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Base  <span class="pp">|</span> 86 M       <span class="pp">|</span> 12     <span class="pp">|</span> 768         <span class="pp">|</span> 12    <span class="pp">|</span> 5e-4          <span class="pp">|</span> 1024       <span class="pp">|</span> 78.3% <span class="pp">|</span> 94.1% <span class="pp">|</span> 31 hours      <span class="pp">|</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Large <span class="pp">|</span> 307 M      <span class="pp">|</span> 24     <span class="pp">|</span> 1024        <span class="pp">|</span> 16    <span class="pp">|</span> 3e-4          <span class="pp">|</span> 512        <span class="pp">|</span> 83.0% <span class="pp">|</span> 96.5% <span class="pp">|</span> 96 hours      <span class="pp">|</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>A table with many columns in <span class="in">`l-page`</span>, captioned with a <span class="in">`figure`</span> div.</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div>
+<figure class="l-page">
+<table style="width:99%;">
+<colgroup>
+<col style="width: 6%">
+<col style="width: 12%">
+<col style="width: 7%">
+<col style="width: 13%">
+<col style="width: 6%">
+<col style="width: 15%">
+<col style="width: 12%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 15%">
+</colgroup>
+<thead>
+<tr>
+<th>Model</th>
+<th>Parameters</th>
+<th>Layers</th>
+<th>Hidden size</th>
+<th>Heads</th>
+<th>Learning rate</th>
+<th>Batch size</th>
+<th>Top-1</th>
+<th>Top-5</th>
+<th>Training time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Small</td>
+<td>22 M</td>
+<td>12</td>
+<td>384</td>
+<td>6</td>
+<td>5e-4</td>
+<td>1024</td>
+<td>71.2%</td>
+<td>90.4%</td>
+<td>14 hours</td>
+</tr>
+<tr>
+<td>Base</td>
+<td>86 M</td>
+<td>12</td>
+<td>768</td>
+<td>12</td>
+<td>5e-4</td>
+<td>1024</td>
+<td>78.3%</td>
+<td>94.1%</td>
+<td>31 hours</td>
+</tr>
+<tr>
+<td>Large</td>
+<td>307 M</td>
+<td>24</td>
+<td>1024</td>
+<td>16</td>
+<td>3e-4</td>
+<td>512</td>
+<td>83.0%</td>
+<td>96.5%</td>
+<td>96 hours</td>
+</tr>
+</tbody>
+</table>
+<figcaption>A table with many columns in <code>l-page</code>, captioned with a <code>figure</code> div.</figcaption>
+</figure>
+<p>A side note is written before the paragraph it belongs to:</p>
+<div class="sourceCode" id="cb10" data-lang="markdown"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>::: l-gutter</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>A side note. A remark, a source or an aside goes here without interrupting the text.</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>The paragraph next to the side note. The note is set in a smaller size and a lighter color, and its width follows the free space on the right. The text column keeps its width whether or not there is something beside it, and this paragraph is long enough to show how the first lines of the two align.</span></code></pre></div>
+<div class="l-gutter">
+<p>A side note. A remark, a source or an aside goes here without interrupting the text.</p>
+</div>
+<p>The paragraph next to the side note. The note is set in a smaller size and a lighter color, and its width follows the free space on the right. The text column keeps its width whether or not there is something beside it, and this paragraph is long enough to show how the first lines of the two align.</p>
+<p>Pandoc’s <code>columns</code> / <code>column</code> divs lay blocks out side by side and can take a layout class too. On phones the columns stack.</p>
+<div class="sourceCode" id="cb11" data-lang="markdown"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>:::: {.columns .l-page-outset}</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>::: column</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="al">![Left column](https://img.duanyll.com/img/1725195123578.jpg)</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>::: column</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="al">![Right column](https://img.duanyll.com/img/1725195123586.jpg)</span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>::::</span></code></pre></div>
+<div class="columns l-page-outset">
+<div class="column">
+<figure>
+<img src="https://img.duanyll.com/img/1725195123578.jpg" loading="lazy" alt="Left column">
+<figcaption aria-hidden="true">Left column</figcaption>
+</figure>
+</div><div class="column">
+<figure>
+<img src="https://img.duanyll.com/img/1725195123586.jpg" loading="lazy" alt="Right column">
+<figcaption aria-hidden="true">Right column</figcaption>
+</figure>
+</div>
+</div>
+<p>The two full-width classes draw a tinted band across the viewport:</p>
+<div class="sourceCode" id="cb12" data-lang="markdown"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>::: {.gallery .l-screen}</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="al">![](https://img.duanyll.com/img/1725195123578.jpg)</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="al">![](https://img.duanyll.com/img/1725195123586.jpg)</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="al">![](https://img.duanyll.com/img/1725195123565.jpg)</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="al">![](https://img.duanyll.com/img/1725195123578.jpg)</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="al">![](https://img.duanyll.com/img/1725195123586.jpg)</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>A paragraph between the two bands. While a band passes the sidebar, the parts of the sidebar it touches fade out, and they come back once it has scrolled past.</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>::: {.figure .l-screen-inset}</span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Model <span class="pp">|</span> Parameters <span class="pp">|</span> Layers <span class="pp">|</span> Hidden size <span class="pp">|</span> Heads <span class="pp">|</span> Learning rate <span class="pp">|</span> Batch size <span class="pp">|</span> Top-1 <span class="pp">|</span> Top-5 <span class="pp">|</span> Training time <span class="pp">|</span></span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a><span class="pp">| -----</span> <span class="pp">| ----------</span> <span class="pp">| ------</span> <span class="pp">| -----------</span> <span class="pp">| -----</span> <span class="pp">| -------------</span> <span class="pp">| ----------</span> <span class="pp">| -----</span> <span class="pp">| -----</span> <span class="pp">| -------------</span> <span class="pp">|</span></span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Small <span class="pp">|</span> 22 M       <span class="pp">|</span> 12     <span class="pp">|</span> 384         <span class="pp">|</span> 6     <span class="pp">|</span> 5e-4          <span class="pp">|</span> 1024       <span class="pp">|</span> 71.2% <span class="pp">|</span> 90.4% <span class="pp">|</span> 14 hours      <span class="pp">|</span></span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Base  <span class="pp">|</span> 86 M       <span class="pp">|</span> 12     <span class="pp">|</span> 768         <span class="pp">|</span> 12    <span class="pp">|</span> 5e-4          <span class="pp">|</span> 1024       <span class="pp">|</span> 78.3% <span class="pp">|</span> 94.1% <span class="pp">|</span> 31 hours      <span class="pp">|</span></span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a>The same table in <span class="in">`l-screen-inset`</span>, which keeps a margin on both sides.</span>
+<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div>
+<div class="gallery l-screen">
+<img src="https://img.duanyll.com/img/1725195123578.jpg" loading="lazy"><img src="https://img.duanyll.com/img/1725195123586.jpg" loading="lazy"><img src="https://img.duanyll.com/img/1725195123565.jpg" loading="lazy"><img src="https://img.duanyll.com/img/1725195123578.jpg" loading="lazy"><img src="https://img.duanyll.com/img/1725195123586.jpg" loading="lazy">
+</div>
+<p>A paragraph between the two bands. While a band passes the sidebar, the parts of the sidebar it touches fade out, and they come back once it has scrolled past.</p>
+<figure class="l-screen-inset">
+<table style="width:99%;">
+<colgroup>
+<col style="width: 6%">
+<col style="width: 12%">
+<col style="width: 7%">
+<col style="width: 13%">
+<col style="width: 6%">
+<col style="width: 15%">
+<col style="width: 12%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 15%">
+</colgroup>
+<thead>
+<tr>
+<th>Model</th>
+<th>Parameters</th>
+<th>Layers</th>
+<th>Hidden size</th>
+<th>Heads</th>
+<th>Learning rate</th>
+<th>Batch size</th>
+<th>Top-1</th>
+<th>Top-5</th>
+<th>Training time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Small</td>
+<td>22 M</td>
+<td>12</td>
+<td>384</td>
+<td>6</td>
+<td>5e-4</td>
+<td>1024</td>
+<td>71.2%</td>
+<td>90.4%</td>
+<td>14 hours</td>
+</tr>
+<tr>
+<td>Base</td>
+<td>86 M</td>
+<td>12</td>
+<td>768</td>
+<td>12</td>
+<td>5e-4</td>
+<td>1024</td>
+<td>78.3%</td>
+<td>94.1%</td>
+<td>31 hours</td>
+</tr>
+</tbody>
+</table>
+<figcaption>The same table in <code>l-screen-inset</code>, which keeps a margin on both sides.</figcaption>
+</figure>
+<h2 id="math">Math</h2>
+<p>Formulas are written in TeX and rendered to SVG at build time, so the page loads no math script. Display formulas are numbered, and <code>\label</code> with <code>\eqref</code> works within a post. <a target="_blank" rel="noopener" href="https://github.com/duanyll/duanyll.com-hexo/blob/master/_config.yml"><code>_config.yml</code></a> defines macros such as <code>\R</code>, <code>\argmin</code> and <code>\d</code> for the site; <a target="_blank" rel="noopener" href="https://github.com/duanyll/duanyll.com-hexo/blob/master/.vscode/settings.json">.vscode/settings.json</a> repeats them for the preview of the <a target="_blank" rel="noopener" href="https://marketplace.visualstudio.com/items?itemName=yzhang.markdown-all-in-one">Markdown All in One</a> extension in VS Code.</p>
+<div class="sourceCode" id="cb13" data-lang="markdown"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>Inline math such as $\eta_t \in \R$ sits in the line of text. The minimizer in $\eqref{eq:demo}$ is found by gradient descent.</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>\theta^* = \argmin_{\theta \in \R^n} \int_0^1 \left<span class="sc">\|</span> v_\theta(x_t, t) - \dot{x}_t \right<span class="sc">\|</span>^2 \d t \label{eq:demo}</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>$$</span></code></pre></div>
+<p>Inline math such as <span class="math inline"><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.489ex;" xmlns="http://www.w3.org/2000/svg" width="6.289ex" height="2.034ex" role="img" focusable="false" viewBox="0 -683 2779.8 899"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="msub"><g data-mml-node="mi"><path data-c="1D702" d="M21 287Q22 290 23 295T28 317T38 348T53 381T73 411T99 433T132 442Q156 442 175 435T205 417T221 395T229 376L231 369Q231 367 232 367L243 378Q304 442 382 442Q436 442 469 415T503 336V326Q503 302 439 53Q381 -182 377 -189Q364 -216 332 -216Q319 -216 310 -208T299 -186Q299 -177 358 57L420 307Q423 322 423 345Q423 404 379 404H374Q288 404 229 303L222 291L189 157Q156 26 151 16Q138 -11 108 -11Q95 -11 87 -5T76 7T74 17Q74 30 114 189T154 366Q154 405 128 405Q107 405 92 377T68 316T57 280Q55 278 41 278H27Q21 284 21 287Z"></path></g><g data-mml-node="mi" transform="translate(530,-150) scale(0.707)"><path data-c="1D461" d="M26 385Q19 392 19 395Q19 399 22 411T27 425Q29 430 36 430T87 431H140L159 511Q162 522 166 540T173 566T179 586T187 603T197 615T211 624T229 626Q247 625 254 615T261 596Q261 589 252 549T232 470L222 433Q222 431 272 431H323Q330 424 330 420Q330 398 317 385H210L174 240Q135 80 135 68Q135 26 162 26Q197 26 230 60T283 144Q285 150 288 151T303 153H307Q322 153 322 145Q322 142 319 133Q314 117 301 95T267 48T216 6T155 -11Q125 -11 98 4T59 56Q57 64 57 83V101L92 241Q127 382 128 383Q128 385 77 385H26Z"></path></g></g><g data-mml-node="mo" transform="translate(1113,0)"><path data-c="2208" d="M84 250Q84 372 166 450T360 539Q361 539 377 539T419 540T469 540H568Q583 532 583 520Q583 511 570 501L466 500Q355 499 329 494Q280 482 242 458T183 409T147 354T129 306T124 272V270H568Q583 262 583 250T568 230H124V228Q124 207 134 177T167 112T231 48T328 7Q355 1 466 0H570Q583 -10 583 -20Q583 -32 568 -40H471Q464 -40 446 -40T417 -41Q262 -41 172 45Q84 127 84 250Z"></path></g><g data-mml-node="TeXAtom" data-mjx-texclass="ORD" transform="translate(2057.8,0)"><g data-mml-node="mi"><path data-c="211D" d="M17 665Q17 672 28 683H221Q415 681 439 677Q461 673 481 667T516 654T544 639T566 623T584 607T597 592T607 578T614 565T618 554L621 548Q626 530 626 497Q626 447 613 419Q578 348 473 326L455 321Q462 310 473 292T517 226T578 141T637 72T686 35Q705 30 705 16Q705 7 693 -1H510Q503 6 404 159L306 310H268V183Q270 67 271 59Q274 42 291 38Q295 37 319 35Q344 35 353 28Q362 17 353 3L346 -1H28Q16 5 16 16Q16 35 55 35Q96 38 101 52Q106 60 106 341T101 632Q95 645 55 648Q17 648 17 665ZM241 35Q238 42 237 45T235 78T233 163T233 337V621L237 635L244 648H133Q136 641 137 638T139 603T141 517T141 341Q141 131 140 89T134 37Q133 36 133 35H241ZM457 496Q457 540 449 570T425 615T400 634T377 643Q374 643 339 648Q300 648 281 635Q271 628 270 610T268 481V346H284Q327 346 375 352Q421 364 439 392T457 496ZM492 537T492 496T488 427T478 389T469 371T464 361Q464 360 465 360Q469 360 497 370Q593 400 593 495Q593 592 477 630L457 637L461 626Q474 611 488 561Q492 537 492 496ZM464 243Q411 317 410 317Q404 317 401 315Q384 315 370 312H346L526 35H619L606 50Q553 109 464 243Z"></path></g></g></g></g></svg></mjx-container></span> sits in the line of text. The minimizer in <span class="math inline"><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.566ex;" xmlns="http://www.w3.org/2000/svg" width="2.891ex" height="2.262ex" role="img" focusable="false" viewBox="0 -750 1278 1000"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><a href="#mjx-eqn%3Aeq%3Ademo"><g data-mml-node="mrow" class=" MathJax_ref"><rect data-hitbox="true" fill="none" stroke="none" pointer-events="all" width="1278" height="1000" y="-250"></rect><g data-mml-node="mtext"><path data-c="28" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z"></path><path data-c="31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z" transform="translate(389,0)"></path><path data-c="29" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z" transform="translate(889,0)"></path></g></g></a></g></g></svg></mjx-container></span> is found by gradient descent.</p>
+<p><span class="math display"><mjx-container class="MathJax" jax="SVG" display="true" width="full" style="min-width: 44.007ex;"><svg style="vertical-align: -2.329ex; min-width: 44.007ex;" xmlns="http://www.w3.org/2000/svg" width="100%" height="5.789ex" role="img" focusable="false"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(0.0181,-0.0181) translate(0, -1529.4)"><g data-mml-node="math"><g data-mml-node="mtable" transform="translate(2078,0) translate(-2078,0)"><g transform="translate(0 1529.4) matrix(1 0 0 -1 0 0) scale(55.25)"><svg data-table="true" preserveAspectRatio="xMidYMid" viewBox="7647.4 -1529.4 1 2558.8"><g transform="matrix(1 0 0 -1 0 0)"><g data-mml-node="mlabeledtr" transform="translate(0,-29.6)"><g data-mml-node="mtd"><g data-mml-node="msup"><g data-mml-node="mi"><path data-c="1D703" d="M35 200Q35 302 74 415T180 610T319 704Q320 704 327 704T339 705Q393 701 423 656Q462 596 462 495Q462 380 417 261T302 66T168 -10H161Q125 -10 99 10T60 63T41 130T35 200ZM383 566Q383 668 330 668Q294 668 260 623T204 521T170 421T157 371Q206 370 254 370L351 371Q352 372 359 404T375 484T383 566ZM113 132Q113 26 166 26Q181 26 198 36T239 74T287 161T335 307L340 324H145Q145 321 136 286T120 208T113 132Z"></path></g><g data-mml-node="mo" transform="translate(502,413) scale(0.707)"><path data-c="2217" d="M229 286Q216 420 216 436Q216 454 240 464Q241 464 245 464T251 465Q263 464 273 456T283 436Q283 419 277 356T270 286L328 328Q384 369 389 372T399 375Q412 375 423 365T435 338Q435 325 425 315Q420 312 357 282T289 250L355 219L425 184Q434 175 434 161Q434 146 425 136T401 125Q393 125 383 131T328 171L270 213Q283 79 283 63Q283 53 276 44T250 35Q231 35 224 44T216 63Q216 80 222 143T229 213L171 171Q115 130 110 127Q106 124 100 124Q87 124 76 134T64 161Q64 166 64 169T67 175T72 181T81 188T94 195T113 204T138 215T170 230T210 250L74 315Q65 324 65 338Q65 353 74 363T98 374Q106 374 116 368T171 328L229 286Z"></path></g></g><g data-mml-node="mo" transform="translate(1183.3,0)"><path data-c="3D" d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z"></path></g><g data-mml-node="munder" transform="translate(2239.1,0)"><g data-mml-node="TeXAtom" data-mjx-texclass="OP"><g data-mml-node="mi"><path data-c="61" d="M137 305T115 305T78 320T63 359Q63 394 97 421T218 448Q291 448 336 416T396 340Q401 326 401 309T402 194V124Q402 76 407 58T428 40Q443 40 448 56T453 109V145H493V106Q492 66 490 59Q481 29 455 12T400 -6T353 12T329 54V58L327 55Q325 52 322 49T314 40T302 29T287 17T269 6T247 -2T221 -8T190 -11Q130 -11 82 20T34 107Q34 128 41 147T68 188T116 225T194 253T304 268H318V290Q318 324 312 340Q290 411 215 411Q197 411 181 410T156 406T148 403Q170 388 170 359Q170 334 154 320ZM126 106Q126 75 150 51T209 26Q247 26 276 49T315 109Q317 116 318 175Q318 233 317 233Q309 233 296 232T251 223T193 203T147 166T126 106Z"></path><path data-c="72" d="M36 46H50Q89 46 97 60V68Q97 77 97 91T98 122T98 161T98 203Q98 234 98 269T98 328L97 351Q94 370 83 376T38 385H20V408Q20 431 22 431L32 432Q42 433 60 434T96 436Q112 437 131 438T160 441T171 442H174V373Q213 441 271 441H277Q322 441 343 419T364 373Q364 352 351 337T313 322Q288 322 276 338T263 372Q263 381 265 388T270 400T273 405Q271 407 250 401Q234 393 226 386Q179 341 179 207V154Q179 141 179 127T179 101T180 81T180 66V61Q181 59 183 57T188 54T193 51T200 49T207 48T216 47T225 47T235 46T245 46H276V0H267Q249 3 140 3Q37 3 28 0H20V46H36Z" transform="translate(500,0)"></path><path data-c="67" d="M329 409Q373 453 429 453Q459 453 472 434T485 396Q485 382 476 371T449 360Q416 360 412 390Q410 404 415 411Q415 412 416 414V415Q388 412 363 393Q355 388 355 386Q355 385 359 381T368 369T379 351T388 325T392 292Q392 230 343 187T222 143Q172 143 123 171Q112 153 112 133Q112 98 138 81Q147 75 155 75T227 73Q311 72 335 67Q396 58 431 26Q470 -13 470 -72Q470 -139 392 -175Q332 -206 250 -206Q167 -206 107 -175Q29 -140 29 -75Q29 -39 50 -15T92 18L103 24Q67 55 67 108Q67 155 96 193Q52 237 52 292Q52 355 102 398T223 442Q274 442 318 416L329 409ZM299 343Q294 371 273 387T221 404Q192 404 171 388T145 343Q142 326 142 292Q142 248 149 227T179 192Q196 182 222 182Q244 182 260 189T283 207T294 227T299 242Q302 258 302 292T299 343ZM403 -75Q403 -50 389 -34T348 -11T299 -2T245 0H218Q151 0 138 -6Q118 -15 107 -34T95 -74Q95 -84 101 -97T122 -127T170 -155T250 -167Q319 -167 361 -139T403 -75Z" transform="translate(892,0)"></path></g><g data-mml-node="mstyle" transform="translate(1392,0)"><g data-mml-node="mspace"></g></g><g data-mml-node="mi" transform="translate(1725.7,0)"><path data-c="6D" d="M41 46H55Q94 46 102 60V68Q102 77 102 91T102 122T103 161T103 203Q103 234 103 269T102 328V351Q99 370 88 376T43 385H25V408Q25 431 27 431L37 432Q47 433 65 434T102 436Q119 437 138 438T167 441T178 442H181V402Q181 364 182 364T187 369T199 384T218 402T247 421T285 437Q305 442 336 442Q351 442 364 440T387 434T406 426T421 417T432 406T441 395T448 384T452 374T455 366L457 361L460 365Q463 369 466 373T475 384T488 397T503 410T523 422T546 432T572 439T603 442Q729 442 740 329Q741 322 741 190V104Q741 66 743 59T754 49Q775 46 803 46H819V0H811L788 1Q764 2 737 2T699 3Q596 3 587 0H579V46H595Q656 46 656 62Q657 64 657 200Q656 335 655 343Q649 371 635 385T611 402T585 404Q540 404 506 370Q479 343 472 315T464 232V168V108Q464 78 465 68T468 55T477 49Q498 46 526 46H542V0H534L510 1Q487 2 460 2T422 3Q319 3 310 0H302V46H318Q379 46 379 62Q380 64 380 200Q379 335 378 343Q372 371 358 385T334 402T308 404Q263 404 229 370Q202 343 195 315T187 232V168V108Q187 78 188 68T191 55T200 49Q221 46 249 46H265V0H257L234 1Q210 2 183 2T145 3Q42 3 33 0H25V46H41Z"></path><path data-c="69" d="M69 609Q69 637 87 653T131 669Q154 667 171 652T188 609Q188 579 171 564T129 549Q104 549 87 564T69 609ZM247 0Q232 3 143 3Q132 3 106 3T56 1L34 0H26V46H42Q70 46 91 49Q100 53 102 60T104 102V205V293Q104 345 102 359T88 378Q74 385 41 385H30V408Q30 431 32 431L42 432Q52 433 70 434T106 436Q123 437 142 438T171 441T182 442H185V62Q190 52 197 50T232 46H255V0H247Z" transform="translate(833,0)"></path><path data-c="6E" d="M41 46H55Q94 46 102 60V68Q102 77 102 91T102 122T103 161T103 203Q103 234 103 269T102 328V351Q99 370 88 376T43 385H25V408Q25 431 27 431L37 432Q47 433 65 434T102 436Q119 437 138 438T167 441T178 442H181V402Q181 364 182 364T187 369T199 384T218 402T247 421T285 437Q305 442 336 442Q450 438 463 329Q464 322 464 190V104Q464 66 466 59T477 49Q498 46 526 46H542V0H534L510 1Q487 2 460 2T422 3Q319 3 310 0H302V46H318Q379 46 379 62Q380 64 380 200Q379 335 378 343Q372 371 358 385T334 402T308 404Q263 404 229 370Q202 343 195 315T187 232V168V108Q187 78 188 68T191 55T200 49Q221 46 249 46H265V0H257L234 1Q210 2 183 2T145 3Q42 3 33 0H25V46H41Z" transform="translate(1111,0)"></path></g></g><g data-mml-node="TeXAtom" transform="translate(860.1,-871.5) scale(0.707)" data-mjx-texclass="ORD"><g data-mml-node="mi"><path data-c="1D703" d="M35 200Q35 302 74 415T180 610T319 704Q320 704 327 704T339 705Q393 701 423 656Q462 596 462 495Q462 380 417 261T302 66T168 -10H161Q125 -10 99 10T60 63T41 130T35 200ZM383 566Q383 668 330 668Q294 668 260 623T204 521T170 421T157 371Q206 370 254 370L351 371Q352 372 359 404T375 484T383 566ZM113 132Q113 26 166 26Q181 26 198 36T239 74T287 161T335 307L340 324H145Q145 321 136 286T120 208T113 132Z"></path></g><g data-mml-node="mo" transform="translate(469,0)"><path data-c="2208" d="M84 250Q84 372 166 450T360 539Q361 539 377 539T419 540T469 540H568Q583 532 583 520Q583 511 570 501L466 500Q355 499 329 494Q280 482 242 458T183 409T147 354T129 306T124 272V270H568Q583 262 583 250T568 230H124V228Q124 207 134 177T167 112T231 48T328 7Q355 1 466 0H570Q583 -10 583 -20Q583 -32 568 -40H471Q464 -40 446 -40T417 -41Q262 -41 172 45Q84 127 84 250Z"></path></g><g data-mml-node="msup" transform="translate(1136,0)"><g data-mml-node="TeXAtom" data-mjx-texclass="ORD"><g data-mml-node="mi"><path data-c="211D" d="M17 665Q17 672 28 683H221Q415 681 439 677Q461 673 481 667T516 654T544 639T566 623T584 607T597 592T607 578T614 565T618 554L621 548Q626 530 626 497Q626 447 613 419Q578 348 473 326L455 321Q462 310 473 292T517 226T578 141T637 72T686 35Q705 30 705 16Q705 7 693 -1H510Q503 6 404 159L306 310H268V183Q270 67 271 59Q274 42 291 38Q295 37 319 35Q344 35 353 28Q362 17 353 3L346 -1H28Q16 5 16 16Q16 35 55 35Q96 38 101 52Q106 60 106 341T101 632Q95 645 55 648Q17 648 17 665ZM241 35Q238 42 237 45T235 78T233 163T233 337V621L237 635L244 648H133Q136 641 137 638T139 603T141 517T141 341Q141 131 140 89T134 37Q133 36 133 35H241ZM457 496Q457 540 449 570T425 615T400 634T377 643Q374 643 339 648Q300 648 281 635Q271 628 270 610T268 481V346H284Q327 346 375 352Q421 364 439 392T457 496ZM492 537T492 496T488 427T478 389T469 371T464 361Q464 360 465 360Q469 360 497 370Q593 400 593 495Q593 592 477 630L457 637L461 626Q474 611 488 561Q492 537 492 496ZM464 243Q411 317 410 317Q404 317 401 315Q384 315 370 312H346L526 35H619L606 50Q553 109 464 243Z"></path></g></g><g data-mml-node="mi" transform="translate(755,289) scale(0.707)"><path data-c="1D45B" d="M21 287Q22 293 24 303T36 341T56 388T89 425T135 442Q171 442 195 424T225 390T231 369Q231 367 232 367L243 378Q304 442 382 442Q436 442 469 415T503 336T465 179T427 52Q427 26 444 26Q450 26 453 27Q482 32 505 65T540 145Q542 153 560 153Q580 153 580 145Q580 144 576 130Q568 101 554 73T508 17T439 -10Q392 -10 371 17T350 73Q350 92 386 193T423 345Q423 404 379 404H374Q288 404 229 303L222 291L189 157Q156 26 151 16Q138 -11 108 -11Q95 -11 87 -5T76 7T74 17Q74 30 112 180T152 343Q153 348 153 366Q153 405 129 405Q91 405 66 305Q60 285 60 284Q58 278 41 278H27Q21 284 21 287Z"></path></g></g></g></g><g data-mml-node="msubsup" transform="translate(5798.4,0)"><g data-mml-node="mo" transform="translate(0 1)"><path data-c="222B" d="M114 -798Q132 -824 165 -824H167Q195 -824 223 -764T275 -600T320 -391T362 -164Q365 -143 367 -133Q439 292 523 655T645 1127Q651 1145 655 1157T672 1201T699 1257T733 1306T777 1346T828 1360Q884 1360 912 1325T944 1245Q944 1220 932 1205T909 1186T887 1183Q866 1183 849 1198T832 1239Q832 1287 885 1296L882 1300Q879 1303 874 1307T866 1313Q851 1323 833 1323Q819 1323 807 1311T775 1255T736 1139T689 936T633 628Q574 293 510 -5T410 -437T355 -629Q278 -862 165 -862Q125 -862 92 -831T55 -746Q55 -711 74 -698T112 -685Q133 -685 150 -700T167 -741Q167 -789 114 -798Z"></path></g><g data-mml-node="mn" transform="translate(1046.4,1088.1) scale(0.707)"><path data-c="31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z"></path></g><g data-mml-node="mn" transform="translate(589,-896.4) scale(0.707)"><path data-c="30" d="M96 585Q152 666 249 666Q297 666 345 640T423 548Q460 465 460 320Q460 165 417 83Q397 41 362 16T301 -15T250 -22Q224 -22 198 -16T137 16T82 83Q39 165 39 320Q39 494 96 585ZM321 597Q291 629 250 629Q208 629 178 597Q153 571 145 525T137 333Q137 175 145 125T181 46Q209 16 250 16Q290 16 318 46Q347 76 354 130T362 333Q362 478 354 524T321 597Z"></path></g></g><g data-mml-node="msup" transform="translate(7415.1,0)"><g data-mml-node="mrow"><g data-mml-node="mo"><path data-c="2225" d="M133 736Q138 750 153 750Q164 750 170 739Q172 735 172 250T170 -239Q164 -250 152 -250Q144 -250 138 -244L137 -243Q133 -241 133 -179T132 250Q132 731 133 736ZM329 739Q334 750 346 750Q353 750 361 744L362 743Q366 741 366 679T367 250T367 -178T362 -243L361 -244Q355 -250 347 -250Q335 -250 329 -239Q327 -235 327 250T329 739Z"></path></g><g data-mml-node="msub" transform="translate(500,0)"><g data-mml-node="mi"><path data-c="1D463" d="M173 380Q173 405 154 405Q130 405 104 376T61 287Q60 286 59 284T58 281T56 279T53 278T49 278T41 278H27Q21 284 21 287Q21 294 29 316T53 368T97 419T160 441Q202 441 225 417T249 361Q249 344 246 335Q246 329 231 291T200 202T182 113Q182 86 187 69Q200 26 250 26Q287 26 319 60T369 139T398 222T409 277Q409 300 401 317T383 343T365 361T357 383Q357 405 376 424T417 443Q436 443 451 425T467 367Q467 340 455 284T418 159T347 40T241 -11Q177 -11 139 22Q102 54 102 117Q102 148 110 181T151 298Q173 362 173 380Z"></path></g><g data-mml-node="mi" transform="translate(518,-150) scale(0.707)"><path data-c="1D703" d="M35 200Q35 302 74 415T180 610T319 704Q320 704 327 704T339 705Q393 701 423 656Q462 596 462 495Q462 380 417 261T302 66T168 -10H161Q125 -10 99 10T60 63T41 130T35 200ZM383 566Q383 668 330 668Q294 668 260 623T204 521T170 421T157 371Q206 370 254 370L351 371Q352 372 359 404T375 484T383 566ZM113 132Q113 26 166 26Q181 26 198 36T239 74T287 161T335 307L340 324H145Q145 321 136 286T120 208T113 132Z"></path></g></g><g data-mml-node="mo" transform="translate(1399.6,0)"><path data-c="28" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z"></path></g><g data-mml-node="msub" transform="translate(1788.6,0)"><g data-mml-node="mi"><path data-c="1D465" d="M52 289Q59 331 106 386T222 442Q257 442 286 424T329 379Q371 442 430 442Q467 442 494 420T522 361Q522 332 508 314T481 292T458 288Q439 288 427 299T415 328Q415 374 465 391Q454 404 425 404Q412 404 406 402Q368 386 350 336Q290 115 290 78Q290 50 306 38T341 26Q378 26 414 59T463 140Q466 150 469 151T485 153H489Q504 153 504 145Q504 144 502 134Q486 77 440 33T333 -11Q263 -11 227 52Q186 -10 133 -10H127Q78 -10 57 16T35 71Q35 103 54 123T99 143Q142 143 142 101Q142 81 130 66T107 46T94 41L91 40Q91 39 97 36T113 29T132 26Q168 26 194 71Q203 87 217 139T245 247T261 313Q266 340 266 352Q266 380 251 392T217 404Q177 404 142 372T93 290Q91 281 88 280T72 278H58Q52 284 52 289Z"></path></g><g data-mml-node="mi" transform="translate(605,-150) scale(0.707)"><path data-c="1D461" d="M26 385Q19 392 19 395Q19 399 22 411T27 425Q29 430 36 430T87 431H140L159 511Q162 522 166 540T173 566T179 586T187 603T197 615T211 624T229 626Q247 625 254 615T261 596Q261 589 252 549T232 470L222 433Q222 431 272 431H323Q330 424 330 420Q330 398 317 385H210L174 240Q135 80 135 68Q135 26 162 26Q197 26 230 60T283 144Q285 150 288 151T303 153H307Q322 153 322 145Q322 142 319 133Q314 117 301 95T267 48T216 6T155 -11Q125 -11 98 4T59 56Q57 64 57 83V101L92 241Q127 382 128 383Q128 385 77 385H26Z"></path></g></g><g data-mml-node="mo" transform="translate(2698.9,0)"><path data-c="2C" d="M78 35T78 60T94 103T137 121Q165 121 187 96T210 8Q210 -27 201 -60T180 -117T154 -158T130 -185T117 -194Q113 -194 104 -185T95 -172Q95 -168 106 -156T131 -126T157 -76T173 -3V9L172 8Q170 7 167 6T161 3T152 1T140 0Q113 0 96 17Z"></path></g><g data-mml-node="mi" transform="translate(3143.6,0)"><path data-c="1D461" d="M26 385Q19 392 19 395Q19 399 22 411T27 425Q29 430 36 430T87 431H140L159 511Q162 522 166 540T173 566T179 586T187 603T197 615T211 624T229 626Q247 625 254 615T261 596Q261 589 252 549T232 470L222 433Q222 431 272 431H323Q330 424 330 420Q330 398 317 385H210L174 240Q135 80 135 68Q135 26 162 26Q197 26 230 60T283 144Q285 150 288 151T303 153H307Q322 153 322 145Q322 142 319 133Q314 117 301 95T267 48T216 6T155 -11Q125 -11 98 4T59 56Q57 64 57 83V101L92 241Q127 382 128 383Q128 385 77 385H26Z"></path></g><g data-mml-node="mo" transform="translate(3504.6,0)"><path data-c="29" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z"></path></g><g data-mml-node="mo" transform="translate(4115.8,0)"><path data-c="2212" d="M84 237T84 250T98 270H679Q694 262 694 250T679 230H98Q84 237 84 250Z"></path></g><g data-mml-node="msub" transform="translate(5116,0)"><g data-mml-node="TeXAtom" data-mjx-texclass="ORD"><g data-mml-node="mover"><g data-mml-node="mi"><path data-c="1D465" d="M52 289Q59 331 106 386T222 442Q257 442 286 424T329 379Q371 442 430 442Q467 442 494 420T522 361Q522 332 508 314T481 292T458 288Q439 288 427 299T415 328Q415 374 465 391Q454 404 425 404Q412 404 406 402Q368 386 350 336Q290 115 290 78Q290 50 306 38T341 26Q378 26 414 59T463 140Q466 150 469 151T485 153H489Q504 153 504 145Q504 144 502 134Q486 77 440 33T333 -11Q263 -11 227 52Q186 -10 133 -10H127Q78 -10 57 16T35 71Q35 103 54 123T99 143Q142 143 142 101Q142 81 130 66T107 46T94 41L91 40Q91 39 97 36T113 29T132 26Q168 26 194 71Q203 87 217 139T245 247T261 313Q266 340 266 352Q266 380 251 392T217 404Q177 404 142 372T93 290Q91 281 88 280T72 278H58Q52 284 52 289Z"></path></g><g data-mml-node="mo" transform="translate(313.8,-2) translate(-250 0)"><path data-c="2D9" d="M190 609Q190 637 208 653T252 669Q275 667 292 652T309 609Q309 579 292 564T250 549Q225 549 208 564T190 609Z"></path></g></g></g><g data-mml-node="mi" transform="translate(605,-150) scale(0.707)"><path data-c="1D461" d="M26 385Q19 392 19 395Q19 399 22 411T27 425Q29 430 36 430T87 431H140L159 511Q162 522 166 540T173 566T179 586T187 603T197 615T211 624T229 626Q247 625 254 615T261 596Q261 589 252 549T232 470L222 433Q222 431 272 431H323Q330 424 330 420Q330 398 317 385H210L174 240Q135 80 135 68Q135 26 162 26Q197 26 230 60T283 144Q285 150 288 151T303 153H307Q322 153 322 145Q322 142 319 133Q314 117 301 95T267 48T216 6T155 -11Q125 -11 98 4T59 56Q57 64 57 83V101L92 241Q127 382 128 383Q128 385 77 385H26Z"></path></g></g><g data-mml-node="mo" transform="translate(6026.3,0)"><path data-c="2225" d="M133 736Q138 750 153 750Q164 750 170 739Q172 735 172 250T170 -239Q164 -250 152 -250Q144 -250 138 -244L137 -243Q133 -241 133 -179T132 250Q132 731 133 736ZM329 739Q334 750 346 750Q353 750 361 744L362 743Q366 741 366 679T367 250T367 -178T362 -243L361 -244Q355 -250 347 -250Q335 -250 329 -239Q327 -235 327 250T329 739Z"></path></g></g><g data-mml-node="mn" transform="translate(6559.3,494.1) scale(0.707)"><path data-c="32" d="M109 429Q82 429 66 447T50 491Q50 562 103 614T235 666Q326 666 387 610T449 465Q449 422 429 383T381 315T301 241Q265 210 201 149L142 93L218 92Q375 92 385 97Q392 99 409 186V189H449V186Q448 183 436 95T421 3V0H50V19V31Q50 38 56 46T86 81Q115 113 136 137Q145 147 170 174T204 211T233 244T261 278T284 308T305 340T320 369T333 401T340 431T343 464Q343 527 309 573T212 619Q179 619 154 602T119 569T109 550Q109 549 114 549Q132 549 151 535T170 489Q170 464 154 447T109 429Z"></path></g></g><g data-mml-node="TeXAtom" data-mjx-texclass="ORD" transform="translate(14377.9,0)"><g data-mml-node="mi"><path data-c="64" d="M376 495Q376 511 376 535T377 568Q377 613 367 624T316 637H298V660Q298 683 300 683L310 684Q320 685 339 686T376 688Q393 689 413 690T443 693T454 694H457V390Q457 84 458 81Q461 61 472 55T517 46H535V0Q533 0 459 -5T380 -11H373V44L365 37Q307 -11 235 -11Q158 -11 96 50T34 215Q34 315 97 378T244 442Q319 442 376 393V495ZM373 342Q328 405 260 405Q211 405 173 369Q146 341 139 305T131 211Q131 155 138 120T173 59Q203 26 251 26Q322 26 373 103V342Z"></path></g></g><g data-mml-node="mi" transform="translate(14933.9,0)"><path data-c="1D461" d="M26 385Q19 392 19 395Q19 399 22 411T27 425Q29 430 36 430T87 431H140L159 511Q162 522 166 540T173 566T179 586T187 603T197 615T211 624T229 626Q247 625 254 615T261 596Q261 589 252 549T232 470L222 433Q222 431 272 431H323Q330 424 330 420Q330 398 317 385H210L174 240Q135 80 135 68Q135 26 162 26Q197 26 230 60T283 144Q285 150 288 151T303 153H307Q322 153 322 145Q322 142 319 133Q314 117 301 95T267 48T216 6T155 -11Q125 -11 98 4T59 56Q57 64 57 83V101L92 241Q127 382 128 383Q128 385 77 385H26Z"></path></g></g></g></g></svg><svg data-labels="true" preserveAspectRatio="xMaxYMid" viewBox="1278 -1529.4 1 2558.8"><g data-labels="true" transform="matrix(1 0 0 -1 0 0)"><g data-mml-node="mtd" id="mjx-eqn:eq:demo" transform="translate(0,720.4)"><text data-id-align="true"></text><g data-idbox="true" transform="translate(0,-750)"><g data-mml-node="mtext"><path data-c="28" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z"></path><path data-c="31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z" transform="translate(389,0)"></path><path data-c="29" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z" transform="translate(889,0)"></path></g></g></g></g></svg></g></g></g></g></svg></mjx-container></span></p>
+<p>A TeX command outside a formula is dropped by Pandoc. The usual cause is a missing <code>$</code>, so the build warns about it.</p>
+<h2 id="links-to-other-posts">Links to Other Posts</h2>
+<p>A link to another Markdown file or notebook in this repository is converted to the address of the published page. The link has to begin with <code>/</code> (relative to the repository root) or <code>./</code> (relative to the current file). Written this way, links can also be followed inside VS Code.</p>
+<div class="sourceCode" id="cb14" data-lang="markdown"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">An old post</span><span class="co">](/source/_posts/oi/2018-10-16-Simulate-Anneal.md)</span> and <span class="co">[</span><span class="ot">the notebook demo</span><span class="co">](/source/_posts/tech/2026-12-3-Distill-Layout.ipynb#l-page)</span>.</span></code></pre></div>
+<p><a href="/2018/10/16/Simulate-Anneal/">An old post</a> and <a href="/2026/12/3/Distill-Layout/#l-page">the notebook demo</a>.</p>
+<h2 id="tikz-graphics">TikZ Graphics</h2>
+<p>TikZ pictures are written as raw LaTeX blocks. On the website they are rendered to SVG at build time by <a target="_blank" rel="noopener" href="https://github.com/prinsss/node-tikzjax">node-tikzjax</a> (see <a target="_blank" rel="noopener" href="https://github.com/duanyll/duanyll.com-hexo/blob/master/pandoc/tikz2svg.js">pandoc/tikz2svg.js</a>); in the PDF they are compiled by LaTeX itself. Packages and TikZ libraries go into <code>header-includes</code> in the front matter. Chinese labels are supported. In dark mode the colors of a picture are inverted.</p>
+<div class="sourceCode" id="cb15" data-lang="yaml"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="fu">header-includes</span><span class="kw">:</span><span class="at"> </span><span class="ch">|</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="at">  \usetikzlibrary{positioning, arrows.meta}</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div>
+<div class="sourceCode" id="cb16" data-lang="markdown"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{=latex}</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="in">\begin{tikzpicture}[</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="in">  node distance=14mm,</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="in">  box/.style={draw, rounded corners=2pt, minimum width=20mm, minimum height=9mm},</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="in">]</span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a><span class="in">  \node[box] (md) {Markdown};</span></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a><span class="in">  \node[box, right=of md] (pandoc) {Pandoc 过滤器};</span></span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a><span class="in">  \node[box, right=of pandoc] (html) {HTML};</span></span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a><span class="in">  \node[box, below=8mm of html] (pdf) {PDF};</span></span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a><span class="in">  \draw[-Stealth] (md) -- (pandoc);</span></span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a><span class="in">  \draw[-Stealth] (pandoc) -- node[above] {\footnotesize $f(x)$} (html);</span></span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a><span class="in">  \draw[-Stealth] (pandoc) |- (pdf);</span></span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a><span class="in">\end{tikzpicture}</span></span>
+<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/node-tikzjax@1.0.5/css/fonts.css"><figure class="tikz mathjax_ignore" style="--tikz-width:356.052px"><svg xmlns="http://www.w3.org/2000/svg" width="356.052" height="102.186" viewBox="-72 -72 267.039 76.639"><g stroke="#000" stroke-miterlimit="10" stroke-width=".4"><path fill="none" d="M-17.165-70.208H-70.07a2 2 0 0 0-2 2V-46.6a2 2 0 0 0 2 2h52.905a2 2 0 0 0 2-2v-21.608a2 2 0 0 0-2-2ZM-72.07-44.6"></path><g stroke="none" font-family="cmr10" font-size="10"><text x="-43.617" y="-57.404" transform="translate(-23.208 3.472)">Markdo</text><text x="-9.978" y="-57.404" transform="translate(-23.208 3.472)">wn</text></g><path fill="none" d="M95.43-70.208H27.07a2 2 0 0 0-2 2V-46.6a2 2 0 0 0 2 2h68.36a2 2 0 0 0 2-2v-21.608a2 2 0 0 0-2-2ZM25.07-44.6"></path><g stroke="none" font-size="10"><text x="-43.617" y="-57.404" font-family="cmr10" transform="translate(72.02 2.4)">P</text><text x="-37.089" y="-57.404" font-family="cmr10" transform="translate(72.02 2.4)">ando</text><text x="-15.701" y="-57.404" font-family="cmr10" transform="translate(72.02 2.4)">c</text><text x="-7.923" y="-57.404" class="cjk" transform="translate(72.02 2.4)">过</text><text x="2.077" y="-57.404" class="cjk" transform="translate(72.02 2.4)">滤</text><text x="12.077" y="-57.404" class="cjk" transform="translate(72.02 2.4)">器</text></g><path fill="none" d="M192.57-70.208h-52.906a2 2 0 0 0-2 2V-46.6a2 2 0 0 0 2 2h52.905a2 2 0 0 0 2-2v-21.608a2 2 0 0 0-2-2ZM137.663-44.6"></path><text x="-43.617" y="-57.404" stroke="none" font-family="cmr10" font-size="10" transform="translate(194.664 3.417)">HTML</text><path fill="none" d="M192.57-21.438h-52.906a2 2 0 0 0-2 2V2.169a2 2 0 0 0 2 2h52.905a2 2 0 0 0 2-2v-21.607a2 2 0 0 0-2-2ZM137.663 4.169"></path><text x="-43.617" y="-57.404" stroke="none" font-family="cmr10" font-size="10" transform="translate(199.248 52.186)">PDF</text><path fill="none" d="M-14.965-57.404h36.759"></path><path d="m24.3-57.404-3.585-1.35 1.179 1.35-1.179 1.35Z"></path><path fill="none" d="M97.63-57.404h36.758"></path><path d="m136.894-57.404-3.584-1.35 1.178 1.35-1.178 1.35Z"></path><g stroke="none" font-size="8"><text x="-43.617" y="-57.404" font-family="cmmi8" transform="translate(152.983 -5.533)">f</text><text x="-38.652" y="-57.404" font-family="cmr8" transform="translate(152.983 -5.533)">(</text><text x="-35.346" y="-57.404" font-family="cmmi8" transform="translate(152.983 -5.533)">x</text><text x="-30.562" y="-57.404" font-family="cmr8" transform="translate(152.983 -5.533)">)</text></g><path fill="none" d="M61.25-44.4v35.766h73.138"></path><path d="m136.894-8.634-3.584-1.351 1.178 1.35-1.178 1.351Z"></path></g></svg></figure>
+<p>On the website a picture is shown at its natural size, where 10pt text in TeX is 13.3px. When the column is narrower than the picture, it shrinks, but not below 75% of its natural size. Below that it scrolls sideways, which is what a large picture does on a phone. A <code>%| min-scale:</code> line at the top of the block changes the limit for one picture: <code>0.5</code> lets a simple picture with large text shrink to half size, <code>1</code> never shrinks it, and <code>0</code> always fits it to the column. The two pictures below are the same; on a narrow screen the first one scrolls and the second one shrinks.</p>
+<div class="sourceCode" id="cb17" data-lang="markdown"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{=latex}</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="in">\begin{tikzpicture}[box/.style={draw, minimum width=22mm, minimum height=9mm}]</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="in">  \foreach \i in {1, ..., 6} \node[box] (n\i) at (\i * 3.2, 0) {Step \i};</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="in">  \foreach \i [evaluate=\i as \j using int(\i + 1)] in {1, ..., 5} \draw[-Stealth] (n\i) -- (n\j);</span></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="in">\end{tikzpicture}</span></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a><span class="in">```{=latex}</span></span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a><span class="in">%| min-scale: 0.4</span></span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a><span class="in">\begin{tikzpicture}[box/.style={draw, minimum width=22mm, minimum height=9mm}]</span></span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a><span class="in">  \foreach \i in {1, ..., 6} \node[box] (n\i) at (\i * 3.2, 0) {Step \i};</span></span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a><span class="in">  \foreach \i [evaluate=\i as \j using int(\i + 1)] in {1, ..., 5} \draw[-Stealth] (n\i) -- (n\j);</span></span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a><span class="in">\end{tikzpicture}</span></span>
+<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div>
+<figure class="tikz mathjax_ignore" style="--tikz-width:690.986px"><svg xmlns="http://www.w3.org/2000/svg" width="690.986" height="34.677" viewBox="-72 -72 518.239 26.007"><g stroke="#000" stroke-miterlimit="10" stroke-width=".4"><path fill="none" d="M-72.07-46.463h62.596V-72.07H-72.07Z"></path><g stroke="none" font-family="cmr10" font-size="10"><text x="-131.821" y="-59.266" transform="translate(77.16 2.444)">Step</text><text x="-109.043" y="-59.266" transform="translate(77.16 2.444)">1</text></g><path fill="none" d="M18.979-46.463h62.596V-72.07H18.979Z"></path><g stroke="none" font-family="cmr10" font-size="10"><text x="-131.821" y="-59.266" transform="translate(168.208 2.444)">Step</text><text x="-109.043" y="-59.266" transform="translate(168.208 2.444)">2</text></g><path fill="none" d="M110.027-46.463h62.596V-72.07h-62.596Z"></path><g stroke="none" font-family="cmr10" font-size="10"><text x="-131.821" y="-59.266" transform="translate(259.257 2.444)">Step</text><text x="-109.043" y="-59.266" transform="translate(259.257 2.444)">3</text></g><path fill="none" d="M201.076-46.463h62.596V-72.07h-62.596Z"></path><g stroke="none" font-family="cmr10" font-size="10"><text x="-131.821" y="-59.266" transform="translate(350.306 2.444)">Step</text><text x="-109.043" y="-59.266" transform="translate(350.306 2.444)">4</text></g><path fill="none" d="M292.125-46.463h62.596V-72.07h-62.596Z"></path><g stroke="none" font-family="cmr10" font-size="10"><text x="-131.821" y="-59.266" transform="translate(441.355 2.444)">Step</text><text x="-109.043" y="-59.266" transform="translate(441.355 2.444)">5</text></g><path fill="none" d="M383.173-46.463h62.596V-72.07h-62.596Z"></path><g stroke="none" font-family="cmr10" font-size="10"><text x="-131.821" y="-59.266" transform="translate(532.403 2.444)">Step</text><text x="-109.043" y="-59.266" transform="translate(532.403 2.444)">6</text></g><path fill="none" d="M-9.274-59.266h24.977"></path><path d="m18.21-59.266-3.585-1.351 1.178 1.35-1.178 1.351Z"></path><path fill="none" d="M81.775-59.266h24.977"></path><path d="m109.258-59.266-3.585-1.351 1.179 1.35-1.179 1.351Z"></path><path fill="none" d="M172.823-59.266h24.978"></path><path d="m200.306-59.266-3.584-1.351 1.179 1.35-1.18 1.351Z"></path><path fill="none" d="M263.872-59.266h24.977"></path><path d="m291.355-59.266-3.584-1.351 1.178 1.35-1.178 1.351Z"></path><path fill="none" d="M354.92-59.266h24.978"></path><path d="m382.404-59.266-3.585-1.351 1.18 1.35-1.18 1.351Z"></path></g></svg></figure>
+<figure class="tikz mathjax_ignore" style="--tikz-width:690.986px;--tikz-min-scale:0.4"><svg xmlns="http://www.w3.org/2000/svg" width="690.986" height="34.677" viewBox="-72 -72 518.239 26.007"><g stroke="#000" stroke-miterlimit="10" stroke-width=".4"><path fill="none" d="M-72.07-46.463h62.596V-72.07H-72.07Z"></path><g stroke="none" font-family="cmr10" font-size="10"><text x="-131.821" y="-59.266" transform="translate(77.16 2.444)">Step</text><text x="-109.043" y="-59.266" transform="translate(77.16 2.444)">1</text></g><path fill="none" d="M18.979-46.463h62.596V-72.07H18.979Z"></path><g stroke="none" font-family="cmr10" font-size="10"><text x="-131.821" y="-59.266" transform="translate(168.208 2.444)">Step</text><text x="-109.043" y="-59.266" transform="translate(168.208 2.444)">2</text></g><path fill="none" d="M110.027-46.463h62.596V-72.07h-62.596Z"></path><g stroke="none" font-family="cmr10" font-size="10"><text x="-131.821" y="-59.266" transform="translate(259.257 2.444)">Step</text><text x="-109.043" y="-59.266" transform="translate(259.257 2.444)">3</text></g><path fill="none" d="M201.076-46.463h62.596V-72.07h-62.596Z"></path><g stroke="none" font-family="cmr10" font-size="10"><text x="-131.821" y="-59.266" transform="translate(350.306 2.444)">Step</text><text x="-109.043" y="-59.266" transform="translate(350.306 2.444)">4</text></g><path fill="none" d="M292.125-46.463h62.596V-72.07h-62.596Z"></path><g stroke="none" font-family="cmr10" font-size="10"><text x="-131.821" y="-59.266" transform="translate(441.355 2.444)">Step</text><text x="-109.043" y="-59.266" transform="translate(441.355 2.444)">5</text></g><path fill="none" d="M383.173-46.463h62.596V-72.07h-62.596Z"></path><g stroke="none" font-family="cmr10" font-size="10"><text x="-131.821" y="-59.266" transform="translate(532.403 2.444)">Step</text><text x="-109.043" y="-59.266" transform="translate(532.403 2.444)">6</text></g><path fill="none" d="M-9.274-59.266h24.977"></path><path d="m18.21-59.266-3.585-1.351 1.178 1.35-1.178 1.351Z"></path><path fill="none" d="M81.775-59.266h24.977"></path><path d="m109.258-59.266-3.585-1.351 1.179 1.35-1.179 1.351Z"></path><path fill="none" d="M172.823-59.266h24.978"></path><path d="m200.306-59.266-3.584-1.351 1.179 1.35-1.18 1.351Z"></path><path fill="none" d="M263.872-59.266h24.977"></path><path d="m291.355-59.266-3.584-1.351 1.178 1.35-1.178 1.351Z"></path><path fill="none" d="M354.92-59.266h24.978"></path><path d="m382.404-59.266-3.585-1.351 1.18 1.35-1.18 1.351Z"></path></g></svg></figure>
+<h2 id="notebook-posts">Notebook Posts</h2>
+<p>A post can also be a Jupyter notebook: <code>source/_posts/tech/2026-12-3-Distill-Layout.ipynb</code> instead of <code>.md</code>. Text goes into markdown cells, written exactly as in a <code>.md</code> post, and figures come from code cells. The build does not run any code. It reads the outputs saved in the notebook, so run the cells and save before building. <a target="_blank" rel="noopener" href="https://github.com/duanyll/duanyll.com-hexo/blob/master/pandoc/ipynb2md.js">pandoc/ipynb2md.js</a> flattens the notebook into one Markdown document, which then goes through the same Pandoc filters as any other post. <a href="/2026/12/3/Distill-Layout/">The demo post</a> is such a notebook and shows every layout with several kinds of figures.</p>
+<ul>
+<li>The first cell holds the front matter (YAML between <code>---</code> lines). Make it a raw cell so the editor does not render it.</li>
+<li>Cells are joined with blank lines, so a fenced div such as <code>:::: {.columns .l-page}</code> can open in one markdown cell and close in a later one, with code cells in between.</li>
+<li>A code cell is replaced by its output, followed by its code folded behind a small “显示代码” button. A cell without output does not appear in the post.</li>
+<li>A <a target="_blank" rel="noopener" href="https://plotly.com/python/">Plotly</a> figure stays interactive: the browser draws it when it scrolls into view, and the theme adapts fonts, background and colors to the page, including dark mode. An image output (matplotlib) becomes an ordinary image, and printed text becomes a code block.</li>
+</ul>
+<p>Comments at the top of a code cell say how its figure is laid out:</p>
+<div class="sourceCode" id="cb18" data-lang="python"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co">#| caption: Validation loss of three runs.</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| layout: l-page</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| height: 360</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>runs <span class="op">=</span> pd.read_csv(<span class="ss">f"</span><span class="sc">{</span>DATA<span class="sc">}</span><span class="ss">/runs.csv"</span>)</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>fig <span class="op">=</span> px.line(runs, x<span class="op">=</span><span class="st">"step"</span>, y<span class="op">=</span><span class="st">"loss"</span>, color<span class="op">=</span><span class="st">"run"</span>)</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>fig.show()</span></code></pre></div>
+<table>
+<colgroup>
+<col style="width: 9%">
+<col style="width: 90%">
+</colgroup>
+<thead>
+<tr>
+<th>Option</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>caption</code></td>
+<td>The figure caption; inline Markdown is allowed</td>
+</tr>
+<tr>
+<td><code>layout</code></td>
+<td>A layout class from <a href="#wide-layouts">the table above</a></td>
+</tr>
+<tr>
+<td><code>height</code></td>
+<td>Height of a Plotly figure in pixels; defaults to the figure’s own height, then to 420</td>
+</tr>
+<tr>
+<td><code>code</code></td>
+<td><code>fold</code> (the default for a cell with output), <code>show</code> (code block before the output), <code>hide</code></td>
+</tr>
+</tbody>
+</table>
+<p>A TikZ picture goes into a code cell that starts with <code>%%tikz</code>. Running the cell previews the picture in the notebook. The preview comes from the same filter the site uses (<a target="_blank" rel="noopener" href="https://github.com/duanyll/duanyll.com-hexo/blob/master/python/blogfig/tikz.py">python/blogfig/tikz.py</a> calls Pandoc with <a target="_blank" rel="noopener" href="https://github.com/duanyll/duanyll.com-hexo/blob/master/pandoc/filters/tikz.lua">tikz.lua</a>), with the packages and libraries from <code>header-includes</code> in the notebook’s front matter; save the notebook after changing them. Options use the TeX comment mark, <code>%|</code> instead of <code>#|</code>. In VS Code, switch the cell’s language to LaTeX (bottom right corner of the cell) to get LaTeX highlighting and linting: the <code>%%tikz</code> line and the options are comments to LaTeX. The build renders the picture from the source in the cell, as it does for a <code>{=latex}</code> block in a <code>.md</code> post, and does not show the code unless <code>%| code:</code> says so. <code>%| min-scale:</code> works as described under <a href="#tikz-graphics">TikZ Graphics</a>.</p>
+<div class="sourceCode" id="cb19" data-lang="latex"><pre class="sourceCode latex"><code class="sourceCode latex"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co">%%tikz</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="co">%| caption: The structure of the model.</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="co">%| layout: l-page</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="kw">\begin</span>{<span class="ex">tikzpicture</span>}</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">\draw</span> (0, 0) circle (1);</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a><span class="kw">\end</span>{<span class="ex">tikzpicture</span>}</span></code></pre></div>
+<p>To write one, install <a target="_blank" rel="noopener" href="https://docs.astral.sh/uv/">uv</a> and run <code>uv sync</code>, then pick the <code>.venv</code> at the repository root as the notebook kernel. Packages a notebook needs go into <a target="_blank" rel="noopener" href="https://github.com/duanyll/duanyll.com-hexo/blob/master/pyproject.toml">pyproject.toml</a>, followed by <code>uv lock</code>. Start the notebook with</p>
+<div class="sourceCode" id="cb20" data-lang="python"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> blogfig</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>blogfig.setup()</span></code></pre></div>
+<p>which gives every Plotly figure the site’s palette and layout (<a target="_blank" rel="noopener" href="https://github.com/duanyll/duanyll.com-hexo/blob/master/python/blogfig/__init__.py">python/blogfig</a>), so the preview in the editor matches the light-mode page, and registers <code>%%tikz</code>. Data files live in a directory next to the notebook with the same name; Hexo ignores everything in it. A notebook runs in its own directory, so paths are relative to it.</p>
+<div class="sourceCode" id="cb21"><pre class="sourceCode default"><code class="sourceCode default"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>source/_posts/tech/</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  2026-12-3-Distill-Layout.ipynb</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>  2026-12-3-Distill-Layout/</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>    runs.csv</span></code></pre></div>
+<p><code>uv run python -m blogfig.run post.ipynb</code> runs a notebook from the command line and saves the outputs back into it. <code>node pandoc/ipynb2md.js post.ipynb</code> prints the flattened Markdown. A cell that was saved with an error, or with a caption but no figure, leaves a marked placeholder in the page that makes the CI build fail.</p>
+<h2 id="plain-markdown">Plain Markdown</h2>
+<p>The rest is ordinary Pandoc Markdown. These examples are here to check the styles.</p>
+<div class="sourceCode" id="cb22" data-lang="markdown"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>Text can be **bold**, _italic_, ~~struck out~~ or <span class="in">`inline code`</span>, with subscripts in H~2~O, superscripts in x^2^, <span class="co">[</span><span class="ot">links</span><span class="co">](https://pandoc.org)</span> and footnotes<span class="ot">[^demo]</span>. 中文和 English 混排时，标点和字体也在这里检查。</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="ot">[^demo]: </span>The text of a footnote ends up at the bottom of the page.</span></code></pre></div>
+<p>Text can be <strong>bold</strong>, <em>italic</em>, <del>struck out</del> or <code>inline code</code>, with subscripts in H<sub>2</sub>O, superscripts in x<sup>2</sup>, <a target="_blank" rel="noopener" href="https://pandoc.org">links</a> and footnotes<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>. 中文和 English 混排时，标点和字体也在这里检查。</p>
+<div class="sourceCode" id="cb23" data-lang="markdown"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>A bullet list</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>with a nested item</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>and another one</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The second item</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>An ordered list</span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>The second item</span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[x]</span> A finished task</span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> An open task</span>
+<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a>Term</span>
+<span id="cb23-13"><a href="#cb23-13" aria-hidden="true" tabindex="-1"></a>: An entry of a definition list.</span></code></pre></div>
+<ul>
+<li>A bullet list
+<ul>
+<li>with a nested item</li>
+<li>and another one</li>
+</ul></li>
+<li>The second item</li>
+</ul>
+<ol type="1">
+<li>An ordered list</li>
+<li>The second item</li>
+</ol>
+<ul class="task-list">
+<li><label><input type="checkbox" checked="">A finished task</label></li>
+<li><label><input type="checkbox">An open task</label></li>
+</ul>
+<dl>
+<dt>Term</dt>
+<dd>
+An entry of a definition list.
+</dd>
+</dl>
+<div class="sourceCode" id="cb24" data-lang="markdown"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; A block quote.</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="at">&gt;</span></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; Its second paragraph.</span></span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Left      <span class="pp">|</span> Center <span class="pp">|</span> Right <span class="pp">|</span></span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a><span class="pp">| :--------</span> <span class="pp">| :----:</span> <span class="pp">| ----:</span> <span class="pp">|</span></span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Alignment <span class="pp">|</span>   is   <span class="pp">|</span>  kept <span class="pp">|</span></span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> a         <span class="pp">|</span>   b    <span class="pp">|</span>  1.00 <span class="pp">|</span></span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a>: A table caption, written as a line that starts with a colon.</span></code></pre></div>
+<blockquote>
+<p>A block quote.</p>
+<p>Its second paragraph.</p>
+</blockquote>
+<table>
+<caption>A table caption, written as a line that starts with a colon.</caption>
+<thead>
+<tr>
+<th style="text-align: left;">Left</th>
+<th style="text-align: center;">Center</th>
+<th style="text-align: right;">Right</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Alignment</td>
+<td style="text-align: center;">is</td>
+<td style="text-align: right;">kept</td>
+</tr>
+<tr>
+<td style="text-align: left;">a</td>
+<td style="text-align: center;">b</td>
+<td style="text-align: right;">1.00</td>
+</tr>
+</tbody>
+</table>
+<p>Code blocks are highlighted by Pandoc. The label in the corner is the language as written in the post, and a long line scrolls.</p>
+<div class="sourceCode" id="cb25" data-lang="markdown"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="in">```sh</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="ex">yarn</span> make-pdf source/_posts/your-post.md <span class="kw">&amp;&amp;</span> <span class="bu">echo</span> <span class="st">"a long line that keeps going well past the width of the text column to show how a code block scrolls sideways"</span></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a><span class="in">A block without a language is not highlighted.</span></span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div>
+<div class="sourceCode" id="cb26" data-lang="sh"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="ex">yarn</span> make-pdf source/_posts/your-post.md <span class="kw">&amp;&amp;</span> <span class="bu">echo</span> <span class="st">"a long line that keeps going well past the width of the text column to show how a code block scrolls sideways"</span></span></code></pre></div>
+<div class="sourceCode" id="cb27"><pre class="sourceCode default"><code class="sourceCode default"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>A block without a language is not highlighted.</span></code></pre></div>
+<h2 id="examples-in-this-page">Examples in This Page</h2>
+<p>The examples above are written once. A <code>markdown</code> code block with the <code>demo</code> class is shown as code and then rendered (<a target="_blank" rel="noopener" href="https://github.com/duanyll/duanyll.com-hexo/blob/master/pandoc/filters/demo.lua">demo.lua</a>). When the example contains a code block itself, the outer fence needs one more backtick than the inner one.</p>
+<div class="sourceCode" id="cb28" data-lang="markdown"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{.markdown .demo}</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="in">::: tip</span></span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a><span class="in">Shown as source, then as a callout.</span></span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a><span class="in">:::</span></span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p>The text of a footnote ends up at the bottom of the page.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+</article>
+
+  <div class='related-wrap md-text reveal' id="comments">
+    <section class='header cmt-title cap theme'>
+      快来参与讨论吧
+    </section>
+    <section class='body cmt-body utterances'>
+      
+
+<!-- <svg class="loading" style="vertical-align: middle;fill: currentColor;overflow: hidden;" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2709"><path d="M832 512c0-176-144-320-320-320V128c211.2 0 384 172.8 384 384h-64zM192 512c0 176 144 320 320 320v64C300.8 896 128 723.2 128 512h64z" p-id="2710"></path></svg> -->
+
+<div id="utterances" repo="duanyll/duanyll.com-comment" issue-term="pathname" theme="switch" label="Comment" enabled="true" issue_term="pathname"></div>
+
+    </section>
+  </div>
+
+
+
+      
+      
+<footer class="page-footer reveal fs12"><hr><div class="sitemap"><div class="sitemap-group"><span class="fs14">博客</span><a href="/">近期</a><a href="/categories">分类</a><a href="/tags">标签</a><a href="/archives">归档</a></div><div class="sitemap-group"><span class="fs14">项目</span><a target="_blank" rel="noopener" href="https://github.com/duanyll">开源库</a><a href="/wiki/">文档</a><a target="_blank" rel="noopener" href="https://github.com/duanyll/scoop-bucket">Scoop Bucket</a></div><div class="sitemap-group"><span class="fs14">社交</span><a href="/about/#comments">留言板</a><a target="_blank" rel="noopener" href="https://netunion.org">NetUnion</a><a target="_blank" rel="noopener" href="https://www.travellings.cn/go.html">开往</a></div><div class="sitemap-group"><span class="fs14">更多</span><a href="/about">关于本站</a><a target="_blank" rel="noopener" href="https://github.com/duanyll/duanyll.com-hexo">GitHub 源码</a><a target="_blank" rel="noopener" href="https://duanyll.cloudflareaccess.com">Dashboard</a></div></div><div class="text"><p>本站由 <a target="_blank" rel="noopener" href="https://github.com/duanyll">duanyll</a> 使用 <a target="_blank" rel="noopener" href="https://github.com/xaoxuu/hexo-theme-stellar">Stellar</a> 主题创建。 本博客所有文章除特别声明外，均采用 <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> 许可协议，转载请注明出处。</p>
+</div></footer>
+
+      <div class='float-panel mobile-only blur' style='display:none'>
+  <button type='button' class='sidebar-toggle mobile' onclick='sidebar.toggle()'>
+    <svg class="icon" style="width: 1em; height: 1em;vertical-align: middle;fill: currentColor;overflow: hidden;" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="15301"><path d="M566.407 808.3c26.9-0.1 49.3-20.8 51.6-47.6-1.9-27.7-23.9-49.7-51.6-51.6h-412.6c-28.2-1.4-52.6 19.5-55.5 47.6 2.3 26.8 24.6 47.5 51.6 47.6h416.5v4z m309.3-249.9c26.9-0.1 49.3-20.8 51.6-47.6-2.2-26.8-24.6-47.5-51.6-47.6h-721.9c-27.7-2.8-52.5 17.4-55.3 45.1-0.1 0.8-0.1 1.7-0.2 2.5 0.9 27.2 23.6 48.5 50.7 47.6H875.707z m-103.1-245.9c26.9-0.1 49.3-20.8 51.6-47.6-0.4-28.3-23.2-51.1-51.5-51.6h-618.9c-29.5-1.1-54.3 21.9-55.5 51.4v0.2c1.4 27.8 25.2 49.2 53 47.8 0.8 0 1.7-0.1 2.5-0.2h618.8z" p-id="15302"></path><path d="M566.407 808.3c26.9-0.1 49.3-20.8 51.6-47.6-1.9-27.7-23.9-49.7-51.6-51.6h-412.6c-28.2-1.4-52.6 19.5-55.5 47.6 1.9 27.7 23.9 49.7 51.6 51.6h416.5z m309.3-249.9c26.9-0.1 49.3-20.8 51.6-47.6-2.2-26.8-24.6-47.5-51.6-47.6h-721.9c-27.7-2.8-52.5 17.4-55.3 45.1-0.1 0.8-0.1 1.7-0.2 2.5 0.9 27.2 23.6 48.5 50.7 47.6H875.707z m-103.1-245.9c26.9-0.1 49.3-20.8 51.6-47.6-0.4-28.3-23.2-51.1-51.5-51.6h-618.9c-29.5-1.1-54.3 21.9-55.5 51.4v0.2c1.4 27.8 25.2 49.2 53 47.8 0.8 0 1.7-0.1 2.5-0.2h618.8z" p-id="15303"></path></svg>
+  </button>
+</div>
+
+    </div>
+  </div>
+  <div class='scripts'>
+    <script type="text/javascript">
+  const stellar = {
+    // 懒加载 css https://github.com/filamentgroup/loadCSS
+    loadCSS: (href, before, media, attributes) => {
+      var doc = window.document;
+      var ss = doc.createElement("link");
+      var ref;
+      if (before) {
+        ref = before;
+      } else {
+        var refs = (doc.body || doc.getElementsByTagName("head")[0]).childNodes;
+        ref = refs[refs.length - 1];
+      }
+      var sheets = doc.styleSheets;
+      if (attributes) {
+        for (var attributeName in attributes) {
+          if (attributes.hasOwnProperty(attributeName)) {
+            ss.setAttribute(attributeName, attributes[attributeName]);
+          }
+        }
+      }
+      ss.rel = "stylesheet";
+      ss.href = href;
+      ss.media = "only x";
+      function ready(cb) {
+        if (doc.body) {
+          return cb();
+        }
+        setTimeout(function () {
+          ready(cb);
+        });
+      }
+      ready(function () {
+        ref.parentNode.insertBefore(ss, before ? ref : ref.nextSibling);
+      });
+      var onloadcssdefined = function (cb) {
+        var resolvedHref = ss.href;
+        var i = sheets.length;
+        while (i--) {
+          if (sheets[i].href === resolvedHref) {
+            return cb();
+          }
+        }
+        setTimeout(function () {
+          onloadcssdefined(cb);
+        });
+      };
+      function loadCB() {
+        if (ss.addEventListener) {
+          ss.removeEventListener("load", loadCB);
+        }
+        ss.media = media || "all";
+      }
+      if (ss.addEventListener) {
+        ss.addEventListener("load", loadCB);
+      }
+      ss.onloadcssdefined = onloadcssdefined;
+      onloadcssdefined(loadCB);
+      return ss;
+    },
+
+    // 从 butterfly 和 volantis 获得灵感
+    loadScript: (src, opt) => new Promise((resolve, reject) => {
+      var script = document.createElement('script');
+      if (src.startsWith('/')){
+        // 主题自己的脚本带上版本号，见 scripts/helpers/asset_version.js
+        src = stellar.config.root + src.substring(1) + '?v=' + stellar.assetVersion;
+      }
+      script.src = src;
+      if (opt) {
+        for (let key of Object.keys(opt)) {
+          script[key] = opt[key]
+        }
+      } else {
+        // 默认异步，如果需要同步，第二个参数传入 {} 即可
+        script.async = true
+      }
+      script.onerror = reject
+      script.onload = script.onreadystatechange = function() {
+        const loadState = this.readyState
+        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+        script.onload = script.onreadystatechange = null
+        resolve()
+      }
+      document.head.appendChild(script)
+    }),
+
+    // https://github.com/jerryc127/hexo-theme-butterfly
+    jQuery: (fn) => {
+      if (typeof jQuery === 'undefined') {
+        stellar.loadScript(stellar.plugins.jQuery).then(fn)
+      } else {
+        fn()
+      }
+    }
+  };
+  stellar.version = '1.21.0';
+  stellar.assetVersion = 'c055d91f';
+  stellar.github = 'https://github.com/xaoxuu/hexo-theme-stellar/tree/1.21.0';
+  stellar.config = {
+    date_suffix: {
+      just: '刚刚',
+      min: '分钟前',
+      hour: '小时前',
+      day: '天前',
+      month: '个月前',
+    },
+    root : '/',
+  };
+
+  // required plugins (only load if needs)
+  stellar.plugins = {
+    jQuery: 'https://gcore.jsdelivr.net/npm/jquery@3.6.2/dist/jquery.min.js'
+  };
+
+  if ('local_search') {
+    stellar.search = {};
+    stellar.search.service = 'local_search';
+    if (stellar.search.service == 'local_search') {
+      let service_obj = Object.assign({}, {"field":"all","path":"/search.json","content":true,"sort":"-date"});
+      stellar.search[stellar.search.service] = service_obj;
+    }
+  }
+
+  // stellar js
+  stellar.plugins.stellar = Object.assign({"sites":"/js/plugins/sites.js","friends":"/js/plugins/friends.js","ghinfo":"/js/plugins/ghinfo.js","timeline":"/js/plugins/timeline.js","linkcard":"/js/plugins/linkcard.js","fcircle":"/js/plugins/fcircle.js","weibo":"/js/plugins/weibo.js","memos":"/js/plugins/memos.js"});
+
+  stellar.plugins.marked = Object.assign("https://cdn.bootcdn.net/ajax/libs/marked/4.0.18/marked.min.js");
+  // optional plugins
+  if ('false' == 'true') {
+    stellar.plugins.lazyload = Object.assign({"enable":false,"js":"https://gcore.jsdelivr.net/npm/vanilla-lazyload@17.8.3/dist/lazyload.min.js","transition":"blur"});
+  }
+  if ('' == 'true') {
+    stellar.plugins.scrollreveal = Object.assign({"enable":null,"js":"https://gcore.jsdelivr.net/npm/scrollreveal@4.0.9/dist/scrollreveal.min.js","distance":"8px","duration":500,"interval":100,"scale":1});
+  }
+  if ('true' == 'true') {
+    stellar.plugins.preload = Object.assign({"enable":true,"service":"flying_pages","instant_page":"https://gcore.jsdelivr.net/gh/volantis-x/cdn-volantis@4.1.2/js/instant_page.js","flying_pages":"https://gcore.jsdelivr.net/gh/gijo-varghese/flying-pages@2.1.2/flying-pages.min.js"});
+  }
+  if ('true' == 'true') {
+    stellar.plugins.fancybox = Object.assign({"enable":true,"js":"https://gcore.jsdelivr.net/npm/@fancyapps/ui@4.0/dist/fancybox.umd.js","css":"https://gcore.jsdelivr.net/npm/@fancyapps/ui@4.0/dist/fancybox.css","selector":".md-text.content img:not(.article-footer img)"});
+  }
+  if ('false' == 'true') {
+    stellar.plugins.heti = Object.assign({"enable":false,"css":"https://unpkg.com/heti@0.9.2/umd/heti.min.css","js":"https://unpkg.com/heti@0.9.2/umd/heti-addon.min.js"});
+  }
+  if ('true' == 'true') {
+    stellar.plugins.copycode = Object.assign({"enable":true,"js":"/js/plugins/copycode.js","default_text":"Copy","success_text":"Copied"});
+  }
+  if ('true' == 'true') {
+    stellar.plugins.plot = Object.assign({"enable":true,"js":"/js/plugins/plot.js","plotly":"https://gcore.jsdelivr.net/npm/plotly.js-dist-min@4.1.1/plotly.min.js"});
+  }
+</script>
+
+<!-- required -->
+
+  <script src="/js/main.js?v=c055d91f" async></script>
+
+
+<!-- optional -->
+
+  <script>
+  function loadUtterances() {
+    const els = document.querySelectorAll("#comments #utterances");
+    if (els.length === 0) return;
+    els.forEach((el, i) => {
+      try {
+        el.innerHTML = '';
+      } catch (error) {
+        console.error(error);
+      }
+      var script = document.createElement('script');
+      script.src = 'https://utteranc.es/client.js';
+      script.async = true;
+      for (let key of Object.keys(el.attributes)) {
+        let attr = el.attributes[key];
+        if (['class', 'id'].includes(attr.name) === false) {
+          var name = attr.name;
+          var value = attr.value;
+          if (name == 'theme' && value == 'switch') {
+            value = window.currentTheme == 'dark' ? 'github-dark' : 'github-light';
+          }
+          script.setAttribute(name, value);
+        }
+      }
+      el.appendChild(script);
+    });
+  }
+  window.addEventListener('DOMContentLoaded', (event) => {
+      loadUtterances();
+  });
+</script>
+
+
+
+
+
+  
+<script src="https://buttons.github.io/buttons.js" async></script>
+
+
+
+<!-- inject -->
+
+
+  </div>
+</body>
+</html>

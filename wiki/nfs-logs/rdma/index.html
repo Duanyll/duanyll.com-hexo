@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang='zh-CN'>
+
+<head>
+  <meta name="generator" content="Hexo 8.1.2">
+  <meta name="hexo-theme" content="https://github.com/xaoxuu/hexo-theme-stellar/tree/1.21.0">
+  <meta charset="utf-8">
+  
+
+  <meta http-equiv='x-dns-prefetch-control' content='on' />
+  <link rel='dns-prefetch' href='https://gcore.jsdelivr.net'>
+  <link rel="preconnect" href="https://gcore.jsdelivr.net" crossorigin>
+  <link rel='dns-prefetch' href='//unpkg.com'>
+
+  <meta name="renderer" content="webkit">
+  <meta name="force-rendering" content="webkit">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+  <meta name="HandheldFriendly" content="True" >
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="theme-color" content="#f8f8f8">
+
+  
+  
+  <title>NFS 日志图鉴：NFS 日志图鉴 - RDMA 传输层 - duanyll</title>
+
+  
+    <meta name="description" content="这一页是 NFS over RDMA（RoCEv2，ConnectX-5）上见过的报错。网卡是 HPE CX555A，客户端驱动先后用过 DOCA DKMS 和 inbox，固件先后是 16.35.4030 和 16.35.8002。环境和缩写见总览。 A1 QP N error: local protection error (0x3a 0x0 0x93) 2026-06-09T20:07:51">
+<meta property="og:type" content="website">
+<meta property="og:title" content="NFS 日志图鉴 - RDMA 传输层">
+<meta property="og:url" content="https://duanyll.com/wiki/nfs-logs/rdma">
+<meta property="og:site_name" content="duanyll">
+<meta property="og:description" content="这一页是 NFS over RDMA（RoCEv2，ConnectX-5）上见过的报错。网卡是 HPE CX555A，客户端驱动先后用过 DOCA DKMS 和 inbox，固件先后是 16.35.4030 和 16.35.8002。环境和缩写见总览。 A1 QP N error: local protection error (0x3a 0x0 0x93) 2026-06-09T20:07:51">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-03T10:02:24.455Z">
+<meta property="article:modified_time" content="2026-12-03T10:02:24.455Z">
+<meta property="article:author" content="duanyll">
+<meta name="twitter:card" content="summary">
+  
+  
+  
+  
+
+  <!-- feed -->
+  
+    <link rel="alternate" href="/atom.xml" title="duanyll" type="application/atom+xml">
+  
+
+  
+    <link rel="stylesheet" href="/css/main.css?v=c055d91f">
+  
+
+  
+    <link rel="shortcut icon" href="https://cdn.duanyll.com/favicon.ico">
+  
+
+  
+
+  
+
+
+  
+
+  
+    <script>
+      var darkmodeSettings = localStorage.getItem('darkmode') || 'auto';
+      var enableDarkmode = darkmodeSettings == 'true' 
+        || (darkmodeSettings == 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      if (enableDarkmode) {
+        document.documentElement.classList.add('global-darkmode');
+      }
+      window.currentTheme = enableDarkmode ? 'dark' : 'light';
+    </script>
+  
+</head>
+
+<body>
+  
+
+
+
+
+  <div class='l_body' id='start'>
+    <aside class='l_left' layout='wiki'>
+    
+
+  
+
+
+
+
+<div class="widgets"><widget class="widget-wrapper logo-wrap wiki"><div class="widget-body"><a style="filter: grayscale(100%)" class="wiki-home cap" href="/"><svg aria-hidden="true" viewBox="0 0 16 16" width="1.2em" height="1.2em" fill="currentColor"><path fill-rule="evenodd" d="M7.78 12.53a.75.75 0 01-1.06 0L2.47 8.28a.75.75 0 010-1.06l4.25-4.25a.75.75 0 011.06 1.06L4.81 7h7.44a.75.75 0 010 1.5H4.81l2.97 2.97a.75.75 0 010 1.06z"></path></svg>所有 Wiki</a><a class="title" href="/wiki/nfs-logs/overview"><div class="main" ff="title">NFS 日志图鉴</div><div class="sub cap">by duanyll</div></a></div></widget>
+<widget class="widget-wrapper search"><div class="widget-body"><div class="search-wrapper" id="search"><form class="search-form"><input type="text" class="search-input" id="search-input" data-filter="/wiki/nfs-logs/" placeholder="文章搜索"><svg t="1670596976048" class="icon search-icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2676" width="200" height="200"><path d="M938.2 832.6L723.8 618.1c-2.5-2.5-5.3-4.4-7.9-6.4 36.2-55.6 57.3-121.8 57.3-193.1C773.3 222.8 614.6 64 418.7 64S64 222.8 64 418.6c0 195.9 158.8 354.6 354.6 354.6 71.3 0 137.5-21.2 193.2-57.4 2 2.7 3.9 5.4 6.3 7.8L832.5 938c14.6 14.6 33.7 21.9 52.8 21.9 19.1 0 38.2-7.3 52.8-21.8 29.2-29.1 29.2-76.4 0.1-105.5M418.7 661.3C284.9 661.3 176 552.4 176 418.6 176 284.9 284.9 176 418.7 176c133.8 0 242.6 108.9 242.6 242.7 0 133.7-108.9 242.6-242.6 242.6" p-id="2677"></path></svg></form><div id="search-result"></div><div class="search-no-result">没有找到内容！</div></div></div></widget>
+
+
+
+
+<widget class="widget-wrapper toc multi" id="data-toc"><div class="widget-body fs14"><div class="doc-tree"><a class="doc-tree-link" href="/wiki/nfs-logs/overview#start"><span class="toc-text">NFS 日志图鉴 - 总览</span></a></div><div class="doc-tree active"><a class="doc-tree-link active" href="/wiki/nfs-logs/rdma"><span class="toc-text">NFS 日志图鉴 - RDMA 传输层</span></a><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#a1"><span class="toc-text">A1 QP N error: local protection error (0x3a 0x0 0x93)</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#a2"><span class="toc-text">A2 dump_cqe ... WC error: 10, Message: remote access error</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#a3"><span class="toc-text">A3 LPE 和 REM_ACCESS 同一秒出现：一次被录下来的 kill</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#a4"><span class="toc-text">A4 dump_cqe ... WC error: 4, Message: local protection error</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#a5"><span class="toc-text">A5 QP N error: success (0x0 0x0 0x0)</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#a6"><span class="toc-text">A6 FWTracer: Events were lost</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#a7"><span class="toc-text">A7 svcrdma_wc_send_err ... RNR_RETRY_EXC_ERR (13&#x2F;0x87)</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#a8"><span class="toc-text">A8 xprt_rdma_connect_worker [rpcrdma] hogged CPU for &gt;10000us</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#a9"><span class="toc-text">A9 rpcrdma: disagrees about version of symbol</span></a></li></ol></div><div class="doc-tree"><a class="doc-tree-link" href="/wiki/nfs-logs/client"><span class="toc-text">NFS 日志图鉴 - 客户端 RPC 与会话</span></a></div><div class="doc-tree"><a class="doc-tree-link" href="/wiki/nfs-logs/hung-task"><span class="toc-text">NFS 日志图鉴 - hung task 和 D 态栈</span></a></div><div class="doc-tree"><a class="doc-tree-link" href="/wiki/nfs-logs/server"><span class="toc-text">NFS 日志图鉴 - 服务端 nfsd 与 ZFS</span></a></div><div class="doc-tree"><a class="doc-tree-link" href="/wiki/nfs-logs/disk"><span class="toc-text">NFS 日志图鉴 - 硬盘</span></a></div><div class="doc-tree"><a class="doc-tree-link" href="/wiki/nfs-logs/iommu"><span class="toc-text">NFS 日志图鉴 - IOMMU</span></a></div><div class="doc-tree"><a class="doc-tree-link" href="/wiki/nfs-logs/downstream"><span class="toc-text">NFS 日志图鉴 - 下游症状和噪声</span></a></div></div></widget>
+
+
+
+<widget class="widget-wrapper related"><div class="widget-header cap theme dis-select"><span class="name">更多「文档」</span></div><div class="widget-body related-posts"><a class="item wiki" href="/wiki/uestc-internet/cn"><span class="title">UESTC 上网指南</span><span class="excerpt">电子科技大学清水河校区教学区和生活区网络使用指南。</span></a></div></widget>
+</div>
+
+
+    </aside>
+    <div class='l_main'>
+      
+
+      
+        
+
+  
+  
+<div class="bread-nav fs12"><div class="left"><div id="breadcrumb"><a class="cap breadcrumb" id="home" href="/">主页</a><span class="sep"></span><a class="cap breadcrumb" id="menu" href="/wiki/">Wiki</a><span class="sep"></span><a class="cap breadcrumb" id="proj" href="/wiki/nfs-logs/overview">NFS 日志图鉴</a></div><div id="post-meta">
+    <span>更新于&nbsp;<time datetime="2026-12-03T10:02:24.455Z">2026-12-03</time></span>
+    </div></div></div>
+
+  <article class='md-text content wiki'>
+  <h1 class="article-title"><span>NFS 日志图鉴 - RDMA 传输层</span></h1>
+  <p>这一页是 NFS over RDMA（RoCEv2，ConnectX-5）上见过的报错。网卡是 HPE CX555A，客户端驱动先后用过 DOCA DKMS 和 inbox，固件先后是 16.35.4030 和 16.35.8002。环境和缩写见<a href="/wiki/nfs-logs/overview">总览</a>。</p>
+<h2 id="a1">A1 <code>QP N error: local protection error (0x3a 0x0 0x93)</code></h2>
+<div class="sourceCode" id="cb1" data-lang="text"><pre class="sourceCode default"><code class="sourceCode default"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>2026-06-09T20:07:51+08:00 villa-Super-Server-33 kernel: mlx5_0/1: QP 148 error: local protection error (0x3a 0x0 0x93)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>2026-04-24T16:52:42+08:00 villa-Super-Server-33 kernel: mlx5_0/1: QP 134 error: local protection error (0x3a 0x0 0x93)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>2026-04-25T13:11:42+08:00 villa-Super-Server-33 kernel: mlx5_0/1: QP 148 error: local protection error (0x3a 0x0 0x97)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>2025-12-30T08:54:30+0000 villa-super-server-34 kernel: mlx5_0/1: QP 138 error: local protection error (0x3e 0x0 0xaa)</span></code></pre></div>
+<p>这一行出现在客户端。服务端用 RDMA WRITE 把 READ、READDIR 的回复写进客户端注册的内存，但目标 rkey 已经被客户端自己作废了。作废是因为这个 RPC 先被放弃了：要么进程被 kill，要么 xprtrdma 等了 60 秒超时、断开重连。<code>frwr_unmap</code> 发出 LOCAL_INV，回复晚到了一步。括号里的三个数是 vendor syndrome，NVIDIA 没有公开它们的含义。</p>
+<p>单看一条，只是一个已经放弃的 RPC 的回复落了空。但这条 QP 随即进入错误状态，整条连接被拆掉。拆连接时如果还有别的请求在途，客户端可能丢失唤醒，进入 <a href="/wiki/nfs-logs/client#b2">B2</a>、<a href="/wiki/nfs-logs/client#b3">B3</a> 那样的永久挂死。4 月的某 4 天里它出现了 15 次，其中 1 次走到了永久挂死。</p>
+<p>它通常 3 到 8 条同一秒成串出现，nconnect 的几条 QP 一起出错。换驱动、刷固件、加 <code>iommu=pt</code> 之后都照样出现。看到它，就去服务端同一秒找 <a href="#a2">A2</a> 配对，再看客户端 <code>/sys/kernel/debug/sunrpc/rpc_clnt/*/tasks</code> 有没有积压。我们最后把元数据密集的挂载都改走了 TCP。</p>
+<h2 id="a2">A2 <code>dump_cqe ... WC error: 10, Message: remote access error</code></h2>
+<div class="sourceCode" id="cb2" data-lang="text"><pre class="sourceCode default"><code class="sourceCode default"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>2026-06-09T20:07:51+08:00 villa-Super-Server-23 kernel: infiniband mlx5_0: dump_cqe:276:(pid 627): WC error: 10, Message: remote access error</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>2026-06-09T20:07:51+08:00 villa-Super-Server-23 kernel: cqe_dump: 00000000: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>2026-06-09T20:07:51+08:00 villa-Super-Server-23 kernel: cqe_dump: 00000010: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>2026-06-09T20:07:51+08:00 villa-Super-Server-23 kernel: cqe_dump: 00000020: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>2026-06-09T20:07:51+08:00 villa-Super-Server-23 kernel: cqe_dump: 00000030: 00 00 00 00 00 00 88 13 08 00 b2 bf 6c 68 1c d2</span></code></pre></div>
+<p>这一行出现在服务端，也就是发起 RDMA WRITE 的一方：往客户端写数据时被对端拒绝，原因是 rkey 无效。我们在 PVE 9（6.17）的 node11 和 node23 上见过。</p>
+<p>最后一行是 <code>struct mlx5_err_cqe</code> 的末 16 字节，各字节的含义如下：</p>
+<ul>
+<li>偏移 0x36 的 <code>88</code> 是 vendor syndrome；</li>
+<li>0x37 的 <code>13</code> 是 syndrome REMOTE_ACCESS_ERR；</li>
+<li>0x38 的 <code>08</code> 是出错 WQE 的 opcode，即 RDMA_WRITE；</li>
+<li>后面 3 字节 <code>00 b2 bf</code> 是 QPN；</li>
+<li>再后面 2 字节 <code>6c 68</code> 是 wqe_counter；</li>
+<li>最后是 signature 和 op_own。op_own 在 <code>d2</code>、<code>d3</code> 之间变化，只是 CQ 环的 owner 位。</li>
+</ul>
+<p>开头的 <code>(pid N)</code> 只是恰好在轮询 CQ 的那个线程，没有意义。</p>
+<p>我们这里 626 次全部是 <code>88 13 08</code>，也就是全部出在把 READ 回复写进客户端这一步。挂死时卡在 <code>nfs_wb_all</code> 的写回请求，是同一条 QP 上的连带受害者。</p>
+<p>它只拆这一条连接，服务端自己没事，是客户端 <a href="#a1">A1</a> 在另一端的影子。按秒对齐客户端的 A1，或者用 QPN 在 <code>rdma res show qp</code> 里找对端。node11 的次数是 node23 的两倍，多出来的那些来自坏盘拖慢的 I/O（<a href="/wiki/nfs-logs/disk#e2">E2</a>），错误本身完全一样。<code>dump_cqe</code> 是内联函数，kprobe 挂不上。</p>
+<h2 id="a3">A3 LPE 和 REM_ACCESS 同一秒出现：一次被录下来的 kill</h2>
+<div class="sourceCode" id="cb3" data-lang="text"><pre class="sourceCode default"><code class="sourceCode default"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a># 客户端 node33</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>2026-06-09T20:07:51+08:00 villa-Super-Server-33 kernel: mlx5_0/1: QP 148 error: local protection error (0x3a 0x0 0x93)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a># 服务端 node23</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>2026-06-09T20:07:51+08:00 villa-Super-Server-23 kernel: infiniband mlx5_0: dump_cqe:276:(pid 627): WC error: 10, Message: remote access error</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>2026-06-09T20:07:51+08:00 villa-Super-Server-23 kernel: cqe_dump: 00000030: 00 00 00 00 00 00 88 13 08 00 b2 bf 6c 68 1c d2</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a># 另一对：node16（Ubuntu 6.8）和 node23</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>2026-06-24T21:02:42+0800 villa-Super-Server-16 kernel: mlx5_0/1: QP 11768 error: local protection error (0x3a 0x0 0x93)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>2026-06-24T21:02:42+08:00 villa-Super-Server-23 kernel: cqe_dump: 00000030: 00 00 00 00 00 00 88 13 08 00 70 5b 3b 89 fc d2</span></code></pre></div>
+<p>6/9 20:07:51，node33（6.12.85）的 /home 经 RDMA 挂在 node23（6.17）上。事发前我们在两端打开了 <code>mlx5:mlx5_fw</code> tracepoint，固件把 QP 上下文和整个 WQE、CQE 环都吐了出来，所以这一次有完整的录像。</p>
+<p>经过是这样的：</p>
+<ol type="1">
+<li>一个 codex 子代理起了 <code>find /home -path '*&lt;file&gt;'</code>，35 秒没有结果，Ctrl-C 没能停下来，于是 kill 了它。</li>
+<li>find 当时有一个 READDIR 在途，客户端立刻发 LOCAL_INV，作废了 rkey 0x400bc782。</li>
+<li>服务端 552 字节的回复用 RDMA_WRITE 晚到了，正好撞上这个 rkey。</li>
+</ol>
+<p>对得上的细节：服务端出错 WQE 的下标 0x6c68，就是 cqe_dump 里的 wqe_counter。客户端的 QP 148 就是 0x94。客户端 RQ 收到的回复比服务端 RQ 收到的请求正好少 1 条。</p>
+<p>这个窗口是毫秒级的。kill 要落在一个 RPC 发出之后、回复到达之前，而且回复要晚到毫秒以上才会出事。命中 ARC 的数据读，回复是微秒级的，很难撞上。目录和元数据操作在服务端排队时，正好是毫秒级。那时的 agent 起扫描、中途变卦、kill 是日常操作，所以这种事每天都有几次。</p>
+<p>这一次连接正常重建，没有挂死。想拿到这种级别的证据，必须事发前就开好固件 tracepoint，见 <a href="#a6">A6</a>。</p>
+<h2 id="a4">A4 <code>dump_cqe ... WC error: 4, Message: local protection error</code></h2>
+<div class="sourceCode" id="cb4" data-lang="text"><pre class="sourceCode default"><code class="sourceCode default"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>2026-01-12T23:54:58+0000 villa-super-server-34 kernel: infiniband mlx5_0: dump_cqe:277:(pid 4387): WC error: 4, Message: local protection error</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>2026-01-12T23:54:58+0000 villa-super-server-34 kernel: cqe_dump: 00000000: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>2026-01-12T23:54:58+0000 villa-super-server-34 kernel: cqe_dump: 00000010: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>2026-01-12T23:54:58+0000 villa-super-server-34 kernel: cqe_dump: 00000020: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>2026-01-12T23:54:58+0000 villa-super-server-34 kernel: cqe_dump: 00000030: 00 00 00 00 a9 00 56 04 00 00 00 86 4d 2b 49 e3</span></code></pre></div>
+<p>客户端 node34（Ubuntu 6.8，DOCA DKMS）在 1 月出过一次。按 <a href="#a2">A2</a> 的偏移来解：vendor syndrome 是 0x56，syndrome 0x04 是 LOCAL_PROT_ERR，QPN 是 0x86，op_own 高 4 位是 0xe，表示 responder 一侧的错误 CQE。客户端在自己的 CQ 上拿到了本地保护错误，比 <a href="#a1">A1</a> 少见得多。只有这一个样本，按 A1 看待。</p>
+<h2 id="a5">A5 <code>QP N error: success (0x0 0x0 0x0)</code></h2>
+<div class="sourceCode" id="cb5" data-lang="text"><pre class="sourceCode default"><code class="sourceCode default"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>2026-04-07T14:51:37+0000 villa-super-server-34 kernel: mlx5_0/1: QP 21135 error: local protection error (0x3a 0x0 0x93)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>2026-04-07T14:51:37+0000 villa-super-server-34 kernel: mlx5_0/1: QP 21133 error: success (0x0 0x0 0x0)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>2026-04-07T14:51:37+0000 villa-super-server-34 kernel: mlx5_0/1: QP 21143 error: success (0x0 0x0 0x0)</span></code></pre></div>
+<p>同一批出错的 QP 里，有几条也收到了致命事件，但读出的 syndrome 全为 0，于是印成了 success。它总和 <a href="#a1">A1</a> 同一秒出现，是 A1 成串爆发的一部分，本身无害。我们在 Ubuntu 6.8 加 DOCA DKMS 的 node32、node34 上见过。QP 号涨到两万多，说明连接已经被反复重建过很多次。</p>
+<h2 id="a6">A6 <code>FWTracer: Events were lost</code></h2>
+<div class="sourceCode" id="cb6" data-lang="text"><pre class="sourceCode default"><code class="sourceCode default"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>2026-04-18T00:03:18+08:00 villa-Super-Server-33 kernel: mlx5_0/1: QP 247 error: local protection error (0x3a 0x0 0x93)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>2026-04-18T00:03:18+08:00 villa-Super-Server-33 kernel: mlx5_core 0000:c2:00.0: mlx5_fw_tracer_handle_traces:821:(pid 337755): FWTracer: Events were lost</span></code></pre></div>
+<p>网卡固件往自己的 trace 环里写事件，驱动没来得及取走，旧事件被覆盖了。QP 出错时固件会写一大串内部事件，所以它几乎总是和 <a href="#a1">A1</a>、<a href="#a2">A2</a> 同一秒出现，客户端和服务端都有。本身是良性噪声。</p>
+<p>它说明固件手里本来有现场，只是丢了。想要固件视角的现场，就在事发前单开一个 ftrace instance，打开 <code>events/mlx5/mlx5_fw</code>，把 <code>trace_pipe</code> 落到本地盘。<a href="#a3">A3</a> 那次就是这样拿到的。</p>
+<h2 id="a7">A7 <code>svcrdma_wc_send_err ... RNR_RETRY_EXC_ERR (13/0x87)</code></h2>
+<div class="sourceCode" id="cb7" data-lang="text"><pre class="sourceCode default"><code class="sourceCode default"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a># node23 ftrace（rdma instance），2026-06-12 16:50:17，记录时只保留了关键字段</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>svcrdma_wc_send_err: ... RNR_RETRY_EXC_ERR (13/0x87)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a># 客户端 node33 的 dmesg：同一时段没有任何输出</span></code></pre></div>
+<p>这是服务端 node23（6.17）的 tracepoint，客户端是 node33（6.12.85），/home 走 RDMA，也是 6/12 第一次挂死的起点。</p>
+<p>服务端发 RPC 回复（Send）时，客户端一直回 RNR NAK，意思是接收队列里没有可用的 receive buffer。重试次数用完后，服务端的 QP 出错，连接被拆掉。13 是 <code>IB_WC_RNR_RETRY_EXC_ERR</code>，0x87 是 vendor 码。当时客户端正被 codex 写 SQLite 的风暴压着（<a href="/wiki/nfs-logs/hung-task#c2">C2</a>）。连接拆掉之后，客户端进入和 LPE 之后一样的死局，16:51 起出现了 36 个 D 进程。</p>
+<p>这一次两端的 dmesg 都没有 RDMA 报错，只有服务端的 svcrdma tracepoint 里看得到。客户端挂了、两边日志却都干净的时候，就去服务端开这个 tracepoint。</p>
+<h2 id="a8">A8 <code>xprt_rdma_connect_worker [rpcrdma] hogged CPU for &gt;10000us</code></h2>
+<div class="sourceCode" id="cb8" data-lang="text"><pre class="sourceCode default"><code class="sourceCode default"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>2026-04-07T09:37:21+0000 villa-super-server-32 kernel: workqueue: xprt_rdma_connect_worker [rpcrdma] hogged CPU for &gt;10000us 4 times, consider switching to WQ_UNBOUND</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>2026-04-07T17:48:15+0000 villa-super-server-32 kernel: workqueue: xprt_rdma_connect_worker [rpcrdma] hogged CPU for &gt;10000us 512 times, consider switching to WQ_UNBOUND</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>2026-04-07T14:25:38+0000 villa-super-server-32 kernel: workqueue: nfs4_renew_state [nfsv4] hogged CPU for &gt;10000us 128 times, consider switching to WQ_UNBOUND</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>2026-04-09T03:38:35+0000 villa-super-server-32 kernel: workqueue: rpcrdma_mr_refresh_worker [rpcrdma] hogged CPU for &gt;10000us 4 times, consider switching to WQ_UNBOUND</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>2026-04-09T03:42:30+0000 villa-super-server-32 kernel: workqueue: ib_cq_poll_work [ib_core] hogged CPU for &gt;10000us 4 times, consider switching to WQ_UNBOUND</span></code></pre></div>
+<p>这是 6.5 起加入的 workqueue CPU 占用检测：某个 per-CPU workqueue 回调单次占 CPU 超过 10 ms，计数到 4、8、16 这样的 2 的幂才打一次。客户端在 6.8 和 6.12 上都有。</p>
+<p><code>xprt_rdma_connect_worker</code> 一天之内翻到 512，说明 RDMA 连接在被反复重建，node32 那天同时有成串的 <a href="#a1">A1</a>。<code>nfs4_renew_state</code> 跟着一起翻倍，说明续租也在跟着反复跑。</p>
+<p>它本身不用管，可以当作重连风暴的指示器。看到 <code>xprt_rdma_connect_worker</code> 的计数快速翻倍，就去查 A1 和 mountstats 里的 <code>connect_count</code>。</p>
+<h2 id="a9">A9 <code>rpcrdma: disagrees about version of symbol</code></h2>
+<div class="sourceCode" id="cb9" data-lang="text"><pre class="sourceCode default"><code class="sourceCode default"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>2026-04-13T22:09:45+08:00 villa-Super-Server-33 kernel: rpcrdma: disagrees about version of symbol ib_unregister_client</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>2026-04-13T22:09:45+08:00 villa-Super-Server-33 kernel: rpcrdma: Unknown symbol ib_unregister_client (err -22)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>2026-04-13T22:09:45+08:00 villa-Super-Server-33 kernel: rpcrdma: disagrees about version of symbol rdma_rw_ctx_destroy</span></code></pre></div>
+<p>这是第一次在 Debian 13（6.12）上装 DOCA OFED 时出现的，node23 上还有同类的 <code>mlx5_fwctl: disagrees about version of symbol mlx5_cmd_do</code>。rpcrdma.ko 和已经加载的 ib_core、rdma_cm 出自两套构建，一套是 DKMS，一套是 inbox，符号 CRC 对不上，模块加载失败，RDMA 挂载根本起不来。这是安装问题，和挂死无关。</p>
+<p>解决办法是把整条 RDMA 栈统一成一套：要么全用 DOCA DKMS，要么 purge 掉 DKMS 包，全部回到 inbox。</p>
+
+  
+  
+<div class="article-footer reveal fs14">
+    <section id="license">
+      <div class="header"><span>许可协议</span></div>
+      <div class="body"><p>本文采用 <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/4.0/">署名-相同方式共享 4.0 国际</a> 许可协议，转载请注明出处。</p>
+</div>
+    </section>
+    
+    <section id="share">
+      <div class="header"><span>分享文章</span></div>
+      <div class="body">
+        <div class="link"><input class="copy-area" readonly="true" id="copy-link" value="https://duanyll.com/wiki/nfs-logs/rdma" /></div>
+        <div class="social-wrap dis-select"><a class="social share-item wechat" onclick="util.toggle(&quot;qrcode-wechat&quot)"><img src="https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.9/social/b32ef3da1162a.svg"/></a><a class="social share-item weibo" target="_blank" rel="external nofollow noopener noreferrer" href="https://service.weibo.com/share/share.php?url=https://duanyll.com/wiki/nfs-logs/rdma&title=NFS 日志图鉴 - RDMA 传输层 - duanyll&summary=这一页是 NFS over RDMA（RoCEv2，ConnectX-5）上见过的报错。网卡是 HPE CX555A，客户端驱动先后用过 DOCA DKMS 和 inbox，固件先后是 16.35.4030 和 16.35.8002。..."><img src="https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.9/social/80c07e4dbb303.svg"/></a><a class="social share-item email" href="mailto:?subject=NFS 日志图鉴 - RDMA 传输层 - duanyll&amp;body=https://duanyll.com/wiki/nfs-logs/rdma"><img src="https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.9/social/a1b00e20f425d.svg"/></a><a class="social share-item link" onclick="util.copy(&quot;copy-link&quot;, &quot;复制成功&quot;)"><img src="https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.9/social/8411ed322ced6.svg"/></a><a class="social share-item print" onclick="window.print()"><img src="/img/print.svg" /></a><a class="social share-item source" target="_blank" rel="noopener" href="https://github.com/duanyll/duanyll.com-hexo/blob/master/source/wiki/nfs-logs/rdma.md"><img src="https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.9/social/08a41b181ce68.svg"/></a></div>
+        
+        <div class="qrcode" id="qrcode-wechat" style="visibility:hidden;height:0">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=256x256&data=https://duanyll.com/wiki/nfs-logs/rdma"/>
+        </div>
+        
+      </div>
+    </section>
+    
+      <section id="star">
+        <div class="body">
+          <span class="github-button-wrap">
+            <a class="github-button" 
+               target="_blank" rel="noopener" href="https://github.com/duanyll/duanyll.com-hexo" 
+               data-color-scheme="no-preference: light; light: light; dark: dark;" 
+               data-size="large" 
+               data-show-count="true" 
+               aria-label="Star this site on GitHub">Star</a>
+            <span>喜欢这个网站？在 GitHub 上给它一个 Star 吧！</span>
+          </span>
+        </div>
+      </section>
+    </div>
+
+  </article>
+  
+<div class="related-wrap reveal" id="read-next"><section class="body"><div class="item" id="prev"><div class="note">回顾上一篇</div><a href="/wiki/nfs-logs/overview">NFS 日志图鉴 - 总览</a></div><div class="item" id="next"><div class="note">接下来阅读</div><a href="/wiki/nfs-logs/client">NFS 日志图鉴 - 客户端 RPC 与会话</a></div></section></div>
+
+  
+
+  <div class='related-wrap md-text reveal' id="comments">
+    <section class='header cmt-title cap theme'>
+      快来参与讨论吧
+    </section>
+    <section class='body cmt-body utterances'>
+      
+
+<!-- <svg class="loading" style="vertical-align: middle;fill: currentColor;overflow: hidden;" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2709"><path d="M832 512c0-176-144-320-320-320V128c211.2 0 384 172.8 384 384h-64zM192 512c0 176 144 320 320 320v64C300.8 896 128 723.2 128 512h64z" p-id="2710"></path></svg> -->
+
+<div id="utterances" repo="duanyll/duanyll.com-comment" issue-term="pathname" theme="switch" label="Comment" enabled="true" issue_term="pathname"></div>
+
+    </section>
+  </div>
+
+
+
+
+      
+      
+<footer class="page-footer reveal fs12"><hr><div class="sitemap"><div class="sitemap-group"><span class="fs14">博客</span><a href="/">近期</a><a href="/categories">分类</a><a href="/tags">标签</a><a href="/archives">归档</a></div><div class="sitemap-group"><span class="fs14">项目</span><a target="_blank" rel="noopener" href="https://github.com/duanyll">开源库</a><a href="/wiki/">文档</a><a target="_blank" rel="noopener" href="https://github.com/duanyll/scoop-bucket">Scoop Bucket</a></div><div class="sitemap-group"><span class="fs14">社交</span><a href="/about/#comments">留言板</a><a target="_blank" rel="noopener" href="https://netunion.org">NetUnion</a><a target="_blank" rel="noopener" href="https://www.travellings.cn/go.html">开往</a></div><div class="sitemap-group"><span class="fs14">更多</span><a href="/about">关于本站</a><a target="_blank" rel="noopener" href="https://github.com/duanyll/duanyll.com-hexo">GitHub 源码</a><a target="_blank" rel="noopener" href="https://duanyll.cloudflareaccess.com">Dashboard</a></div></div><div class="text"><p>本站由 <a target="_blank" rel="noopener" href="https://github.com/duanyll">duanyll</a> 使用 <a target="_blank" rel="noopener" href="https://github.com/xaoxuu/hexo-theme-stellar">Stellar</a> 主题创建。 本博客所有文章除特别声明外，均采用 <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> 许可协议，转载请注明出处。</p>
+</div></footer>
+
+      <div class='float-panel mobile-only blur' style='display:none'>
+  <button type='button' class='sidebar-toggle mobile' onclick='sidebar.toggle()'>
+    <svg class="icon" style="width: 1em; height: 1em;vertical-align: middle;fill: currentColor;overflow: hidden;" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="15301"><path d="M566.407 808.3c26.9-0.1 49.3-20.8 51.6-47.6-1.9-27.7-23.9-49.7-51.6-51.6h-412.6c-28.2-1.4-52.6 19.5-55.5 47.6 2.3 26.8 24.6 47.5 51.6 47.6h416.5v4z m309.3-249.9c26.9-0.1 49.3-20.8 51.6-47.6-2.2-26.8-24.6-47.5-51.6-47.6h-721.9c-27.7-2.8-52.5 17.4-55.3 45.1-0.1 0.8-0.1 1.7-0.2 2.5 0.9 27.2 23.6 48.5 50.7 47.6H875.707z m-103.1-245.9c26.9-0.1 49.3-20.8 51.6-47.6-0.4-28.3-23.2-51.1-51.5-51.6h-618.9c-29.5-1.1-54.3 21.9-55.5 51.4v0.2c1.4 27.8 25.2 49.2 53 47.8 0.8 0 1.7-0.1 2.5-0.2h618.8z" p-id="15302"></path><path d="M566.407 808.3c26.9-0.1 49.3-20.8 51.6-47.6-1.9-27.7-23.9-49.7-51.6-51.6h-412.6c-28.2-1.4-52.6 19.5-55.5 47.6 1.9 27.7 23.9 49.7 51.6 51.6h416.5z m309.3-249.9c26.9-0.1 49.3-20.8 51.6-47.6-2.2-26.8-24.6-47.5-51.6-47.6h-721.9c-27.7-2.8-52.5 17.4-55.3 45.1-0.1 0.8-0.1 1.7-0.2 2.5 0.9 27.2 23.6 48.5 50.7 47.6H875.707z m-103.1-245.9c26.9-0.1 49.3-20.8 51.6-47.6-0.4-28.3-23.2-51.1-51.5-51.6h-618.9c-29.5-1.1-54.3 21.9-55.5 51.4v0.2c1.4 27.8 25.2 49.2 53 47.8 0.8 0 1.7-0.1 2.5-0.2h618.8z" p-id="15303"></path></svg>
+  </button>
+</div>
+
+    </div>
+  </div>
+  <div class='scripts'>
+    <script type="text/javascript">
+  const stellar = {
+    // 懒加载 css https://github.com/filamentgroup/loadCSS
+    loadCSS: (href, before, media, attributes) => {
+      var doc = window.document;
+      var ss = doc.createElement("link");
+      var ref;
+      if (before) {
+        ref = before;
+      } else {
+        var refs = (doc.body || doc.getElementsByTagName("head")[0]).childNodes;
+        ref = refs[refs.length - 1];
+      }
+      var sheets = doc.styleSheets;
+      if (attributes) {
+        for (var attributeName in attributes) {
+          if (attributes.hasOwnProperty(attributeName)) {
+            ss.setAttribute(attributeName, attributes[attributeName]);
+          }
+        }
+      }
+      ss.rel = "stylesheet";
+      ss.href = href;
+      ss.media = "only x";
+      function ready(cb) {
+        if (doc.body) {
+          return cb();
+        }
+        setTimeout(function () {
+          ready(cb);
+        });
+      }
+      ready(function () {
+        ref.parentNode.insertBefore(ss, before ? ref : ref.nextSibling);
+      });
+      var onloadcssdefined = function (cb) {
+        var resolvedHref = ss.href;
+        var i = sheets.length;
+        while (i--) {
+          if (sheets[i].href === resolvedHref) {
+            return cb();
+          }
+        }
+        setTimeout(function () {
+          onloadcssdefined(cb);
+        });
+      };
+      function loadCB() {
+        if (ss.addEventListener) {
+          ss.removeEventListener("load", loadCB);
+        }
+        ss.media = media || "all";
+      }
+      if (ss.addEventListener) {
+        ss.addEventListener("load", loadCB);
+      }
+      ss.onloadcssdefined = onloadcssdefined;
+      onloadcssdefined(loadCB);
+      return ss;
+    },
+
+    // 从 butterfly 和 volantis 获得灵感
+    loadScript: (src, opt) => new Promise((resolve, reject) => {
+      var script = document.createElement('script');
+      if (src.startsWith('/')){
+        // 主题自己的脚本带上版本号，见 scripts/helpers/asset_version.js
+        src = stellar.config.root + src.substring(1) + '?v=' + stellar.assetVersion;
+      }
+      script.src = src;
+      if (opt) {
+        for (let key of Object.keys(opt)) {
+          script[key] = opt[key]
+        }
+      } else {
+        // 默认异步，如果需要同步，第二个参数传入 {} 即可
+        script.async = true
+      }
+      script.onerror = reject
+      script.onload = script.onreadystatechange = function() {
+        const loadState = this.readyState
+        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+        script.onload = script.onreadystatechange = null
+        resolve()
+      }
+      document.head.appendChild(script)
+    }),
+
+    // https://github.com/jerryc127/hexo-theme-butterfly
+    jQuery: (fn) => {
+      if (typeof jQuery === 'undefined') {
+        stellar.loadScript(stellar.plugins.jQuery).then(fn)
+      } else {
+        fn()
+      }
+    }
+  };
+  stellar.version = '1.21.0';
+  stellar.assetVersion = 'c055d91f';
+  stellar.github = 'https://github.com/xaoxuu/hexo-theme-stellar/tree/1.21.0';
+  stellar.config = {
+    date_suffix: {
+      just: '刚刚',
+      min: '分钟前',
+      hour: '小时前',
+      day: '天前',
+      month: '个月前',
+    },
+    root : '/',
+  };
+
+  // required plugins (only load if needs)
+  stellar.plugins = {
+    jQuery: 'https://gcore.jsdelivr.net/npm/jquery@3.6.2/dist/jquery.min.js'
+  };
+
+  if ('local_search') {
+    stellar.search = {};
+    stellar.search.service = 'local_search';
+    if (stellar.search.service == 'local_search') {
+      let service_obj = Object.assign({}, {"field":"all","path":"/search.json","content":true,"sort":"-date"});
+      stellar.search[stellar.search.service] = service_obj;
+    }
+  }
+
+  // stellar js
+  stellar.plugins.stellar = Object.assign({"sites":"/js/plugins/sites.js","friends":"/js/plugins/friends.js","ghinfo":"/js/plugins/ghinfo.js","timeline":"/js/plugins/timeline.js","linkcard":"/js/plugins/linkcard.js","fcircle":"/js/plugins/fcircle.js","weibo":"/js/plugins/weibo.js","memos":"/js/plugins/memos.js"});
+
+  stellar.plugins.marked = Object.assign("https://cdn.bootcdn.net/ajax/libs/marked/4.0.18/marked.min.js");
+  // optional plugins
+  if ('false' == 'true') {
+    stellar.plugins.lazyload = Object.assign({"enable":false,"js":"https://gcore.jsdelivr.net/npm/vanilla-lazyload@17.8.3/dist/lazyload.min.js","transition":"blur"});
+  }
+  if ('' == 'true') {
+    stellar.plugins.scrollreveal = Object.assign({"enable":null,"js":"https://gcore.jsdelivr.net/npm/scrollreveal@4.0.9/dist/scrollreveal.min.js","distance":"8px","duration":500,"interval":100,"scale":1});
+  }
+  if ('true' == 'true') {
+    stellar.plugins.preload = Object.assign({"enable":true,"service":"flying_pages","instant_page":"https://gcore.jsdelivr.net/gh/volantis-x/cdn-volantis@4.1.2/js/instant_page.js","flying_pages":"https://gcore.jsdelivr.net/gh/gijo-varghese/flying-pages@2.1.2/flying-pages.min.js"});
+  }
+  if ('true' == 'true') {
+    stellar.plugins.fancybox = Object.assign({"enable":true,"js":"https://gcore.jsdelivr.net/npm/@fancyapps/ui@4.0/dist/fancybox.umd.js","css":"https://gcore.jsdelivr.net/npm/@fancyapps/ui@4.0/dist/fancybox.css","selector":".md-text.content img:not(.article-footer img)"});
+  }
+  if ('false' == 'true') {
+    stellar.plugins.heti = Object.assign({"enable":false,"css":"https://unpkg.com/heti@0.9.2/umd/heti.min.css","js":"https://unpkg.com/heti@0.9.2/umd/heti-addon.min.js"});
+  }
+  if ('true' == 'true') {
+    stellar.plugins.copycode = Object.assign({"enable":true,"js":"/js/plugins/copycode.js","default_text":"Copy","success_text":"Copied"});
+  }
+  if ('true' == 'true') {
+    stellar.plugins.plot = Object.assign({"enable":true,"js":"/js/plugins/plot.js","plotly":"https://gcore.jsdelivr.net/npm/plotly.js-dist-min@4.1.1/plotly.min.js"});
+  }
+</script>
+
+<!-- required -->
+
+  <script src="/js/main.js?v=c055d91f" async></script>
+
+
+<!-- optional -->
+
+  <script>
+  function loadUtterances() {
+    const els = document.querySelectorAll("#comments #utterances");
+    if (els.length === 0) return;
+    els.forEach((el, i) => {
+      try {
+        el.innerHTML = '';
+      } catch (error) {
+        console.error(error);
+      }
+      var script = document.createElement('script');
+      script.src = 'https://utteranc.es/client.js';
+      script.async = true;
+      for (let key of Object.keys(el.attributes)) {
+        let attr = el.attributes[key];
+        if (['class', 'id'].includes(attr.name) === false) {
+          var name = attr.name;
+          var value = attr.value;
+          if (name == 'theme' && value == 'switch') {
+            value = window.currentTheme == 'dark' ? 'github-dark' : 'github-light';
+          }
+          script.setAttribute(name, value);
+        }
+      }
+      el.appendChild(script);
+    });
+  }
+  window.addEventListener('DOMContentLoaded', (event) => {
+      loadUtterances();
+  });
+</script>
+
+
+
+
+
+  
+<script src="https://buttons.github.io/buttons.js" async></script>
+
+
+
+<!-- inject -->
+
+
+  </div>
+</body>
+</html>

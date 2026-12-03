@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang='zh-CN'>
+
+<head>
+  <meta name="generator" content="Hexo 8.1.2">
+  <meta name="hexo-theme" content="https://github.com/xaoxuu/hexo-theme-stellar/tree/1.21.0">
+  <meta charset="utf-8">
+  
+
+  <meta http-equiv='x-dns-prefetch-control' content='on' />
+  <link rel='dns-prefetch' href='https://gcore.jsdelivr.net'>
+  <link rel="preconnect" href="https://gcore.jsdelivr.net" crossorigin>
+  <link rel='dns-prefetch' href='//unpkg.com'>
+
+  <meta name="renderer" content="webkit">
+  <meta name="force-rendering" content="webkit">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+  <meta name="HandheldFriendly" content="True" >
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="theme-color" content="#f8f8f8">
+
+  
+  
+  <title>深度学习场景现代内核 NFS 踩坑实战 - duanyll</title>
+
+  
+    <meta name="description" content="背景 NFS 可能是 Linux 中部署起来最简单的网络文件系统了。字面上来说，只需要随便找一些 Debian 作为服务端 apt install nfs-kernel-server zfs set sharenfs&#x3D;on tank 然后在客户端的 &#x2F;etc&#x2F;fstab 里加一行 192.168.1.100:&#x2F;tank &#x2F;mnt&#x2F;nfs nfs defaults 0 0 这就足以让共享文件系统工作">
+<meta property="og:type" content="article">
+<meta property="og:title" content="深度学习场景现代内核 NFS 踩坑实战">
+<meta property="og:url" content="https://duanyll.com/2026/12/1/NFS-Saga/">
+<meta property="og:site_name" content="duanyll">
+<meta property="og:description" content="背景 NFS 可能是 Linux 中部署起来最简单的网络文件系统了。字面上来说，只需要随便找一些 Debian 作为服务端 apt install nfs-kernel-server zfs set sharenfs&#x3D;on tank 然后在客户端的 &#x2F;etc&#x2F;fstab 里加一行 192.168.1.100:&#x2F;tank &#x2F;mnt&#x2F;nfs nfs defaults 0 0 这就足以让共享文件系统工作">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://img.duanyll.com/img/23658d65.png">
+<meta property="og:image" content="https://img.duanyll.com/img/d5066dff.png">
+<meta property="og:image" content="https://img.duanyll.com/img/40527601.png">
+<meta property="og:image" content="https://img.duanyll.com/img/3139f3f4.png">
+<meta property="og:image" content="https://img.duanyll.com/img/dc66a9dc.webp">
+<meta property="og:image" content="https://img.duanyll.com/img/4cd9b14e.png">
+<meta property="article:published_time" content="2026-12-01T00:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-01T00:00:00.000Z">
+<meta property="article:author" content="duanyll">
+<meta property="article:tag" content="infra">
+<meta property="article:tag" content="指北">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://img.duanyll.com/img/23658d65.png">
+  
+  
+  
+  <meta name="keywords" content="指北,infra">
+
+  <!-- feed -->
+  
+    <link rel="alternate" href="/atom.xml" title="duanyll" type="application/atom+xml">
+  
+
+  
+    <link rel="stylesheet" href="/css/main.css?v=c055d91f">
+  
+
+  
+    <link rel="shortcut icon" href="https://cdn.duanyll.com/favicon.ico">
+  
+
+  
+
+  
+
+
+  
+
+  
+    <script>
+      var darkmodeSettings = localStorage.getItem('darkmode') || 'auto';
+      var enableDarkmode = darkmodeSettings == 'true' 
+        || (darkmodeSettings == 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      if (enableDarkmode) {
+        document.documentElement.classList.add('global-darkmode');
+      }
+      window.currentTheme = enableDarkmode ? 'dark' : 'light';
+    </script>
+  
+</head>
+
+<body>
+  
+
+
+
+
+  <div class='l_body' id='start'>
+    <aside class='l_left' layout='post'>
+    
+
+  
+
+<header class="header"><div class="logo-wrap"><a class="avatar" href="/about/"><div class="bg" style="opacity:0;background-image:url(https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.4/avatar/round/rainbow64@3x.webp);"></div><img no-lazy class="avatar" src="https://cdn.duanyll.com/android-chrome-192x192.png"></a><a class="title" href="/"><div class="main" ff="title">duanyll</div><div class="sub normal cap">qwq</div><div class="sub hover cap" style="opacity:0"> QWQ</div></a></div>
+
+<nav class="menu dis-select"><a class="nav-item active" href="/">文章</a><a class="nav-item" href="/wiki/">Wiki</a><a class="nav-item" href="/about/">关于</a></nav>
+</header>
+
+
+<div class="widgets">
+<widget class="widget-wrapper search"><div class="widget-body"><div class="search-wrapper" id="search"><form class="search-form"><input type="text" class="search-input" id="search-input" data-filter="/" placeholder="文章搜索"><svg t="1670596976048" class="icon search-icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2676" width="200" height="200"><path d="M938.2 832.6L723.8 618.1c-2.5-2.5-5.3-4.4-7.9-6.4 36.2-55.6 57.3-121.8 57.3-193.1C773.3 222.8 614.6 64 418.7 64S64 222.8 64 418.6c0 195.9 158.8 354.6 354.6 354.6 71.3 0 137.5-21.2 193.2-57.4 2 2.7 3.9 5.4 6.3 7.8L832.5 938c14.6 14.6 33.7 21.9 52.8 21.9 19.1 0 38.2-7.3 52.8-21.8 29.2-29.1 29.2-76.4 0.1-105.5M418.7 661.3C284.9 661.3 176 552.4 176 418.6 176 284.9 284.9 176 418.7 176c133.8 0 242.6 108.9 242.6 242.7 0 133.7-108.9 242.6-242.6 242.6" p-id="2677"></path></svg></form><div id="search-result"></div><div class="search-no-result">没有找到内容！</div></div></div></widget>
+
+
+<widget class="widget-wrapper toc single" id="data-toc"><div class="widget-header cap dis-select"><span class="name">深度学习场景现代内核 NFS 踩坑实战</span></div><div class="widget-body fs14"><div class="doc-tree active"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%83%8C%E6%99%AF"><span class="toc-text">背景</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#setup"><span class="toc-text">Setup</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%A6%82%E4%BD%95%E5%8F%91%E7%8E%B0-nfs-%E5%9D%8F%E4%BA%86"><span class="toc-text">如何发现 NFS 坏了</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#hdd-zfs-%E6%B1%A0%E7%9A%84%E6%80%A7%E8%83%BD"><span class="toc-text">HDD ZFS 池的性能</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#hdd-%E5%88%B0%E5%BA%95%E6%9C%89%E5%A4%9A%E6%85%A2"><span class="toc-text">HDD 到底有多慢</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BD%86%E8%A6%81%E6%98%AF%E6%9B%B4%E6%85%A2%E6%81%90%E6%80%95%E6%98%AF%E5%9D%8F%E4%BA%86"><span class="toc-text">但要是更慢恐怕是坏了</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%A2%8E%E7%89%87%E6%96%87%E4%BB%B6%E5%92%8C-metadata-%E5%8D%B1%E6%9C%BA"><span class="toc-text">碎片文件和 Metadata 危机</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#hdd-%E4%B8%8A%E4%B8%8D%E5%80%BC%E5%BE%97%E7%94%A8-nfs-over-rdma"><span class="toc-text">HDD 上不值得用 NFS Over RDMA</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#l2arc-%E5%BE%88%E9%80%82%E5%90%88%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0"><span class="toc-text">L2ARC 很适合深度学习</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#oom-%E9%99%B7%E9%98%B1"><span class="toc-text">OOM 陷阱</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#oom-%E4%B9%8B%E5%90%8E%E4%BC%9A%E5%8F%91%E7%94%9F%E4%BB%80%E4%B9%88"><span class="toc-text">OOM 之后会发生什么</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%B7%B3%E8%BF%87%E6%AD%A3%E5%B8%B8%E9%87%8D%E5%90%AF"><span class="toc-text">跳过正常重启</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%98%B2%E6%AD%A2-oom"><span class="toc-text">防止 OOM</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%9C%9F%E6%AD%A3%E7%9A%84%E5%86%85%E6%A0%B8-nfs-%E5%9D%91"><span class="toc-text">真正的内核 NFS 坑</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%B2%A1%E8%B5%B7%E4%BD%9C%E7%94%A8%E7%9A%84%E5%B0%9D%E8%AF%95"><span class="toc-text">没起作用的尝试</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#seq_misordered-%E6%B4%BB%E9%94%81"><span class="toc-text">SEQ_MISORDERED 活锁</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%93%AA%E4%BA%9B%E5%86%85%E6%A0%B8%E5%8F%97%E5%BD%B1%E5%93%8D"><span class="toc-text">哪些内核受影响</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%A1%A5%E4%B8%81"><span class="toc-text">补丁</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BB%93%E8%AE%BA"><span class="toc-text">结论</span></a></li></ol></div></div></widget>
+
+
+
+
+</div>
+<footer class="footer dis-select"><div class="social-wrap"><a class="social" href="https://github.com/duanyll" target="_blank" rel="external nofollow noopener noreferrer"><img src="https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.9/social/08a41b181ce68.svg"/></a><a class="social" href="/about/#comments" rel="noopener noreferrer"><img src="https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.9/social/942ebbf1a4b91.svg"/></a><a class="social" href="https://www.travellings.cn/go.html" target="_blank" rel="external nofollow noopener noreferrer"><img src="https://www.travellings.cn/assets/favicon-fluent-emoji.svg"/></a><a class="social" href="javascript:darkmode.next()" rel="noopener noreferrer"><img src="/img/half-moon.svg"/></a></div></footer>
+
+    </aside>
+    <div class='l_main'>
+      
+
+      
+        
+
+
+<div class="bread-nav fs12"><div class="left"><div id="breadcrumb"><a class="cap breadcrumb" href="/">主页</a><span class="sep"></span><a class="cap breadcrumb" href="/">文章</a><span class="sep"></span><a class="cap breadcrumb-link" href="/categories/%E6%8A%80%E6%9C%AF/">技术</a></div><div id="post-meta">
+    <span>发布于&nbsp;<time datetime="2026-12-01T00:00:00.000Z">2026-12-01</time></span>
+    
+    <span>更新于&nbsp;<time datetime="2026-12-01T00:00:00.000Z">2026-12-01</time></span>
+    </div></div></div>
+
+<article class='md-text content post'>
+<h1 class="article-title"><span>深度学习场景现代内核 NFS 踩坑实战</span></h1>
+
+
+<div class="article-tags"><a class="tag-plugin colorful hashtag" color="green" href="/tags/%E6%8C%87%E5%8C%97/" >  <svg t="1701408144765" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="4228" width="200" height="200"><path d="M426.6 64.8c34.8 5.8 58.4 38.8 52.6 73.6l-19.6 117.6h190.2l23-138.6c5.8-34.8 38.8-58.4 73.6-52.6s58.4 38.8 52.6 73.6l-19.4 117.6H896c35.4 0 64 28.6 64 64s-28.6 64-64 64h-137.8l-42.6 256H832c35.4 0 64 28.6 64 64s-28.6 64-64 64h-137.8l-23 138.6c-5.8 34.8-38.8 58.4-73.6 52.6s-58.4-38.8-52.6-73.6l19.6-117.4h-190.4l-23 138.6c-5.8 34.8-38.8 58.4-73.6 52.6s-58.4-38.8-52.6-73.6l19.4-117.8H128c-35.4 0-64-28.6-64-64s28.6-64 64-64h137.8l42.6-256H192c-35.4 0-64-28.6-64-64s28.6-64 64-64h137.8l23-138.6c5.8-34.8 38.8-58.4 73.6-52.6z m11.6 319.2l-42.6 256h190.2l42.6-256h-190.2z" p-id="4229"></path></svg>  <span>指北</span></a><a class="tag-plugin colorful hashtag" color="orange" href="/tags/infra/" >  <svg t="1701408144765" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="4228" width="200" height="200"><path d="M426.6 64.8c34.8 5.8 58.4 38.8 52.6 73.6l-19.6 117.6h190.2l23-138.6c5.8-34.8 38.8-58.4 73.6-52.6s58.4 38.8 52.6 73.6l-19.4 117.6H896c35.4 0 64 28.6 64 64s-28.6 64-64 64h-137.8l-42.6 256H832c35.4 0 64 28.6 64 64s-28.6 64-64 64h-137.8l-23 138.6c-5.8 34.8-38.8 58.4-73.6 52.6s-58.4-38.8-52.6-73.6l19.6-117.4h-190.4l-23 138.6c-5.8 34.8-38.8 58.4-73.6 52.6s-58.4-38.8-52.6-73.6l19.4-117.8H128c-35.4 0-64-28.6-64-64s28.6-64 64-64h137.8l42.6-256H192c-35.4 0-64-28.6-64-64s28.6-64 64-64h137.8l23-138.6c5.8-34.8 38.8-58.4 73.6-52.6z m11.6 319.2l-42.6 256h190.2l42.6-256h-190.2z" p-id="4229"></path></svg>  <span>infra</span></a></div>
+<h2 id="背景">背景</h2>
+<p>NFS 可能是 Linux 中部署起来最简单的网络文件系统了。字面上来说，只需要随便找一些 Debian 作为服务端</p>
+<div class="sourceCode" id="cb1" data-lang="bash"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">apt</span> install nfs-kernel-server</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">zfs</span> set sharenfs=on tank</span></code></pre></div>
+<p>然后在客户端的 <code>/etc/fstab</code> 里加一行</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode default"><code class="sourceCode default"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>192.168.1.100:/tank /mnt/nfs nfs defaults 0 0</span></code></pre></div>
+<p>这就足以让共享文件系统工作起来了，多台机器读写一个挂载点上的文件，就像同一台机器上的不同进程访问同一个目录一样，所有 POSIX 语义都能工作，无论是 <code>open</code>、<code>read</code>、<code>write</code>，还是 <code>flock</code>、<code>fcntl</code>、<code>mmap</code>，各种程序在共享文件系统上跑起来都像是在本地磁盘上跑一样，内核里的客户端和服务端帮我们处理好各种缓存一致性和锁的问题。如果还想让事情变得更美好一些，只需要加上一些调优性能的参数</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode default"><code class="sourceCode default"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>192.168.1.100:/tank /mnt/nfs nfs vers=4.2,nconnect=4,rsize=1048576,wsize=1048576,hard,timeo=600,retrans=2,noatime,nodiratime,_netdev</span></code></pre></div>
+<p>共享文件系统的大厦就此建成，后续的运维只需要修修补补，但天边还有一些乌云：用户开始报告训练任务卡住了，怎么按 <code>Ctrl+C</code> 都杀不掉，甚至在一些目录下，连简单的 <code>git</code> 和 <code>ls</code> 都卡住没有输出…… 于是你运行 <code>reboot</code> 重启系统，却等了半个小时还没等到机器能 SSH 连回来，只好打发一个新人去机房按电源按钮。你以为这是偶发的网络问题，结果这种事情每隔两三天都发生一次，甚至有时候一天两次。完全预期不到需要在内核里挖这么深才能解决问题。</p>
+<h2 id="setup">Setup</h2>
+<p>深度学习实验室的 GPU 集群总是会需要共享文件系统的。用户永远只会自发地把数据复制到能直接挂载的地方，他们会把从网上下载的数据集复制很多份，直到把每一台机器的本地硬盘都塞满为止，而对于真正宝贵的代码和 checkpoint，他们却只会在本地硬盘上保存一份，并在某台计算节点下线两个月后才想起来问 “我的 checkpoint 还在吗？”。文档里的 Guideline 是不足以抵抗人和 Agent 对方便的追求的，用户总是会从可以被直接挂载的地方存取所有类型的数据。因此必须为用户提供一个足够好的默认值，让用户在多数情况下不需要主动为了读取性能而去复制数据集，也不需要手动备份关键数据来防丢失。共享文件系统是解决存储难题的呼之欲出的方案。对于我们十几台计算节点和两三台文件服务器来说，NFS 是最容易部署，不 Overkill 的共享文件系统。ZFS 是全面而靠谱的单机存储池方案。于是我们选择了 ZFS + NFS 作为共享文件系统的基础设施。</p>
+<p>我们拆走了计算节点上的大容量本地硬盘，只保留系统盘，主要数据存储都放在文件服务器的 ZFS 池里，硬件配置如下：</p>
+<figure>
+<img src="https://img.duanyll.com/img/23658d65.png" loading="lazy" alt="R4300 G3 走线" />
+<figcaption aria-hidden="true">R4300 G3 走线</figcaption>
+</figure>
+<figure>
+<img src="https://img.duanyll.com/img/d5066dff.png" loading="lazy" alt="R4300 G3 走线" />
+<figcaption aria-hidden="true">R4300 G3 走线</figcaption>
+</figure>
+<ul>
+<li>HDD 存储服务器（node36）：非常便宜的 H3C R4300 G3 准系统。4U 空间提供 36 个 3.5” 硬盘位，其中 6 个盘位支持 NVMe。LGA 4189 平台对文件服务器绰绰有余，甚至还有机会玩玩一代傲腾内存。盘位可以规划成后置 4 个 2.5’’ SATA 盘位装两个 SATA 固态硬盘配 ZFS mirror 做系统盘，前置 3 个 NVMe 作为 3-way mirror ZFS special vdev，3 个 NVMe 做 L2ARC，剩下的 30 个 3.5’’ 盘位装机械硬盘做三组 8-10 块盘的 raidz2 vdev，留两块盘做 hot spare。这个方案在冗余方面字面上是非常靠谱，容量也不错的，用 16T 盘可提供总共约 300TB 的可用空间。不过 H3C R4300 G3 是有一些坑的（不靠谱的商家）：
+<ul>
+<li>双 HBA 直通卡配置的背板固件问题。这台机器支持使用两张 HBA 直通卡来获得更大的带宽，但双直通卡配置下背板的 SAS Expander 需要不同的固件版本才能正常工作（H3C 官网可以下载），商家可能会给你装错固件，后果是开机 POST 可能卡在某一张直通卡的 92 代码上。其实实际用起来似乎不需要双卡，所以我还是把第二张直通卡退货了。</li>
+<li>NVMe 盘位的 8654 线缆接线顺序问题。6 个 NVMe 盘位需要 3 条 8654-8i 线，但按照手册，不能按照背板上丝印 1 2 3 号接口接主板的 1 2 3 接口，而是需要交换 1 和 2 的顺序。我手头这台机器商家是按照丝印顺序接的，导致前 4 个 NVMe 盘位不识别。后来我把线缆换了顺序，前 3 个盘位才识别出来。<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></li>
+</ul></li>
+</ul>
+<figure>
+<img src="https://img.duanyll.com/img/40527601.png" loading="lazy" alt="这怎么分得清哪条线接哪个盘位" />
+<figcaption aria-hidden="true">这怎么分得清哪条线接哪个盘位</figcaption>
+</figure>
+<ul>
+<li>NVMe 存储服务器（node23）：用一块散装 H12SSL-i 主板搭配拓普龙 2U 24 U.2 机箱和 PCIe 拆分卡搓出来的。但我不建议大家搞这一套，现在这一套在成本上比起 Dell R7525 24 NVMe 准系统优势不大，但搞起来很麻烦。
+<ul>
+<li>注意 PCIe 拆分卡需要有时钟分配芯片，有的拆分卡没有时钟分配或者只分了两路，那样就只能认一个盘或者两个盘。还需要注意 8654 的直通和交叉线序对拆分卡和背板是否配套。</li>
+<li>H12SSL-i 单路 EPYC 能拆分出足够的 PCIe 4.0 x4 通道给 24 块 NVMe。把 4 个 PCIe 4.0 x16 和 2 个 PCIe 4.0 x8 都用上以后，还有主板自带的一个 8654-8i 接口和 2 个 M.2 接口刚好够用，剩一条 PCIe 4.0 x16 接口可以用来插网卡。</li>
+<li>然而，手搓的背板方案几乎没法在 OS 里标识清楚哪个物理盘位对应哪个逻辑盘位，背板的定位灯肯定是没法用的，以后有盘坏了要换的时候就有大牢要坐了。所以还是推荐 R7525。</li>
+</ul></li>
+</ul>
+<figure>
+<img src="https://img.duanyll.com/img/3139f3f4.png" loading="lazy" alt="只有最上面的线能认" />
+<figcaption aria-hidden="true">只有最上面的线能认</figcaption>
+</figure>
+<ul>
+<li>100G 网络：100G 垃圾的边际效用目前处于一个相当甜点的位置。10G/40G 的东西比千兆明显贵不少，而 25G/100G 却不比 10G/40G 贵太多，而且 100G 的 SN2700 实际上比 25G 的 SN2410 更便宜。200G 以上就有一个明显的价格阶梯，用不起了。更关键的是 25G/100G 这一代无论是 Connect-X 4 还是 Connect-X 5 都能用上 mlx5 新驱动了，和 10G/40G 的 mlx4 驱动相比要拟人太多，有积极的支持。
+<ul>
+<li>请参阅 <a href="/2025/11/26/HPE-cx555a/">HPE CX555A 固件</a> 和 <a href="/2026/1/19/NFS-Over-RDMA/#交换机配置">SN2700 RoCE 配置</a>。</li>
+<li>咸鱼上买 100G 的 AOC 光纤线似乎水分很大，我从不同商家买了 22 根线只有 14 根能用，CX5 似乎只能认蓝绿色的 Finisar 的 AOC 线，其他几种线都不行，能读出模块的信息但就是不能 Link Up，然而上网查找并没有听说 CX5 有挑模块的名声。也会有的线存在物理损坏，比如四个通道有一个通道的光衰特别明显导致无法 Link Up。相比之下咸鱼上 100 块钱一个的白牌全新 CWDM4 LC 模块就要靠谱的多，两个模块加 LC 线的成本并不比挑出一根能用的 AOC 线贵多少。</li>
+<li>如果使用 OCP 3.0 网卡，请特别注意咸鱼上 CX556M 的生产日期和橙色，我在一个店家买了 3 块 2020 年 12 月生产的 CX556M，有两块看起来就伊拉克成色，上机后都有 PCIe 缺通道的问题，一块卡降到 x8，另一个降到 x2。换成别的店家买的卡才能稳定工作。</li>
+</ul></li>
+</ul>
+<p>我选择给文件服务器安装 Proxmox VE 而不是 TrueNAS Scale，主要是因为我不喜欢 TrueNAS 那种 “我们概不支持 CLI 管理，请使用 Web UI” 的态度，反正它们都是自带 Web UI，ZFS 和虚拟化的 Debian，Proxmox VE 还有很棒的集群功能。然后我选择在 PVE 的内核上直接运行 ZFS 和 <code>nfs-kernel-server</code>，我起初只是觉得 nfsd 是内核态的实现，应该足够靠谱而不必要付出性能代价去隔离它们，但正是这个选择才让我们发现了 NFS 在现代内核下的各种坑。在最近一年的 NFS 实践中我们发现很多类型的问题，有些问题是硬件和成本导致的，有些问题则真的是新版本内核引入的麻烦，下面分类讨论一下。</p>
+<h2 id="如何发现-nfs-坏了">如何发现 NFS 坏了</h2>
+<blockquote>
+<p>要修好 NFS 首先要能发现 NFS 坏了。</p>
+</blockquote>
+<p>NFSv4 实际上非常复杂，非常的 Stateful，它在客户端和服务端上有多重缓存和状态机机制，可以造成许多有迷惑性的假象。用户观察到的现象可能是训练卡住了，或者只是很慢，GPU 利用率时高时低；有时 <code>git</code> 和 <code>ls</code> 会卡住，在一些客户端的特定路径上会反复出问题，而用其他计算节点或者其他路径就看似正常。NFS 在元数据和文件内容的读写方向上都有缓存，有时会遇到能写不能读…… 卡住的程序有时用 <code>ctrl+c</code> 可以杀掉，有时会带着整个终端没有响应，用户会以为是 SSH 连不上的网络问题。就算工作目录不在 NFS 上，一些程序会根据环境变量读 NFS 上的配置文件，也会因为 NFS 的问题而卡住，而用户会以为是程序本身的问题。总之，文件系统是一切的基础，如果系统里有 NFS，那么总是应该怀疑 NFS 是否出了问题。</p>
+<p>最简单的应该记住的命令是</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode default"><code class="sourceCode default"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>sudo dmesg -T</span></code></pre></div>
+<p>在客户端和服务端上都看看。大多数 NFS 的问题都会在内核日志里留下痕迹，要么是 NFS 客户端直接报错，要么是留下 hung task 的堆栈信息。除了 demsg，还有许多信息来源</p>
+<p>NFS 的“卡住”有两种，处理方法完全不同，先要分清楚：</p>
+<ul>
+<li>客户端日志里有 <code>nfs: server X not responding, still trying</code>，过一阵又跟上一条 <code>nfs: server X OK</code>。这是服务端太慢，请求迟迟拿不到回复，等服务端缓过来就会自己好，要查的是服务端。</li>
+<li>进程卡在 D 态，<code>kill -9</code> 也杀不掉，日志里只有 hung task，从头到尾没有 not responding。传输层认为一切正常，请求卡在客户端内部，不会自己好。这是客户端的会话坏了，后面讲内核的那一节说的就是这种。</li>
+</ul>
+<p>服务端慢的时候，最直接的指标是 IO 压力：<code>cat /proc/pressure/io</code>，或者 PVE 面板上的 IO delay。我们遇到过 IO PSI 在 60 到 86 之间持续一天多，那段时间所有客户端都在报 not responding。再往下用 <code>zpool iostat -vl 5</code> 和 <code>zpool status -s</code> 看每块盘的 IOPS、延迟和慢 I/O 计数，就能找到拖后腿的盘，下一节会讲到。</p>
+<p>翻日志时注意，<code>journalctl -k</code> 默认只看本次开机。机器重启过的话，要用 <code>journalctl _TRANSPORT=kernel</code> 才能翻到之前几次开机的内核日志，我们就因为这个漏掉过四分之三的记录。</p>
+<details class="fold"><summary>
+更多排查手段
+</summary><div class="fold-body">
+<p>dmesg 里看不到的卡死：</p>
+<ul>
+<li>hung task 检测会故意跳过可以被 kill 的等待，<code>kernel/hung_task.c</code> 里的注释写着 <code>skip the TASK_KILLABLE tasks -- these can be killed</code>。而 NFS 里很多等待正是这种（<code>rpc_wait_bit_killable</code>）。我们遇到过一次纯 TCP 的卡死，dmesg 里一条记录都没有。</li>
+<li>每次开机最多只报 10 条 hung task（<code>kernel.hung_task_warnings</code>）。挂了几个小时以后，后来的受害者在日志里是看不到的。</li>
+<li>所以要直接找 D 态进程：<code>ps -eo pid,stat,wchan:32,cmd | awk '$2 ~ /D/'</code>，再用 <code>cat /proc/&lt;pid&gt;/stack</code> 看栈里有没有 nfs、sunrpc 的帧。GPU 驱动锁死的进程也是 D 态，kill -9 同样无效，但和 NFS 无关。</li>
+<li><code>echo w &gt; /proc/sysrq-trigger</code> 会把所有 D 态任务的栈一次打进内核日志。</li>
+</ul>
+<p>客户端：</p>
+<ul>
+<li><code>/sys/kernel/debug/sunrpc/rpc_clnt/*/tasks</code>（需要挂载 debugfs）列出卡在客户端内部的 RPC。会话卡死时常见的是 <code>q:ForeChannel Slot table</code>（在等 slot）和 <code>q:delayq</code>（收到 SEQ_MISORDERED 以后每 15 秒重试一次）。</li>
+<li><code>/proc/self/mountstats</code> 有每个挂载的 RPC 计数、重传和 backlog，其中 <code>xprt:</code> 行是实际在用的传输。</li>
+<li>tracepoint：<code>nfs4:nfs4_sequence_done</code>、<code>sunrpc:rpc_task_end</code>、<code>sunrpc:xprt_transmit</code>，用 <code>trace-cmd record -e nfs4:nfs4_sequence_done</code> 这样就能抓。后面的 SEQ_MISORDERED 就是这样抓到的。</li>
+</ul>
+<p>服务端：</p>
+<ul>
+<li><code>/proc/fs/nfsd/clients/*/info</code>：每个客户端的地址、session 和 slot 数。</li>
+<li>nfsd 线程在干什么：<code>for p in $(pgrep -x nfsd); do cat /proc/$p/stack; done</code>。全都卡在 <code>zio_wait</code>、<code>cv_wait</code> 就是在等盘。线程数在 <code>/proc/fs/nfsd/threads</code>。</li>
+</ul>
+<p>对时间：</p>
+<ul>
+<li><code>dmesg -T</code> 的时间是按开机时刻推算的，和 journald 能差几秒到十几秒。跨机器对时间要用 journald 的时间戳。</li>
+<li>每秒一行的重试日志会让 journald 把同期的 hung task 记录轮转掉。</li>
+</ul>
+</div></details>
+<p>我们整理了一份 <a href="/wiki/nfs-logs/overview/">NFS 日志图鉴</a>，也许你能在里面找到报错原文和解释。许多条目即使没有 NFS 的关键词，也与 NFS 共享文件系统的挂死和性能问题有关。如果只 <code>grep</code> NFS 关键词，可能会漏掉一些有用的线索。</p>
+<h2 id="hdd-zfs-池的性能">HDD ZFS 池的性能</h2>
+<blockquote>
+<p>机械硬盘就是有那么慢。比 SSD 慢好几个数量级，这会造成显著的影响</p>
+</blockquote>
+<h3 id="hdd-到底有多慢">HDD 到底有多慢</h3>
+<p>机械硬盘读一块随机位置的数据，要先把磁头移到对应的磁道（寻道，4 到 8 毫秒），再等盘片转到对应的扇区。7200 转的盘转一圈要 8.3 毫秒，平均要等半圈，也就是 4 毫秒左右。两者加起来，一次随机读要 8 到 12 毫秒，一块盘每秒只能做 100 到 200 次随机读。顺序读倒是能到 250 MB/s 左右。作为对比，一块企业级 NVMe 每秒能做几十万次随机读，差了三个数量级。</p>
+<p>组成 raidz2 以后也好不了多少。raidz 会把每个块切开，分散存到这一组的所有数据盘上，读的时候要每块盘都转到位才能拼回来，所以一组 raidz2 的随机读 IOPS 大约只相当于一块盘。往一组里加盘，只增加容量和顺序带宽，要增加 IOPS 只能多分几组。</p>
+<p>算一下。三组 raidz2 的池子，随机读大约每秒 300 到 600 次。如果训练数据是 100 KB 左右的小图片，池子能提供的吞吐只有 30 到 60 MB/s。一个一百万张图的数据集，冷读一遍要半个小时到一个小时，而一台 8 卡机器每秒就能吃掉几千张图。另一边，100G 网卡每秒能送出 12 GB，比池子的随机读能力高了两个数量级。</p>
+<h3 id="但要是更慢恐怕是坏了">但要是更慢恐怕是坏了</h3>
+<p>上面算的是好盘。快要坏的盘还会更慢，而且慢得很隐蔽，主要有两种表现。</p>
+<p>一是长尾 I/O。大多数读写都正常完成，偶尔有一条命令要几十秒才返回，内核日志里能看到 <code>cmd_age=48s</code> 这样的记录。盘没有报错，ZFS 就会一直等它。raidz 的冗余只在 I/O 真正失败时才起作用，一块不报错、只是变慢的盘，会拖慢它所在的整组盘，再拖住等盘的 nfsd 线程，最后客户端上的进程卡在 D 态。这种盘拿顺序读一个大文件去测速，往往一切正常，因为读到的扇区未必碰得到坏的那一片。要找它，得比较同一组里各块盘的延迟（<code>zpool iostat -vl</code> 或 <code>iostat -x</code> 的 <code>r_await</code>），坏盘会比同组的盘高出几个数量级。</p>
+<p>二是坏块。<code>smartctl -a</code> 里的 <code>Current_Pending_Sector</code> 和 <code>Offline_Uncorrectable</code> 不为 0，说明已经有读不出来的扇区了，该换盘。</p>
+<p>盘坏着的时候，其他问题都没法查。我们当时在客户端上看到大量 RDMA 报错，注意力全被吸引了过去，其实大部分是坏盘拖出来的：把坏盘下线以后，那台服务器上的 RDMA 报错从两百多条降到了个位数。坏的是一组 8 块 HC530 14T 组成的 raidz2，几个月里陆续坏了 5 块。</p>
+<p>我确信这一批 HC530 14T 存在批次性的问题（尽管一些 AI 说它检索不到相关的规模性故障报告）。我们现在硬盘的主力是希捷银河 Exos 16T，早一点的 X18 用了三年多了没啥毛病，后面的 X20，X24 看着也不错，淘宝上有一些全新东南亚 渠道货提供五年店保，价格相当美丽。注意到货读取 SMART 检查一下橙色，有问题非全新的可以联系商家换货。</p>
+<h3 id="碎片文件和-metadata-危机">碎片文件和 Metadata 危机</h3>
+<figure>
+<img src="https://img.duanyll.com/img/dc66a9dc.webp" loading="lazy" alt="allenai/objaverse-xl 不要在机械硬盘上解压这个数据集！" />
+<figcaption aria-hidden="true">allenai/objaverse-xl 不要在机械硬盘上解压这个数据集！</figcaption>
+</figure>
+<p>我们最早的 HDD 池是 8 块 16T 组成的一组 raidz2。所有用户的数据都 all squash 成同一个 uid，放在同一个 ZFS 数据集里。这个池子最后写进了 1.8 亿个对象，其中两份解压开的 objaverse-xl 就占了一半，另外还有好几份 ImageNet 的副本。空间利用率一度超过 90%，甚至直接写满报过 ENOSPC。ZFS 这种写时复制的文件系统，在快满的时候写入性能会急剧下降，单个 I/O 要等很久。因为没有分数据集，想知道每个人占了多少空间、多少文件，只能遍历整个池子，一次 <code>du</code> 要跑一个星期，scrub 要跑两个星期。</p>
+<p>这个池子没法原地救，只能买新盘重建：</p>
+<ol type="1">
+<li>用 3 块 NVMe 组成三路镜像，作为 special vdev。元数据和小块都放在 NVMe 上，遍历目录、统计用量都不用再碰机械盘。</li>
+<li>每个用户一个 ZFS 数据集，各自设置 <code>quota</code> 和 <code>userobjquota</code>。用量和文件数随时可查，NFS 也会把每个数据集的配额透传给客户端，用户自己就能看到。</li>
+<li>停用 all squash，各计算节点通过 LDAP 拿到统一的 uid/gid。迁移期间给每个用户的数据集单独设置 all squash 成该用户自己的 uid/gid，迁完再关掉。</li>
+<li>打开 block cloning。</li>
+</ol>
+<p>最后一条值得多说几句。coreutils 9 以后的 <code>cp</code> 默认调用 <code>copy_file_range</code>，NFSv4.2 客户端会把它变成服务端的一次 COPY 操作，数据不经过网络。服务端的 ZFS 开了 block cloning 的话，这次 COPY 又会变成 block clone，不占额外空间，在同一个池子的不同数据集之间也行，几十 GB 的 checkpoint 几秒钟就复制完了。</p>
+<h3 id="hdd-上不值得用-nfs-over-rdma">HDD 上不值得用 NFS Over RDMA</h3>
+<p>HDD 和 100G 网络这么慢实在是不能让 RDMA 大人尽兴了。这个存储性能其实 TCP 也能够用，能避免一些 RDMA 独有的麻烦。</p>
+<p>差距是有的。我们测过一次，同一台客户端读同一台全 NVMe 服务器，<code>nconnect=4</code>：</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>RDMA</th>
+<th>TCP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单流冷读</td>
+<td>1.31 GB/s</td>
+<td>1.18 GB/s</td>
+</tr>
+<tr>
+<td>8 路 O_DIRECT 读</td>
+<td>12.0 GB/s</td>
+<td>10.35 GB/s</td>
+</tr>
+<tr>
+<td>打满时占用的 CPU</td>
+<td>6.1 核</td>
+<td>11.4 核</td>
+</tr>
+<tr>
+<td>冷启动 import 一套 Python 环境（31 个包）</td>
+<td>22.5 s</td>
+<td>29.6 s</td>
+</tr>
+</tbody>
+</table>
+<p>RDMA 能跑到 100G 线速的 96%，TCP 是 83%，打满时还要多烧 5 个核，小文件密集的 import 慢了 30%。把 TCP 的 nconnect 加到 16 也没有改善。但对 HDD 池来说，这些差距没有意义：node36 最忙的时候出站流量也就几百 MB/s，离 10 GB/s 还差一个数量级以上，瓶颈在盘上。</p>
+<p>RDMA 还有它独有的麻烦。客户端用 RDMA 读数据时，要先注册一块接收数据的内存区域（MR），把它的 key 发给服务端，服务端直接用 RDMA WRITE 把数据写进来。如果等回复的进程在这期间被 kill，客户端会注销这块内存。服务端的回复只要晚到几毫秒，就会写向一个已经失效的 key，两端同时报错，服务端是 <code>WC error: 10</code>（remote access error），客户端是 <code>local protection error (0x3a 0x0 0x93)</code>，然后连接断开重建。我们挂着网卡固件的 trace 完整录下过一次：一个 Codex 子代理在整个 /home 里 <code>find</code> 一个 <code>SKILL.md</code>，34 秒没有结果，就把进程杀了，同一秒两端开始报错。单看一次问题不大，连接重建以后请求会重发。但 agent 一天到晚都在这样做，连接和 session 就一直处在扰动中。TCP 重建连接时不会留下日志。</p>
+<p>agent 这种负载变化得很快。今年上半年的模型很喜欢扫盘，在 /home 和数据盘上跑 <code>find</code>、<code>rg</code>，嫌慢了就把进程杀掉。有一次挂死的现场，64 个 D 态任务里大部分是正在排查这个问题的 Claude Code 自己。现在新的模型和 harness 已经不太这样了。Codex 还一度把它的 SQLite 数据库放在 NFS 上的 home 目录里大量读写，这是它的 bug，现在应该早就修了。</p>
+<p>如果要在 TCP 和 RDMA 之间切换，或者想自己对比两者，要注意 NFS 客户端会合并连到同一台服务器的挂载。NFSv4.1 客户端用一个整机统一的身份（client owner）向服务端注册，服务端看到同一个身份，就返回同一个 client ID。新挂载时，客户端发现已经有一个连着同一台服务器、client ID 也一样的 nfs_client，就会直接复用它，连同它的 session 和传输一起。内核源码里的注释是这么说的：</p>
+<blockquote>
+<p>session trunking is just a special subcase of client id trunking. In either case, we want to fall back to using the existing nfs_client.</p>
+</blockquote>
+<p>这个判断不看传输协议。所以只要这台机器上还有一个到这台服务器的 RDMA 挂载，之后挂上的 <code>proto=tcp</code> 实际走的还是 RDMA，反过来也一样，挂载参数里写的协议并不算数，日志里也不会有任何提示。我们就遇到过，一个 docker 容器挂着的 RDMA 卷，让整台机器的 TCP 挂载都走了 RDMA，测出来的“TCP 性能”自然和 RDMA 一模一样。要确认实际用的是哪种传输，看 <code>/proc/self/mountstats</code> 里的 <code>xprt:</code> 行，或者看网卡的计数器：RoCE 的流量不经过内核网络栈，不会计入网卡普通的收发字节数。</p>
+<p>新内核上的 NFS over RDMA 还有没有 TCP 没有的问题就懒得管了，用 TCP 了事。</p>
+<h3 id="l2arc-很适合深度学习">L2ARC 很适合深度学习</h3>
+<p>深度学习的数据大多是 WORM（Write Once, Read Many）的。数据集下载、解压一次以后就几乎不再改动，之后每个 epoch、每个作业都要把它从头到尾再读一遍。数据库就不一样了，它是小块的随机读写，数据不停地被改写，热点也一直在变，缓存进去的块很快就作废了，而且数据库自己通常还有一层缓存。对 WORM 的数据来说，读缓存几乎不会失效，缓存有没有用，只看放不放得下。几个 TB 的工作集放不进内存，但放得进几块 NVMe。ZFS 的 L2ARC 就是干这个的：内存缓存（ARC）里快要被挤出去的块，会被写到 L2ARC 设备上，下次再读就从 NVMe 读，不用再碰机械盘。</p>
+<p>我们给 node36 的 HDD 池加了两块 3.2T 的 P4610 做 L2ARC，效果非常明显。下图是 node36 的 PVE 监控数据，每个点是 6 小时的平均值，横轴是出站流量，纵轴是 IO delay：</p>
+<p><img src="https://img.duanyll.com/img/4cd9b14e.png" loading="lazy" /></p>
+<p>加 L2ARC 之前，出站流量过了 100 MB/s，IO delay 就很容易冲到 30% 到 40%。加了以后，流量到了 500 MB/s，IO delay 也基本在 5% 以下。出站流量超过 100 MB/s 的时段里，IO delay 的平均值从 16.5% 降到了 1.6%，而平均出站流量从 69 MB/s 涨到了 198 MB/s。</p>
+<p>换个角度看：这台服务器开机后的 24 天里，网卡一共发出 424 TB，其中 268 TB 是从 L2ARC 读出来的，真正落到机械盘上的业务读只有 70 TB 左右，L2ARC 的命中率在三分之二上下。比如 DL3DV 这个数据集，一万多个 40 到 120 MB 的 zip，总共 0.83 TB，一个作业 44 小时读了 15.5 TB，差不多 2.4 小时读完一遍，这样的数据集整个都放得进 L2ARC。</p>
+<h2 id="oom-陷阱">OOM 陷阱</h2>
+<blockquote>
+<p>OOM 并非只是 “杀掉内存占用过多的进程” 那么听起来无害。其实几乎是一种 Undefined Behavior 了，内核可不能保证每次都能完好地恢复回来。</p>
+</blockquote>
+<h3 id="oom-之后会发生什么">OOM 之后会发生什么</h3>
+<p>很多人以为 OOM 就是内核挑一个吃内存最多的进程杀掉，然后一切照常。实际情况麻烦得多。</p>
+<p>首先，触发 OOM 的和被杀的往往不是同一个进程。某个进程申请内存失败，内核才启动 OOM killer，再按内存占用挑一个进程杀掉。日志里写着 <code>invoked oom-killer</code> 的是那个倒霉的申请者，在我们的机器上经常是 containerd、sshd、监控的 exporter，被杀的才是真正吃内存的 python。sshd 申请不到内存，用户看到的就是 SSH 连不上。</p>
+<p>swap 会让这件事更糟，只要每轮回收还能换出几页，内核就不判 OOM。我们遇到过一个作业的 cgroup 被共享内存塞满，swap 又没有限制，内核扫描了 227 亿个页，只回收了 650 万个，拖了半个小时才 OOM。这期间 Slurm 要给新的作业步建 cgroup，<code>cgroup_mkdir</code> 拿着全机唯一的 <code>cgroup_mutex</code> 掉进了这个 cgroup 的内存回收里，15 分钟后才失败返回。这 15 分钟里整台机器的 cgroup 操作都在排队，systemd 卡住，slurmd 超时，节点被 drain 掉了。</p>
+<p>最后，NFS 客户端上的 OOM 格外危险。从源码看，至少有这么几条路：</p>
+<ol type="1">
+<li>回收内存要先把脏页写回去，NFS 的脏页要写回服务端。写回要发 RPC，要占 session 的 slot，会话出了问题还要拉起恢复线程，这些都要分配内存。内存越紧，写回越慢，内存就越释放不出来。上游修掉过其中一环（<code>cce0be6eb497</code>，“NFS: Fix a deadlock involving nfs_release_folio()”），但这只是其中一环。</li>
+<li>等回写的进程处于 D 态，SIGKILL 唤不醒它。OOM killer 选中这样的进程，杀了也释放不出内存。我们见过进程在 D 态停了 9 个小时。</li>
+<li>NFS 客户端的恢复线程，是由发现错误的那个进程用 <code>kthread_run</code> 拉起来的。如果这个进程正好已经收到了 SIGKILL（OOM killer、<code>scancel</code>、agent 杀进程都算），<code>kthread_run</code> 会直接返回 <code>-EINTR</code>，日志里留下一行 <code>nfs4_schedule_state_manager: kthread_run: -4</code>，这一轮恢复就作废了，挂载可能从此卡住。</li>
+<li>一旦卡住，多半就只能靠 Reset 了。</li>
+</ol>
+<h3 id="跳过正常重启">跳过正常重启</h3>
+<p>NFS 卡死的机器，<code>reboot</code> 多半重启不了。systemd 关机时要卸载 NFS，卸载前要 sync，sync 会卡在挂死的 NFS 上。D 态的进程又杀不掉，关机流程会一直停在 <code>Waiting for process: ...</code>，等半个小时也等不完。这时候应该跳过正常的关机流程：</p>
+<div class="sourceCode" id="cb5" data-lang="bash"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 先把所有 D 态任务的栈打进内核日志，留个现场</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> w <span class="op">&gt;</span> /proc/sysrq-trigger</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co"># 只 sync 本地文件系统，裸 sync 会卡在 NFS 上</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="ex">findmnt</span> <span class="at">-rn</span> <span class="at">-t</span> ext4,xfs,vfat,zfs <span class="at">-o</span> TARGET <span class="kw">|</span> <span class="cf">while</span> <span class="bu">read</span> <span class="va">m</span><span class="kw">;</span> <span class="cf">do</span> <span class="fu">sync</span> <span class="at">-f</span> <span class="st">&quot;</span><span class="va">$m</span><span class="st">&quot;</span><span class="kw">;</span> <span class="cf">done</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="co"># 立即重启，不卸载也不 sync</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> b <span class="op">&gt;</span> /proc/sysrq-trigger</span></code></pre></div>
+<p>root 写 <code>/proc/sysrq-trigger</code> 不受 <code>kernel.sysrq</code> 的限制，那个设置只管键盘和串口。网上常见的 REISUB 里的 S 会对所有文件系统做 sync，NFS 挂死时同样指望不上。</p>
+<p>如果用户的 home 在 NFS 上，普通用户 SSH 登录时读 home 就会卡住。root 的 home 在本地盘上，root 登录可能还进得去。</p>
+<p>连 root 都进不去，就要靠 BMC 了。BMC 是服务器主板上一台独立的小电脑，有自己的网口和 IP，主机死了它还活着。通过它可以远程开关机和复位、在网页里看主机的屏幕、挂载 ISO 装系统、看传感器和硬件事件日志。Supermicro 叫 IPMI，H3C 叫 HDM，Dell 叫 iDRAC，HPE 叫 iLO，都是一类东西。有了它，就不用再跑去机房接显示器、按电源键了。命令行可以用 <code>ipmitool</code>：</p>
+<div class="sourceCode" id="cb6" data-lang="bash"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ipmitool</span> <span class="at">-I</span> lanplus <span class="at">-H</span> <span class="op">&lt;</span>bmc-ip<span class="op">&gt;</span> -U <span class="op">&lt;</span>user<span class="op">&gt;</span> -f <span class="op">&lt;</span>密码文件<span class="op">&gt;</span> chassis power status</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="ex">ipmitool</span> <span class="at">-I</span> lanplus <span class="at">-H</span> <span class="op">&lt;</span>bmc-ip<span class="op">&gt;</span> -U <span class="op">&lt;</span>user<span class="op">&gt;</span> -f <span class="op">&lt;</span>密码文件<span class="op">&gt;</span> chassis power reset   <span class="co"># 硬复位</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="ex">ipmitool</span> <span class="at">-I</span> lanplus <span class="at">-H</span> <span class="op">&lt;</span>bmc-ip<span class="op">&gt;</span> -U <span class="op">&lt;</span>user<span class="op">&gt;</span> -f <span class="op">&lt;</span>密码文件<span class="op">&gt;</span> sol activate          <span class="co"># 串口控制台</span></span></code></pre></div>
+<p>SOL（Serial over LAN）是 BMC 转发出来的串口控制台。BIOS 阶段的输出要在 BIOS 设置里打开串口重定向，内核日志和 panic 要在内核参数里加上 <code>console=ttyS0,115200</code> 才会出现在串口上（是 ttyS0 还是 ttyS1，要看 BMC 把哪个串口桥接到了 SOL）。在 SOL 里输入 <code>~B</code> 发送 break，再按一个字母就能触发 sysrq。不过这条路受 <code>kernel.sysrq</code> 限制，Debian 和 Ubuntu 的默认值都允许重启（<code>b</code>），不允许打印任务栈（<code>w</code>）。</p>
+<p>BMC 的用户名不一定是 ADMIN 或 root，同一批机器都可能不一样，可以在主机上用 <code>ipmitool user list 1</code> 带内查到。BMC 的网口要放在管理网里，不要直接暴露出去。</p>
+<p>如果是 Slurm 节点，起来以后记得 <code>scontrol update nodename=&lt;node&gt; state=resume</code>。</p>
+<h3 id="防止-oom">防止 OOM</h3>
+<p>我们现在的做法：</p>
+<ul>
+<li>Slurm 把内存作为可分配的资源，<code>cgroup.conf</code> 里设置 <code>ConstrainRAMSpace=yes</code>。作业超出自己申请的内存，只会在自己的 cgroup 里 OOM，不会拖垮整台机器。这样配置以后，Slurm 节点上就没有全局 OOM 了。</li>
+<li>作业不给 swap：<code>ConstrainSwapSpace=yes</code>、<code>AllowedSwapSpace=0</code>。swap 只会让 OOM 迟到，迟到的这段时间整台机器都不好过。</li>
+<li>按 GPU 数配主机内存，一个单卡作业不能把整台机器的内存都占住。</li>
+<li>在 PVE 这种同时跑虚拟机、ZFS 和 nfsd 的宿主上，所有虚拟机的固定内存，加上 <code>zfs_arc_min</code>，再加上宿主自己的峰值用量，不能超过物理内存，并且关掉 balloon。直通设备的虚拟机内存是整块钉住的，在宿主眼里，一个“进程”就是一整台虚拟机。</li>
+<li>清理 <code>/dev/shm</code>。它是内存盘，NCCL、PyTorch 这些库往里写的共享内存段，进程被杀时不会被清理。作业的 cgroup 删掉以后，这部分内存的记账转到了没有上限的地方，Slurm 看不到，后面的作业就会遇到查不出原因的 OOM。我们加了一个回收器，在作业结束后清理它留下的临时文件。</li>
+<li>让容器看到真实的内存上限。在 Slurm + enroot 下，容器里的 <code>free</code> 和 psutil 报告的是宿主的内存，Ray、JVM 照着这个数规划内存，就会撞上 cgroup 的上限。修好以后，容器里能看到作业真正的 <code>memory.max</code>。</li>
+</ul>
+<h2 id="真正的内核-nfs-坑">真正的内核 NFS 坑</h2>
+<p>即使解决了上面的外部条件，我们仍然发现了一些 NFS 的问题是新版本内核本身的 bug。排除以上问题后，我们集群仍然每隔两三天就会遇到 NFS 客户端卡住的情况，甚至有时候一天两次。我们在内核里挖了很深才发现这些问题。</p>
+<h3 id="没起作用的尝试">没起作用的尝试</h3>
+<p>在找到原因之前，我们试过很多办法，每次都以为解决了：</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>改动</th>
+<th>当时的依据</th>
+<th>多久后再次挂死</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>客户端的 rpcrdma 从 DOCA OFED 的 DKMS 版本换回内核自带的驱动</td>
+<td>换完跑一次冷读，正常</td>
+<td>4 天</td>
+</tr>
+<tr>
+<td>网卡固件从 16.35.4030 升到 16.35.8002</td>
+<td>release note 里修了 “Stuck CQs”，压测 12 小时没有报错</td>
+<td>1 天</td>
+</tr>
+<tr>
+<td>内核参数 <code>iommu=pt</code></td>
+<td>dmesg 里有 <code>AMD-Vi: Completion-Wait loop timed out</code></td>
+<td>35 小时</td>
+</tr>
+<tr>
+<td>nfsd 关闭 splice read</td>
+<td>网上有 ZFS ARC 和 splice 冲突的 issue</td>
+<td>3 天</td>
+</tr>
+<tr>
+<td>服务端关闭 delegation（<code>fs.leases-enable=0</code>）</td>
+<td>抓到大量 DELEGRETURN</td>
+<td>5 天</td>
+</tr>
+<tr>
+<td>全部改走 TCP</td>
+<td>避开 RDMA 的 MR 竞争</td>
+<td>照样挂</td>
+</tr>
+</tbody>
+</table>
+<p>这种挂死本来就隔十几个小时到四五天才出现一次，而上面每一次，都是还没等满一个间隔就宣布问题解决了。</p>
+<h3 id="seq_misordered-活锁">SEQ_MISORDERED 活锁</h3>
+<p>真正抓到现场的那次，是一个普通的训练作业在保存 checkpoint 时卡住了。委派关着，走的也是 TCP。客户端的 tracepoint 里反复出现这一行：</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode default"><code class="sourceCode default"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>nfs4_sequence_done: error=-10063 (SEQ_MISORDERED) session=0x39186e25 slot_nr=10 seq_nr=1 highest_slotid=0 target_highest_slotid=0</span></code></pre></div>
+<p>客户端每 15 秒把同一个 WRITE 发一遍，服务端每次都回 <code>NFS4ERR_SEQ_MISORDERED</code>。服务端那边，这个 session 有 64 个 slot，target 却被压到了 1。</p>
+<p>要看懂这个问题，先要知道 NFSv4.1 的 session 和 slot。NFSv4.1 用 session 保证每个请求只执行一次：session 里有若干个 slot，每个 slot 同一时间只能有一个请求在路上，请求带着这个 slot 上递增的序号（seq_nr）。服务端为每个 slot 记住上一次的序号和回复。收到相同的序号，说明是重传，就重放缓存的回复。收到的序号既不是上一个也不是下一个，就回 SEQ_MISORDERED。slot 的数量决定了一个客户端最多能有多少个请求同时在路上。</p>
+<p>问题出在服务端从 6.14 开始引入的动态 slot 上：</p>
+<ol type="1">
+<li>nfsd 给 session 的 slot 表注册了一个 shrinker。内存回收时，它会调低每个 session 的 target slot 数，并在 SEQUENCE 的回复里告诉客户端。</li>
+<li>客户端收到更小的 target，就释放掉高位的 slot。</li>
+<li>之后来了一阵突发写（这次是 checkpoint），客户端重新启用高位的 slot，序号从 1 开始。服务端那边，这个 slot 既没有被重置，也没有被标记成可以重新开始，于是认为序号不对，回 SEQ_MISORDERED。</li>
+<li>客户端处理这个错误的代码（<code>nfs41_sequence_process</code>）在这种情况下不会去重建 session，只是等 15 秒再试，于是陷入无限循环。</li>
+<li>WRITE 永远完成不了，<code>close()</code> 卡在 <code>nfs_wb_all</code>，进程进入 D 态。服务端本身是健康的，坏掉的只是这一个 session，其他客户端毫无感觉，日志里也没有 not responding。</li>
+</ol>
+<p>shrinker 被调用，不一定是真的缺内存。PVE 内核里的 ZFS 在扩充自己的 slab 时，会尝试申请 order-10（4 MB）的连续物理页，申请不到就会唤醒 kswapd，而 kswapd 每次醒来都会把所有的 shrinker 调一遍。我们的服务端在空闲内存还有 62G 的时候，shrinker 照样每秒被调用几百次。</p>
+<p>这种问题现场不用重启也能救。在服务端的 <code>/proc/fs/nfsd/clients/*/info</code> 里按地址找到这个客户端，然后执行：</p>
+<div class="sourceCode" id="cb8" data-lang="bash"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> expire <span class="op">&gt;</span> /proc/fs/nfsd/clients/<span class="op">&lt;</span>id<span class="op">&gt;</span>/ctl</span></code></pre></div>
+<p>服务端会丢掉这个客户端的全部状态，客户端随即重建 session，几秒钟就恢复了。这一招只对这种会话活锁有用。服务端 I/O 饱和造成的停顿，nfsd 线程卡在读盘上，expire 只会多加一轮恢复的负载。</p>
+<h3 id="哪些内核受影响">哪些内核受影响</h3>
+<p>所谓“现代内核”，分界在服务端的 6.14。动态 slot（按需增长，内存紧张时缩减）是 6.14 合入的，在此之前，slot 的数量在建立 session 时就定死了。客户端的版本无关紧要，客户端处理 <code>SEQ_MISORDERED</code> 的代码到 7.3 都没变，升级客户端救不了。</p>
+<ul>
+<li>PVE 9 的内核（6.14、6.17、7.0）都在范围内。</li>
+<li>Debian 13 自带的 6.12 不受影响。</li>
+<li>RHEL 10 是 6.12，但 10.2 把这个 feature backport 了进去，同样受影响。</li>
+<li>TrueNAS 对内核的 nfsd 基本没有改动，和上游只差一行，内核的问题和外面那层皮没有关系。TrueNAS 25.10 用的是 6.12，不受影响。TrueNAS 26 换到了 6.18，就在范围里了。</li>
+</ul>
+<p>对这个 bug，旧内核反而比新内核安全。我们以前那台 TrueNAS SCALE 跑的是 5.15，开着 NFSv4，三年没出过这种问题。我们一度以为它没事是因为跑的是 v3，翻了它的配置才发现 v4 一直是开着的。</p>
+<p>另一个新 feature 是 6.6 开始 nfsd 会发写委派（write delegation）。委派归还时会在 <code>close()</code> 里触发回写，放大了恢复路径上的扰动。关掉委派以后照样会挂，所以它只是放大器，不是原因。</p>
+<p>最省事的躲法是退回 NFSv3，v3 没有 session，这个问题根本不存在。我们认真考虑过，最后没换，是舍不得前面说的 server side copy。</p>
+<h3 id="补丁">补丁</h3>
+<p>我们的办法是把动态 slot 整个关掉，回到 6.14 以前的行为：建立 session 时定下多少个 slot 就是多少，既不缩也不涨。改动都在 <code>fs/nfsd/nfs4state.c</code> 里，下面的 diff 基于 7.0，6.14 到 6.18 也能直接打上：</p>
+<div class="sourceCode" id="cb9" data-lang="diff"><pre class="sourceCode diff"><code class="sourceCode diff"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">diff --git a/fs/nfsd/nfs4state.c b/fs/nfsd/nfs4state.c</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="dt">--- a/fs/nfsd/nfs4state.c</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="dt">+++ b/fs/nfsd/nfs4state.c</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="dt">@@ -1995,28 +1995,13 @@ free_session_slots(struct nfsd4_session *ses, int from)</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a> static int</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a> reduce_session_slots(struct nfsd4_session *ses, int dec)</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a> {</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="st">-   struct nfsd_net *nn = net_generic(ses-&gt;se_client-&gt;net,</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="st">-                     nfsd_net_id);</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="st">-   int ret = 0;</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a><span class="st">-</span></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a><span class="st">-   if (ses-&gt;se_target_maxslots &lt;= 1)</span></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a><span class="st">-       return ret;</span></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a><span class="st">-   if (!spin_trylock(&amp;nn-&gt;client_lock))</span></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a><span class="st">-       return ret;</span></span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a><span class="st">-   ret = min(dec, ses-&gt;se_target_maxslots-1);</span></span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a><span class="st">-   ses-&gt;se_target_maxslots -= ret;</span></span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a><span class="st">-   atomic_sub(ret, &amp;nfsd_total_target_slots);</span></span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a><span class="st">-   ses-&gt;se_slot_gen += 1;</span></span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a><span class="st">-   if (ses-&gt;se_slot_gen == 0) {</span></span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a><span class="st">-       int i;</span></span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a><span class="st">-       ses-&gt;se_slot_gen = 1;</span></span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a><span class="st">-       for (i = 0; i &lt; ses-&gt;se_fchannel.maxreqs; i++) {</span></span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a><span class="st">-           struct nfsd4_slot *slot = xa_load(&amp;ses-&gt;se_slots, i);</span></span>
+<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a><span class="st">-           slot-&gt;sl_generation = 0;</span></span>
+<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a><span class="st">-       }</span></span>
+<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a><span class="st">-   }</span></span>
+<span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a><span class="st">-   spin_unlock(&amp;nn-&gt;client_lock);</span></span>
+<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a><span class="st">-   return ret;</span></span>
+<span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a><span class="va">+   /*</span></span>
+<span id="cb9-31"><a href="#cb9-31" aria-hidden="true" tabindex="-1"></a><span class="va">+    * Never shrink a live session&#39;s slot table. The client drops the</span></span>
+<span id="cb9-32"><a href="#cb9-32" aria-hidden="true" tabindex="-1"></a><span class="va">+    * high slots when told to, and when it reuses one later with</span></span>
+<span id="cb9-33"><a href="#cb9-33" aria-hidden="true" tabindex="-1"></a><span class="va">+    * seq_nr 1 the server answers SEQ_MISORDERED, which the client</span></span>
+<span id="cb9-34"><a href="#cb9-34" aria-hidden="true" tabindex="-1"></a><span class="va">+    * retries forever.</span></span>
+<span id="cb9-35"><a href="#cb9-35" aria-hidden="true" tabindex="-1"></a><span class="va">+    */</span></span>
+<span id="cb9-36"><a href="#cb9-36" aria-hidden="true" tabindex="-1"></a><span class="va">+   return 0;</span></span>
+<span id="cb9-37"><a href="#cb9-37" aria-hidden="true" tabindex="-1"></a> }</span>
+<span id="cb9-38"><a href="#cb9-38" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb9-39"><a href="#cb9-39" aria-hidden="true" tabindex="-1"></a> static struct nfsd4_slot *nfsd4_alloc_slot(struct nfsd4_channel_attrs *fattrs,</span>
+<span id="cb9-40"><a href="#cb9-40" aria-hidden="true" tabindex="-1"></a><span class="dt">@@ -2197,9 +2182,8 @@ static void free_session(struct nfsd4_session *ses)</span></span>
+<span id="cb9-41"><a href="#cb9-41" aria-hidden="true" tabindex="-1"></a> static unsigned long</span>
+<span id="cb9-42"><a href="#cb9-42" aria-hidden="true" tabindex="-1"></a> nfsd_slot_count(struct shrinker *s, struct shrink_control *sc)</span>
+<span id="cb9-43"><a href="#cb9-43" aria-hidden="true" tabindex="-1"></a> {</span>
+<span id="cb9-44"><a href="#cb9-44" aria-hidden="true" tabindex="-1"></a><span class="st">-   unsigned long cnt = atomic_read(&amp;nfsd_total_target_slots);</span></span>
+<span id="cb9-45"><a href="#cb9-45" aria-hidden="true" tabindex="-1"></a><span class="st">-</span></span>
+<span id="cb9-46"><a href="#cb9-46" aria-hidden="true" tabindex="-1"></a><span class="st">-   return cnt ? cnt : SHRINK_EMPTY;</span></span>
+<span id="cb9-47"><a href="#cb9-47" aria-hidden="true" tabindex="-1"></a><span class="va">+   /* Nothing to reclaim: slot tables never shrink. */</span></span>
+<span id="cb9-48"><a href="#cb9-48" aria-hidden="true" tabindex="-1"></a><span class="va">+   return SHRINK_EMPTY;</span></span>
+<span id="cb9-49"><a href="#cb9-49" aria-hidden="true" tabindex="-1"></a> }</span>
+<span id="cb9-50"><a href="#cb9-50" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb9-51"><a href="#cb9-51" aria-hidden="true" tabindex="-1"></a> static unsigned long</span>
+<span id="cb9-52"><a href="#cb9-52" aria-hidden="true" tabindex="-1"></a><span class="dt">@@ -4492,7 +4476,12 @@ nfsd4_sequence(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,</span></span>
+<span id="cb9-53"><a href="#cb9-53" aria-hidden="true" tabindex="-1"></a>     * fairly quick growth without grossly over-shooting what</span>
+<span id="cb9-54"><a href="#cb9-54" aria-hidden="true" tabindex="-1"></a>     * the client might use.</span>
+<span id="cb9-55"><a href="#cb9-55" aria-hidden="true" tabindex="-1"></a>     */</span>
+<span id="cb9-56"><a href="#cb9-56" aria-hidden="true" tabindex="-1"></a><span class="st">-   if (seq-&gt;slotid == session-&gt;se_fchannel.maxreqs - 1 &amp;&amp;</span></span>
+<span id="cb9-57"><a href="#cb9-57" aria-hidden="true" tabindex="-1"></a><span class="va">+   /*</span></span>
+<span id="cb9-58"><a href="#cb9-58" aria-hidden="true" tabindex="-1"></a><span class="va">+    * Never grow either. With shrinking disabled, growth would only</span></span>
+<span id="cb9-59"><a href="#cb9-59" aria-hidden="true" tabindex="-1"></a><span class="va">+    * ratchet up. Keep the slot table at the size negotiated in</span></span>
+<span id="cb9-60"><a href="#cb9-60" aria-hidden="true" tabindex="-1"></a><span class="va">+    * CREATE_SESSION, as before 6.14.</span></span>
+<span id="cb9-61"><a href="#cb9-61" aria-hidden="true" tabindex="-1"></a><span class="va">+    */</span></span>
+<span id="cb9-62"><a href="#cb9-62" aria-hidden="true" tabindex="-1"></a><span class="va">+   if (0 &amp;&amp; seq-&gt;slotid == session-&gt;se_fchannel.maxreqs - 1 &amp;&amp;</span></span>
+<span id="cb9-63"><a href="#cb9-63" aria-hidden="true" tabindex="-1"></a>        session-&gt;se_target_maxslots &gt;= session-&gt;se_fchannel.maxreqs &amp;&amp;</span>
+<span id="cb9-64"><a href="#cb9-64" aria-hidden="true" tabindex="-1"></a>        session-&gt;se_fchannel.maxreqs &lt; NFSD_MAX_SLOTS_PER_SESSION) {</span>
+<span id="cb9-65"><a href="#cb9-65" aria-hidden="true" tabindex="-1"></a>        int s = session-&gt;se_fchannel.maxreqs;</span></code></pre></div>
+<p>一共三处：</p>
+<ul>
+<li><code>reduce_session_slots</code> 是 shrinker 调低 session target 的地方，改成直接返回 0，一个 slot 也不缩。</li>
+<li><code>nfsd_slot_count</code> 是 shrinker 的计数回调，返回 <code>SHRINK_EMPTY</code> 等于告诉内存回收这里没有东西可收，之后就不会再来调扫描函数。</li>
+<li><code>nfsd4_sequence</code> 里，客户端一用到编号最高的 slot，服务端就再多分配 20%。缩减关掉以后，增长就成了只进不退，所以把这个条件也改成恒假，slot 表固定在 CREATE_SESSION 协商出来的大小。</li>
+</ul>
+<p>另外还带上了上游的修复 <code>2987838317501</code>：nfsd 重放缓存的回复时，不应该改动不归它的 slot，否则并发的重放可能重复释放内存，导致 panic。这个修复已经标了 Cc stable，以后的稳定版内核应该会自带。</p>
+<p>我们把它打成 DKMS 模块装在两台服务端上，之后这类挂死再也没有出现过。需要的话，让 AI 照着这个改法给自己的内核打包一个就行。</p>
+<p>上游这边，缩减 slot 时释放了仍在使用的 slot 的 use-after-free 已经修了（<code>f5d22e372f4a</code>），但服务端缩槽造成的序号不一致还在，客户端遇到持续的 SEQ_MISORDERED 也仍然没有恢复的路径。只要 shrinker 还在被频繁调用，stock nfsd 就会不停地缩槽，所以我们还在用静态 slot。这个补丁我们没有报给上游，缩减 slot 是 6.14 特意加的 feature，我们只是把它关掉了。</p>
+<h2 id="结论">结论</h2>
+<p>这么麻烦，还应该用 NFS 吗？额，那不然用 Ceph 吗？这位更是重量级。三副本至少要三台机器，还要跑 MON 和 MGR，用 CephFS 还得加 MDS。每个 OSD 默认要占 4 GiB 内存，光 node36 那 18 块盘就要 72 GiB，而我们一共只有两三台文件服务器。Lustre 和 GlusterFS 都是古董，PCL 曾经被 Lustre 狠狠坑了一把。BeeGFS、JuiceFS、RustFS 要么只是胶水，要么 license 不友好。总之其实没得选，对十几台节点的规模，ZFS + NFS 仍然是最省事的方案。</p>
+<p>应该跟进新内核吗？这次的两个问题都是新 feature 带来的，写委派是 6.6 加的，动态 slot 是 6.14 加的，我们以前那台 5.15 的 TrueNAS 两样都没有，三年没出过事。但也不能一直停在旧内核上，<a href="/2026/1/19/NFS-Over-RDMA/">1 月那篇</a>里把 Ubuntu 22.04 从 5.15 升到 6.8，就是为了补上一大堆 NFS 的修复。新内核在解决旧问题的同时引入新问题，这个权衡说不清楚。</p>
+<p>好在现在有 AI 帮忙。这次排查，大部分命令是 Claude Code 和 Codex 跑的，记录也是它们写的，攒了三十多万字。翻上游和各个发行版的源码做比对、挂 tracepoint 和网卡固件的 trace 抓现场、打包 DKMS，这些以前要花大量时间的活，现在要什么查什么。自己动手，丰衣足食。</p>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>出于未知原因没法让第四个 NVMe 盘位正常工作。插在这个盘位上的盘可以被 Linux 识别，但它会产生诡异的 IOMMU DMAR 错误，在 DMA 的内存被释放后控制器仍在 DMA 读写原有的内存地址，导致大量的 DMAR 错误，甚至会非法读写内存导致随机的内存损坏和 Oops，ZFS 会把错误计数算到同一个 VMD 域的其他盘上。Skylake 的 VMD 域下所有盘共享一个 IOMMU Group，所以得不到 IOMMU 的保护。问题没有解决，我放弃了这个盘位只用两块 L2ARC。<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+
+
+<div class="article-footer reveal fs14">
+    <section id="license">
+      <div class="header"><span>许可协议</span></div>
+      <div class="body"><p>本文采用 <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/4.0/">署名-相同方式共享 4.0 国际</a> 许可协议，转载请注明出处。</p>
+</div>
+    </section>
+    
+    <section id="share">
+      <div class="header"><span>分享文章</span></div>
+      <div class="body">
+        <div class="link"><input class="copy-area" readonly="true" id="copy-link" value="https://duanyll.com/2026/12/1/NFS-Saga/" /></div>
+        <div class="social-wrap dis-select"><a class="social share-item wechat" onclick="util.toggle(&quot;qrcode-wechat&quot)"><img src="https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.9/social/b32ef3da1162a.svg"/></a><a class="social share-item weibo" target="_blank" rel="external nofollow noopener noreferrer" href="https://service.weibo.com/share/share.php?url=https://duanyll.com/2026/12/1/NFS-Saga/&title=深度学习场景现代内核 NFS 踩坑实战 - duanyll&summary=背景
+NFS 可能是 Linux 中部署起来最简单的网络文件系统了。字面上来说，只需要随便找一些 Debian 作为服务端
+apt install nfs-kernel-server
+zfs set sharenfs=on tank
+..."><img src="https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.9/social/80c07e4dbb303.svg"/></a><a class="social share-item email" href="mailto:?subject=深度学习场景现代内核 NFS 踩坑实战 - duanyll&amp;body=https://duanyll.com/2026/12/1/NFS-Saga/"><img src="https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.9/social/a1b00e20f425d.svg"/></a><a class="social share-item link" onclick="util.copy(&quot;copy-link&quot;, &quot;复制成功&quot;)"><img src="https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.9/social/8411ed322ced6.svg"/></a><a class="social share-item print" onclick="window.print()"><img src="/img/print.svg" /></a><a class="social share-item source" target="_blank" rel="noopener" href="https://github.com/duanyll/duanyll.com-hexo/blob/master/source/_posts/tech/2026-12-1-NFS-Saga.md"><img src="https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.9/social/08a41b181ce68.svg"/></a></div>
+        
+        <div class="qrcode" id="qrcode-wechat" style="visibility:hidden;height:0">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=256x256&data=https://duanyll.com/2026/12/1/NFS-Saga/"/>
+        </div>
+        
+      </div>
+    </section>
+    
+      <section id="star">
+        <div class="body">
+          <span class="github-button-wrap">
+            <a class="github-button" 
+               target="_blank" rel="noopener" href="https://github.com/duanyll/duanyll.com-hexo" 
+               data-color-scheme="no-preference: light; light: light; dark: dark;" 
+               data-size="large" 
+               data-show-count="true" 
+               aria-label="Star this site on GitHub">Star</a>
+            <span>喜欢这个网站？在 GitHub 上给它一个 Star 吧！</span>
+          </span>
+        </div>
+      </section>
+    </div>
+
+</article>
+
+<div class="related-wrap reveal" id="read-next"><section class="body"><div class="item" id="prev"></div><div class="item" id="next"><div class="note">较早文章</div><a href="/2026/7/13/4090-48G-P2P/">给 48G 魔改 4090 解锁 PCIe P2P：动态 BAR1 映射的实现</a></div></section></div>
+
+
+<div class="related-wrap reveal" id="related-posts">
+    <section class='header'>
+      <div class='title cap theme'>您可能感兴趣的文章</div>
+    </section>
+    <section class='body'>
+    <div class="related-posts"><a class="item" href="/2025/11/26/HPE-cx555a/" title="HPE cx555a 100G 网卡刷入以太网固件指北"><span class="title">HPE cx555a 100G 网卡刷入以太网固件指北</span></a><a class="item" href="/2026/1/19/NFS-Over-RDMA/" title="Mellanox Connect-X 5 网卡 SN2700 交换机 NFS Over RDMA (RoCEv2) 配置指北"><span class="title">Mellanox Connect-X 5 网卡 SN2700 交换机 NFS Over RDMA (RoCEv2) 配置指北</span></a><a class="item" href="/2023/7/12/Python-CMake/" title="使用 CMake 构建 PyTorch 和 Numpy C++ 拓展"><span class="title">使用 CMake 构建 PyTorch 和 Numpy C++ 拓展</span><span class="excerpt">使用 CMake 构建 PyTorch 和 Numpy C++ 拓展能适应更复杂的项目并使用灵活的编译选项. 然而, 许多互联网上的教程中的方法已经不能在较新版本的 PyTorch 和 CMake 使用. 本文介绍了几种作者在近期测试...</span></a><a class="item" href="/2024/10/5/HT813-FreePBX/" title="Grandstream HT813 双模语音网关 FreePBX 配置指北"><span class="title">Grandstream HT813 双模语音网关 FreePBX 配置指北</span></a><a class="item" href="/2018/11/28/Jekyll-Search/" title="为你的Jekyll博客添加搜索文章功能"><span class="title">为你的Jekyll博客添加搜索文章功能</span><span class="excerpt">众所周知，Github上的Jekyll上实现自定义插件很困难，因此即使有Jekyll的搜索插件，也只能手写js代码。静态网站实现搜索原理是这样的，通过HTTP请求获取posts.json，然后本地解析里面内容实现搜索。</span></a></div></section></div>
+
+
+
+  <div class='related-wrap md-text reveal' id="comments">
+    <section class='header cmt-title cap theme'>
+      快来参与讨论吧
+    </section>
+    <section class='body cmt-body utterances'>
+      
+
+<!-- <svg class="loading" style="vertical-align: middle;fill: currentColor;overflow: hidden;" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2709"><path d="M832 512c0-176-144-320-320-320V128c211.2 0 384 172.8 384 384h-64zM192 512c0 176 144 320 320 320v64C300.8 896 128 723.2 128 512h64z" p-id="2710"></path></svg> -->
+
+<div id="utterances" repo="duanyll/duanyll.com-comment" issue-term="pathname" theme="switch" label="Comment" enabled="true" issue_term="pathname"></div>
+
+    </section>
+  </div>
+
+
+
+      
+      
+<footer class="page-footer reveal fs12"><hr><div class="sitemap"><div class="sitemap-group"><span class="fs14">博客</span><a href="/">近期</a><a href="/categories">分类</a><a href="/tags">标签</a><a href="/archives">归档</a></div><div class="sitemap-group"><span class="fs14">项目</span><a target="_blank" rel="noopener" href="https://github.com/duanyll">开源库</a><a href="/wiki/">文档</a><a target="_blank" rel="noopener" href="https://github.com/duanyll/scoop-bucket">Scoop Bucket</a></div><div class="sitemap-group"><span class="fs14">社交</span><a href="/about/#comments">留言板</a><a target="_blank" rel="noopener" href="https://netunion.org">NetUnion</a><a target="_blank" rel="noopener" href="https://www.travellings.cn/go.html">开往</a></div><div class="sitemap-group"><span class="fs14">更多</span><a href="/about">关于本站</a><a target="_blank" rel="noopener" href="https://github.com/duanyll/duanyll.com-hexo">GitHub 源码</a><a target="_blank" rel="noopener" href="https://duanyll.cloudflareaccess.com">Dashboard</a></div></div><div class="text"><p>本站由 <a target="_blank" rel="noopener" href="https://github.com/duanyll">duanyll</a> 使用 <a target="_blank" rel="noopener" href="https://github.com/xaoxuu/hexo-theme-stellar">Stellar</a> 主题创建。 本博客所有文章除特别声明外，均采用 <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> 许可协议，转载请注明出处。</p>
+</div></footer>
+
+      <div class='float-panel mobile-only blur' style='display:none'>
+  <button type='button' class='sidebar-toggle mobile' onclick='sidebar.toggle()'>
+    <svg class="icon" style="width: 1em; height: 1em;vertical-align: middle;fill: currentColor;overflow: hidden;" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="15301"><path d="M566.407 808.3c26.9-0.1 49.3-20.8 51.6-47.6-1.9-27.7-23.9-49.7-51.6-51.6h-412.6c-28.2-1.4-52.6 19.5-55.5 47.6 2.3 26.8 24.6 47.5 51.6 47.6h416.5v4z m309.3-249.9c26.9-0.1 49.3-20.8 51.6-47.6-2.2-26.8-24.6-47.5-51.6-47.6h-721.9c-27.7-2.8-52.5 17.4-55.3 45.1-0.1 0.8-0.1 1.7-0.2 2.5 0.9 27.2 23.6 48.5 50.7 47.6H875.707z m-103.1-245.9c26.9-0.1 49.3-20.8 51.6-47.6-0.4-28.3-23.2-51.1-51.5-51.6h-618.9c-29.5-1.1-54.3 21.9-55.5 51.4v0.2c1.4 27.8 25.2 49.2 53 47.8 0.8 0 1.7-0.1 2.5-0.2h618.8z" p-id="15302"></path><path d="M566.407 808.3c26.9-0.1 49.3-20.8 51.6-47.6-1.9-27.7-23.9-49.7-51.6-51.6h-412.6c-28.2-1.4-52.6 19.5-55.5 47.6 1.9 27.7 23.9 49.7 51.6 51.6h416.5z m309.3-249.9c26.9-0.1 49.3-20.8 51.6-47.6-2.2-26.8-24.6-47.5-51.6-47.6h-721.9c-27.7-2.8-52.5 17.4-55.3 45.1-0.1 0.8-0.1 1.7-0.2 2.5 0.9 27.2 23.6 48.5 50.7 47.6H875.707z m-103.1-245.9c26.9-0.1 49.3-20.8 51.6-47.6-0.4-28.3-23.2-51.1-51.5-51.6h-618.9c-29.5-1.1-54.3 21.9-55.5 51.4v0.2c1.4 27.8 25.2 49.2 53 47.8 0.8 0 1.7-0.1 2.5-0.2h618.8z" p-id="15303"></path></svg>
+  </button>
+</div>
+
+    </div>
+  </div>
+  <div class='scripts'>
+    <script type="text/javascript">
+  const stellar = {
+    // 懒加载 css https://github.com/filamentgroup/loadCSS
+    loadCSS: (href, before, media, attributes) => {
+      var doc = window.document;
+      var ss = doc.createElement("link");
+      var ref;
+      if (before) {
+        ref = before;
+      } else {
+        var refs = (doc.body || doc.getElementsByTagName("head")[0]).childNodes;
+        ref = refs[refs.length - 1];
+      }
+      var sheets = doc.styleSheets;
+      if (attributes) {
+        for (var attributeName in attributes) {
+          if (attributes.hasOwnProperty(attributeName)) {
+            ss.setAttribute(attributeName, attributes[attributeName]);
+          }
+        }
+      }
+      ss.rel = "stylesheet";
+      ss.href = href;
+      ss.media = "only x";
+      function ready(cb) {
+        if (doc.body) {
+          return cb();
+        }
+        setTimeout(function () {
+          ready(cb);
+        });
+      }
+      ready(function () {
+        ref.parentNode.insertBefore(ss, before ? ref : ref.nextSibling);
+      });
+      var onloadcssdefined = function (cb) {
+        var resolvedHref = ss.href;
+        var i = sheets.length;
+        while (i--) {
+          if (sheets[i].href === resolvedHref) {
+            return cb();
+          }
+        }
+        setTimeout(function () {
+          onloadcssdefined(cb);
+        });
+      };
+      function loadCB() {
+        if (ss.addEventListener) {
+          ss.removeEventListener("load", loadCB);
+        }
+        ss.media = media || "all";
+      }
+      if (ss.addEventListener) {
+        ss.addEventListener("load", loadCB);
+      }
+      ss.onloadcssdefined = onloadcssdefined;
+      onloadcssdefined(loadCB);
+      return ss;
+    },
+
+    // 从 butterfly 和 volantis 获得灵感
+    loadScript: (src, opt) => new Promise((resolve, reject) => {
+      var script = document.createElement('script');
+      if (src.startsWith('/')){
+        // 主题自己的脚本带上版本号，见 scripts/helpers/asset_version.js
+        src = stellar.config.root + src.substring(1) + '?v=' + stellar.assetVersion;
+      }
+      script.src = src;
+      if (opt) {
+        for (let key of Object.keys(opt)) {
+          script[key] = opt[key]
+        }
+      } else {
+        // 默认异步，如果需要同步，第二个参数传入 {} 即可
+        script.async = true
+      }
+      script.onerror = reject
+      script.onload = script.onreadystatechange = function() {
+        const loadState = this.readyState
+        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+        script.onload = script.onreadystatechange = null
+        resolve()
+      }
+      document.head.appendChild(script)
+    }),
+
+    // https://github.com/jerryc127/hexo-theme-butterfly
+    jQuery: (fn) => {
+      if (typeof jQuery === 'undefined') {
+        stellar.loadScript(stellar.plugins.jQuery).then(fn)
+      } else {
+        fn()
+      }
+    }
+  };
+  stellar.version = '1.21.0';
+  stellar.assetVersion = 'c055d91f';
+  stellar.github = 'https://github.com/xaoxuu/hexo-theme-stellar/tree/1.21.0';
+  stellar.config = {
+    date_suffix: {
+      just: '刚刚',
+      min: '分钟前',
+      hour: '小时前',
+      day: '天前',
+      month: '个月前',
+    },
+    root : '/',
+  };
+
+  // required plugins (only load if needs)
+  stellar.plugins = {
+    jQuery: 'https://gcore.jsdelivr.net/npm/jquery@3.6.2/dist/jquery.min.js'
+  };
+
+  if ('local_search') {
+    stellar.search = {};
+    stellar.search.service = 'local_search';
+    if (stellar.search.service == 'local_search') {
+      let service_obj = Object.assign({}, {"field":"all","path":"/search.json","content":true,"sort":"-date"});
+      stellar.search[stellar.search.service] = service_obj;
+    }
+  }
+
+  // stellar js
+  stellar.plugins.stellar = Object.assign({"sites":"/js/plugins/sites.js","friends":"/js/plugins/friends.js","ghinfo":"/js/plugins/ghinfo.js","timeline":"/js/plugins/timeline.js","linkcard":"/js/plugins/linkcard.js","fcircle":"/js/plugins/fcircle.js","weibo":"/js/plugins/weibo.js","memos":"/js/plugins/memos.js"});
+
+  stellar.plugins.marked = Object.assign("https://cdn.bootcdn.net/ajax/libs/marked/4.0.18/marked.min.js");
+  // optional plugins
+  if ('false' == 'true') {
+    stellar.plugins.lazyload = Object.assign({"enable":false,"js":"https://gcore.jsdelivr.net/npm/vanilla-lazyload@17.8.3/dist/lazyload.min.js","transition":"blur"});
+  }
+  if ('' == 'true') {
+    stellar.plugins.scrollreveal = Object.assign({"enable":null,"js":"https://gcore.jsdelivr.net/npm/scrollreveal@4.0.9/dist/scrollreveal.min.js","distance":"8px","duration":500,"interval":100,"scale":1});
+  }
+  if ('true' == 'true') {
+    stellar.plugins.preload = Object.assign({"enable":true,"service":"flying_pages","instant_page":"https://gcore.jsdelivr.net/gh/volantis-x/cdn-volantis@4.1.2/js/instant_page.js","flying_pages":"https://gcore.jsdelivr.net/gh/gijo-varghese/flying-pages@2.1.2/flying-pages.min.js"});
+  }
+  if ('true' == 'true') {
+    stellar.plugins.fancybox = Object.assign({"enable":true,"js":"https://gcore.jsdelivr.net/npm/@fancyapps/ui@4.0/dist/fancybox.umd.js","css":"https://gcore.jsdelivr.net/npm/@fancyapps/ui@4.0/dist/fancybox.css","selector":".md-text.content img:not(.article-footer img)"});
+  }
+  if ('false' == 'true') {
+    stellar.plugins.heti = Object.assign({"enable":false,"css":"https://unpkg.com/heti@0.9.2/umd/heti.min.css","js":"https://unpkg.com/heti@0.9.2/umd/heti-addon.min.js"});
+  }
+  if ('true' == 'true') {
+    stellar.plugins.copycode = Object.assign({"enable":true,"js":"/js/plugins/copycode.js","default_text":"Copy","success_text":"Copied"});
+  }
+  if ('true' == 'true') {
+    stellar.plugins.plot = Object.assign({"enable":true,"js":"/js/plugins/plot.js","plotly":"https://gcore.jsdelivr.net/npm/plotly.js-dist-min@4.1.1/plotly.min.js"});
+  }
+</script>
+
+<!-- required -->
+
+  <script src="/js/main.js?v=c055d91f" async></script>
+
+
+<!-- optional -->
+
+  <script>
+  function loadUtterances() {
+    const els = document.querySelectorAll("#comments #utterances");
+    if (els.length === 0) return;
+    els.forEach((el, i) => {
+      try {
+        el.innerHTML = '';
+      } catch (error) {
+        console.error(error);
+      }
+      var script = document.createElement('script');
+      script.src = 'https://utteranc.es/client.js';
+      script.async = true;
+      for (let key of Object.keys(el.attributes)) {
+        let attr = el.attributes[key];
+        if (['class', 'id'].includes(attr.name) === false) {
+          var name = attr.name;
+          var value = attr.value;
+          if (name == 'theme' && value == 'switch') {
+            value = window.currentTheme == 'dark' ? 'github-dark' : 'github-light';
+          }
+          script.setAttribute(name, value);
+        }
+      }
+      el.appendChild(script);
+    });
+  }
+  window.addEventListener('DOMContentLoaded', (event) => {
+      loadUtterances();
+  });
+</script>
+
+
+
+
+
+  
+<script src="https://buttons.github.io/buttons.js" async></script>
+
+
+
+<!-- inject -->
+
+
+  </div>
+</body>
+</html>

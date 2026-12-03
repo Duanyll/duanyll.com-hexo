@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang='zh-CN'>
+
+<head>
+  <meta name="generator" content="Hexo 8.1.2">
+  <meta name="hexo-theme" content="https://github.com/xaoxuu/hexo-theme-stellar/tree/1.21.0">
+  <meta charset="utf-8">
+  
+
+  <meta http-equiv='x-dns-prefetch-control' content='on' />
+  <link rel='dns-prefetch' href='https://gcore.jsdelivr.net'>
+  <link rel="preconnect" href="https://gcore.jsdelivr.net" crossorigin>
+  <link rel='dns-prefetch' href='//unpkg.com'>
+
+  <meta name="renderer" content="webkit">
+  <meta name="force-rendering" content="webkit">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+  <meta name="HandheldFriendly" content="True" >
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="theme-color" content="#f8f8f8">
+
+  
+  
+  <title>NFS 日志图鉴：NFS 日志图鉴 - 总览 - duanyll</title>
+
+  
+    <meta name="description" content="这里收集了我们集群 2026 年排查 NFS 客户端挂死时见过的内核日志，每条附原文和简短的分析。排查经过和结论写在这篇文章里。我们的很多报错在网上搜不到一模一样的，所以单独整理出来，给搜到同一行报错的人参考。 环境  客户端十多台，一直有机器在上架、下架。我们重点讨论的是 Debian 13 和 PVE 9 系列的高版本内核（6.12、6.17、7.0）。少数日志来自 Ubuntu 22.04">
+<meta property="og:type" content="website">
+<meta property="og:title" content="NFS 日志图鉴 - 总览">
+<meta property="og:url" content="https://duanyll.com/wiki/nfs-logs/overview">
+<meta property="og:site_name" content="duanyll">
+<meta property="og:description" content="这里收集了我们集群 2026 年排查 NFS 客户端挂死时见过的内核日志，每条附原文和简短的分析。排查经过和结论写在这篇文章里。我们的很多报错在网上搜不到一模一样的，所以单独整理出来，给搜到同一行报错的人参考。 环境  客户端十多台，一直有机器在上架、下架。我们重点讨论的是 Debian 13 和 PVE 9 系列的高版本内核（6.12、6.17、7.0）。少数日志来自 Ubuntu 22.04">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-03T10:02:24.455Z">
+<meta property="article:modified_time" content="2026-12-03T10:02:24.455Z">
+<meta property="article:author" content="duanyll">
+<meta name="twitter:card" content="summary">
+  
+  
+  
+  
+
+  <!-- feed -->
+  
+    <link rel="alternate" href="/atom.xml" title="duanyll" type="application/atom+xml">
+  
+
+  
+    <link rel="stylesheet" href="/css/main.css?v=c055d91f">
+  
+
+  
+    <link rel="shortcut icon" href="https://cdn.duanyll.com/favicon.ico">
+  
+
+  
+
+  
+
+
+  
+
+  
+    <script>
+      var darkmodeSettings = localStorage.getItem('darkmode') || 'auto';
+      var enableDarkmode = darkmodeSettings == 'true' 
+        || (darkmodeSettings == 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      if (enableDarkmode) {
+        document.documentElement.classList.add('global-darkmode');
+      }
+      window.currentTheme = enableDarkmode ? 'dark' : 'light';
+    </script>
+  
+</head>
+
+<body>
+  
+
+
+
+
+  <div class='l_body' id='start'>
+    <aside class='l_left' layout='wiki'>
+    
+
+  
+
+
+
+
+<div class="widgets"><widget class="widget-wrapper logo-wrap wiki"><div class="widget-body"><a style="filter: grayscale(100%)" class="wiki-home cap" href="/"><svg aria-hidden="true" viewBox="0 0 16 16" width="1.2em" height="1.2em" fill="currentColor"><path fill-rule="evenodd" d="M7.78 12.53a.75.75 0 01-1.06 0L2.47 8.28a.75.75 0 010-1.06l4.25-4.25a.75.75 0 011.06 1.06L4.81 7h7.44a.75.75 0 010 1.5H4.81l2.97 2.97a.75.75 0 010 1.06z"></path></svg>所有 Wiki</a><a class="title" href="/wiki/nfs-logs/overview"><div class="main" ff="title">NFS 日志图鉴</div><div class="sub cap">by duanyll</div></a></div></widget>
+<widget class="widget-wrapper search"><div class="widget-body"><div class="search-wrapper" id="search"><form class="search-form"><input type="text" class="search-input" id="search-input" data-filter="/wiki/nfs-logs/" placeholder="文章搜索"><svg t="1670596976048" class="icon search-icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2676" width="200" height="200"><path d="M938.2 832.6L723.8 618.1c-2.5-2.5-5.3-4.4-7.9-6.4 36.2-55.6 57.3-121.8 57.3-193.1C773.3 222.8 614.6 64 418.7 64S64 222.8 64 418.6c0 195.9 158.8 354.6 354.6 354.6 71.3 0 137.5-21.2 193.2-57.4 2 2.7 3.9 5.4 6.3 7.8L832.5 938c14.6 14.6 33.7 21.9 52.8 21.9 19.1 0 38.2-7.3 52.8-21.8 29.2-29.1 29.2-76.4 0.1-105.5M418.7 661.3C284.9 661.3 176 552.4 176 418.6 176 284.9 284.9 176 418.7 176c133.8 0 242.6 108.9 242.6 242.7 0 133.7-108.9 242.6-242.6 242.6" p-id="2677"></path></svg></form><div id="search-result"></div><div class="search-no-result">没有找到内容！</div></div></div></widget>
+
+
+
+
+<widget class="widget-wrapper toc multi" id="data-toc"><div class="widget-body fs14"><div class="doc-tree active"><a class="doc-tree-link active" href="/wiki/nfs-logs/overview#start"><span class="toc-text">NFS 日志图鉴 - 总览</span></a><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%8E%AF%E5%A2%83"><span class="toc-text">环境</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#two-kinds"><span class="toc-text">两种“卡住”</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#reboot"><span class="toc-text">卡死以后怎么重启</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#before"><span class="toc-text">看日志之前</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%B4%A2%E5%BC%95"><span class="toc-text">索引</span></a></li></ol></div><div class="doc-tree"><a class="doc-tree-link" href="/wiki/nfs-logs/rdma"><span class="toc-text">NFS 日志图鉴 - RDMA 传输层</span></a></div><div class="doc-tree"><a class="doc-tree-link" href="/wiki/nfs-logs/client"><span class="toc-text">NFS 日志图鉴 - 客户端 RPC 与会话</span></a></div><div class="doc-tree"><a class="doc-tree-link" href="/wiki/nfs-logs/hung-task"><span class="toc-text">NFS 日志图鉴 - hung task 和 D 态栈</span></a></div><div class="doc-tree"><a class="doc-tree-link" href="/wiki/nfs-logs/server"><span class="toc-text">NFS 日志图鉴 - 服务端 nfsd 与 ZFS</span></a></div><div class="doc-tree"><a class="doc-tree-link" href="/wiki/nfs-logs/disk"><span class="toc-text">NFS 日志图鉴 - 硬盘</span></a></div><div class="doc-tree"><a class="doc-tree-link" href="/wiki/nfs-logs/iommu"><span class="toc-text">NFS 日志图鉴 - IOMMU</span></a></div><div class="doc-tree"><a class="doc-tree-link" href="/wiki/nfs-logs/downstream"><span class="toc-text">NFS 日志图鉴 - 下游症状和噪声</span></a></div></div></widget>
+
+
+
+<widget class="widget-wrapper related"><div class="widget-header cap theme dis-select"><span class="name">更多「文档」</span></div><div class="widget-body related-posts"><a class="item wiki" href="/wiki/uestc-internet/cn"><span class="title">UESTC 上网指南</span><span class="excerpt">电子科技大学清水河校区教学区和生活区网络使用指南。</span></a></div></widget>
+</div>
+
+
+    </aside>
+    <div class='l_main'>
+      
+
+      
+        
+
+  
+  
+<div class="bread-nav fs12"><div class="left"><div id="breadcrumb"><a class="cap breadcrumb" id="home" href="/">主页</a><span class="sep"></span><a class="cap breadcrumb" id="menu" href="/wiki/">Wiki</a><span class="sep"></span><a class="cap breadcrumb" id="proj" href="/wiki/nfs-logs/overview">NFS 日志图鉴</a></div><div id="post-meta">
+    <span>更新于&nbsp;<time datetime="2026-12-03T10:02:24.455Z">2026-12-03</time></span>
+    </div></div></div>
+
+  <article class='md-text content wiki'>
+  <h1 class="article-title"><span>NFS 日志图鉴 - 总览</span></h1>
+  <p>这里收集了我们集群 2026 年排查 NFS 客户端挂死时见过的内核日志，每条附原文和简短的分析。排查经过和结论写在<a href="/2026/12/1/NFS-Saga/">这篇文章</a>里。我们的很多报错在网上搜不到一模一样的，所以单独整理出来，给搜到同一行报错的人参考。</p>
+<h2 id="环境">环境</h2>
+<ul>
+<li>客户端十多台，一直有机器在上架、下架。我们重点讨论的是 Debian 13 和 PVE 9 系列的高版本内核（6.12、6.17、7.0）。少数日志来自 Ubuntu 22.04 的 6.8 内核（node32、node34 这些老节点），条目里会注明。</li>
+<li>NFSv4.2。起初走 RoCEv2（ConnectX-5），6 月以后逐步改走 TCP。</li>
+<li>服务端是 PVE 9 上的 knfsd，存储是 ZFS：
+<ul>
+<li>node36：主存储，192.168.6.136。5/12 起还接管了旧 TrueNAS 的 192.168.6.110；</li>
+<li>node23：全 NVMe，提供 /home；</li>
+<li>node11：老的 cold2 池（HDD raidz2），192.168.6.111；</li>
+<li>旧 TrueNAS SCALE：5 月退役。</li>
+</ul></li>
+<li>日志里的主机名是 <code>villa-Super-Server-NN</code>，正文里简称 nodeNN。node32、node34 的 journald 用 UTC，其余是 UTC+8。</li>
+<li>用户名、作业名换成了 <code>&lt;user&gt;</code> 这样的占位符，其余照原样。标了“摘自当时的记录”的，是当时从终端或控制台手抄进文档的，可能省略了字段，省略的地方用 <code>...</code> 标出。</li>
+</ul>
+<h2 id="two-kinds">两种“卡住”</h2>
+<p>NFS 上的“卡住”有两种，处理方式完全不同。</p>
+<ol type="1">
+<li>自愈的停顿。客户端会打 <code>nfs: server X not responding, still trying</code>，过一阵再打 <code>OK</code>（<a href="/wiki/nfs-logs/client#b1">B1</a>）。原因在服务端，通常是 I/O 饱和。等着就行，要查就去<a href="/wiki/nfs-logs/server">服务端</a>。</li>
+<li>永久挂死。进程处于 D 态，kill -9 无效，而且没有 not responding：传输层看起来一切正常，RPC 卡在客户端内部，不会自己好（<a href="/wiki/nfs-logs/client#b2">B2</a>、<a href="/wiki/nfs-logs/client#b3">B3</a>）。</li>
+</ol>
+<p>判断方法：有 not responding 的是服务端慢，只有 hung task、始终没有 not responding 的，是客户端的会话卡死了。</p>
+<p>还有一种情况长得和永久挂死一模一样：GPU 驱动的锁死。进程同样是 D 态，kill -9 同样无效，但和 NFS 无关。看 <code>/proc/&lt;pid&gt;/stack</code> 里有没有 nfs、sunrpc 的帧，再下结论。</p>
+<h2 id="reboot">卡死以后怎么重启</h2>
+<p>不要用 <code>systemctl reboot</code>，它会卡在 NFS 卸载上（<a href="/wiki/nfs-logs/downstream#g1">G1</a>）。裸 <code>sync</code> 也会卡在 NFS 的 superblock 上。步骤是：</p>
+<ol type="1">
+<li>root 从本地或 BMC 登录；</li>
+<li>只对本地文件系统做 sync：<code>findmnt -rn -t ext4,xfs,vfat -o TARGET | while read m; do sync -f "$m"; done</code>；</li>
+<li><code>echo b &gt; /proc/sysrq-trigger</code>；</li>
+<li>连登录都进不去，就用 BMC 断电；</li>
+<li>如果是 Slurm 节点，起来以后执行 <code>scontrol update nodename=&lt;node&gt; state=resume</code>。</li>
+</ol>
+<p>有一个例外：如果确认是 <a href="/wiki/nfs-logs/client#b4">B4</a> 的 SEQ_MISORDERED 活锁，不用重启，在服务端执行 <code>echo expire &gt; /proc/fs/nfsd/clients/&lt;id&gt;/ctl</code>，客户端几秒内就会恢复。</p>
+<h2 id="before">看日志之前</h2>
+<ul>
+<li><code>journalctl -k</code> 隐含 <code>-b</code>，只看当前这次开机。跨开机检索要用 <code>journalctl _TRANSPORT=kernel</code>。我们第一次复查时就是因为这个，只拿到 207 条记录，改用后是 771 条。</li>
+<li>hung task 每次开机最多报 10 条（<code>kernel.hung_task_warnings</code>），之后就不报了。挂死持续几个小时后，后来的受害者在日志里看不到。</li>
+<li>可以被 kill 的等待不会触发 hung task，NFS 里很多等待是这种，见 <a href="/wiki/nfs-logs/hung-task#c5">C5</a>。</li>
+<li>挂载命令里写的 <code>proto=</code> 不一定是实际在用的传输。NFSv4.1 按 client ID 和 server owner 判断是不是同一台服务器，不看传输协议，会把后来的挂载并到已有的 nfs_client 上。已经有 RDMA 挂载时，后挂的 TCP 挂载会静默复用 RDMA，日志里没有任何提示。实际的传输要看 <code>/proc/self/mountstats</code> 里的 <code>xprt:</code> 行。</li>
+<li><code>dmesg -T</code> 的时间是用开机时刻推算的，和 journald 能差几秒到十几秒。跨机器对时间要用 journald。我们曾经因为这个，以为服务端比客户端早报了 89 秒，实际两边是同一秒。</li>
+<li>日志洪水会把别的证据挤掉。<a href="/wiki/nfs-logs/client#b6">B6</a> 那种每秒一行的重试，能让 journald 把同期的 hung task 记录轮转掉。</li>
+</ul>
+<h2 id="索引">索引</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>编号</th>
+<th>关键字</th>
+<th>性质</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="/wiki/nfs-logs/rdma#a1">A1</a></td>
+<td><code>QP N error: local protection error (0x3a 0x0 0x93)</code></td>
+<td>永久挂死的入口</td>
+</tr>
+<tr>
+<td><a href="/wiki/nfs-logs/rdma#a2">A2</a></td>
+<td><code>dump_cqe ... WC error: 10, Message: remote access error</code></td>
+<td>服务端侧的影子，单条无害</td>
+</tr>
+<tr>
+<td><a href="/wiki/nfs-logs/rdma#a3">A3</a></td>
+<td>LPE 和 REM_ACCESS 同一秒配对</td>
+<td>永久挂死的入口</td>
+</tr>
+<tr>
+<td><a href="/wiki/nfs-logs/rdma#a4">A4</a></td>
+<td><code>dump_cqe ... WC error: 4, Message: local protection error</code></td>
+<td>同 A1</td>
+</tr>
+<tr>
+<td><a href="/wiki/nfs-logs/rdma#a5">A5</a></td>
+<td><code>QP N error: success (0x0 0x0 0x0)</code></td>
+<td>良性，A1 的伴随物</td>
+</tr>
+<tr>
+<td><a href="/wiki/nfs-logs/rdma#a6">A6</a></td>
+<td><code>FWTracer: Events were lost</code></td>
+<td>良性，A1 的伴随物</td>
+</tr>
+<tr>
+<td><a href="/wiki/nfs-logs/rdma#a7">A7</a></td>
+<td><code>svcrdma_wc_send_err ... RNR_RETRY_EXC_ERR (13/0x87)</code></td>
+<td>永久挂死的入口</td>
+</tr>
+<tr>
+<td><a href="/wiki/nfs-logs/rdma#a8">A8</a></td>
+<td><code>xprt_rdma_connect_worker [rpcrdma] hogged CPU</code></td>
+<td>良性，重连风暴的指示</td>
+</tr>
+<tr>
+<td><a href="/wiki/nfs-logs/rdma#a9">A9</a></td>
+<td><code>rpcrdma: disagrees about version of symbol</code></td>
+<td>安装问题</td>
+</tr>
+<tr>
+<td><a href="/wiki/nfs-logs/client#b1">B1</a></td>
+<td><code>nfs: server X not responding, still trying</code> / <code>OK</code></td>
+<td>自愈的停顿</td>
+</tr>
+<tr>
+<td><a href="/wiki/nfs-logs/client#b2">B2</a></td>
+<td><code>a:rpc_prepare_task [sunrpc] q:ForeChannel Slot table</code></td>
+<td>永久挂死的签名</td>
+</tr>
+<tr>
+<td><a href="/wiki/nfs-logs/client#b3">B3</a></td>
+<td><code>a:call_start [sunrpc] q:delayq</code></td>
+<td>永久挂死的签名</td>
+</tr>
+<tr>
+<td><a href="/wiki/nfs-logs/client#b4">B4</a></td>
+<td><code>nfs4_sequence_done: error=-10063 (SEQ_MISORDERED)</code></td>
+<td>永久挂死（活锁）</td>
+</tr>
+<tr>
+<td><a href="/wiki/nfs-logs/client#b5">B5</a></td>
+<td><code>nfs4_schedule_state_manager: kthread_run: -4</code></td>
+<td>永久挂死的前兆</td>
+</tr>
+<tr>
+<td><a href="/wiki/nfs-logs/client#b6">B6</a></td>
+<td><code>check lease failed on NFSv4 server X with error 13</code></td>
+<td>自愈，或者无限重试</td>
+</tr>
+<tr>
+<td><a href="/wiki/nfs-logs/client#b7">B7</a></td>
+<td><code>SUNRPC: reached max allowed number (1) did not add transport</code></td>
+<td>良性</td>
+</tr>
+<tr>
+<td><a href="/wiki/nfs-logs/client#b8">B8</a></td>
+<td><code>nfs4_handle_delegation_recall_error: unhandled error -512.</code></td>
+<td>前兆</td>
+</tr>
+<tr>
+<td><a href="/wiki/nfs-logs/client#b9">B9</a></td>
+<td><code>Callback slot table overflowed</code></td>
+<td>自愈的扰动</td>
+</tr>
+<tr>
+<td><a href="/wiki/nfs-logs/client#b10">B10</a></td>
+<td><code>RPC: Could not send backchannel reply error: -5</code></td>
+<td>自愈的扰动</td>
+</tr>
+<tr>
+<td><a href="/wiki/nfs-logs/client#b11">B11</a></td>
+<td><code>refcount_warn_saturate</code> ← <code>nfs_start_delegation_return_locked</code></td>
+<td>内核 bug</td>
+</tr>
+<tr>
+<td><a href="/wiki/nfs-logs/client#b12">B12</a></td>
+<td><code>NFS: 192.168.6.110: lost 1 locks</code></td>
+<td>服务端问题的后果</td>
+</tr>
+<tr>
+<td><a href="/wiki/nfs-logs/hung-task#c1">C1</a></td>
+<td><code>folio_wait_bit_common</code> ← <code>filemap_fault</code></td>
+<td>永久挂死的签名</td>
+</tr>
+<tr>
+<td><a href="/wiki/nfs-logs/hung-task#c2">C2</a></td>
+<td><code>nfs_wb_all</code> ← <code>do_unlk</code> / <code>do_setlk</code></td>
+<td>永久挂死的签名，通常是第一个</td>
+</tr>
+<tr>
+<td><a href="/wiki/nfs-logs/hung-task#c3">C3</a></td>
+<td><code>nfs_wb_all</code> ← <code>nfs4_file_flush</code></td>
+<td>永久挂死的签名</td>
+</tr>
+<tr>
+<td><a href="/wiki/nfs-logs/hung-task#c4">C4</a></td>
+<td><code>folio_wait_writeback</code> ← <code>nfs_write_begin</code></td>
+<td>看上下文</td>
+</tr>
+<tr>
+<td><a href="/wiki/nfs-logs/hung-task#c5">C5</a></td>
+<td><code>rpc_wait_bit_killable</code> ← <code>nfs4_proc_getattr</code></td>
+<td>挂死的一种表现</td>
+</tr>
+<tr>
+<td><a href="/wiki/nfs-logs/hung-task#c6">C6</a></td>
+<td><code>nfs4_wait_clnt_recover</code> ← <code>nfs4_do_open</code></td>
+<td>永久挂死的签名</td>
+</tr>
+<tr>
+<td><a href="/wiki/nfs-logs/hung-task#c7">C7</a></td>
+<td><code>d_alloc_parallel</code> / <code>__nfs_lookup_revalidate</code></td>
+<td>连带受害者</td>
+</tr>
+<tr>
+<td><a href="/wiki/nfs-logs/hung-task#c8">C8</a></td>
+<td><code>rwsem_down_write_slowpath</code> ← <code>do_unlinkat</code></td>
+<td>连带受害者</td>
+</tr>
+<tr>
+<td><a href="/wiki/nfs-logs/hung-task#c9">C9</a></td>
+<td><code>__folio_lock</code> ← <code>invalidate_inode_pages2_range</code></td>
+<td>永久挂死的签名</td>
+</tr>
+<tr>
+<td><a href="/wiki/nfs-logs/hung-task#c10">C10</a></td>
+<td><code>nfs_lock_and_join_requests</code></td>
+<td>自愈的停顿</td>
+</tr>
+<tr>
+<td><a href="/wiki/nfs-logs/server#d1">D1</a></td>
+<td>nfsd D 在 <code>zio_wait</code> ← <code>nfsd_splice_read</code></td>
+<td>服务端问题</td>
+</tr>
+<tr>
+<td><a href="/wiki/nfs-logs/server#d2">D2</a></td>
+<td><code>zed: ... class=deadman</code></td>
+<td>服务端问题</td>
+</tr>
+<tr>
+<td><a href="/wiki/nfs-logs/server#d3">D3</a></td>
+<td><code>INFO: task txg_sync:N blocked</code></td>
+<td>服务端问题，通常自愈</td>
+</tr>
+<tr>
+<td><a href="/wiki/nfs-logs/server#d4">D4</a></td>
+<td><code>rpc-srv/tcp: nfsd: ... shutting down socket</code></td>
+<td>自愈的扰动</td>
+</tr>
+<tr>
+<td><a href="/wiki/nfs-logs/server#d5">D5</a></td>
+<td><code>INFO: task nfsd:N blocked</code> 在 <code>zil_commit_impl</code></td>
+<td>服务端问题，自愈</td>
+</tr>
+<tr>
+<td><a href="/wiki/nfs-logs/server#d6">D6</a></td>
+<td><code>nfsd invoked oom-killer</code></td>
+<td>服务端问题</td>
+</tr>
+<tr>
+<td><a href="/wiki/nfs-logs/server#d7">D7</a></td>
+<td><code>reconnect_path</code> → <code>zfs_get_name</code> 空转</td>
+<td>自愈的停顿</td>
+</tr>
+<tr>
+<td><a href="/wiki/nfs-logs/server#d8">D8</a></td>
+<td><code>mm_vmscan_wakeup_kswapd</code> order=10，ARC 贴在 c_min</td>
+<td>服务端慢性问题</td>
+</tr>
+<tr>
+<td><a href="/wiki/nfs-logs/server#d9">D9</a></td>
+<td><code>BUG nfsd_file: Objects remaining on __kmem_cache_shutdown()</code></td>
+<td>良性（关机时）</td>
+</tr>
+<tr>
+<td><a href="/wiki/nfs-logs/server#d10">D10</a></td>
+<td><code>/proc/fs/nfsd/clients/*/info</code></td>
+<td>诊断信息</td>
+</tr>
+<tr>
+<td><a href="/wiki/nfs-logs/disk#e1">E1</a></td>
+<td><code>critical medium error</code> / <code>Sense Key : Medium Error</code></td>
+<td>硬件</td>
+</tr>
+<tr>
+<td><a href="/wiki/nfs-logs/disk#e2">E2</a></td>
+<td><code>FAILED Result: hostbyte=DID_SOFT_ERROR ... cmd_age=48s</code></td>
+<td>硬件，慢 I/O 触发 RDMA 报错</td>
+</tr>
+<tr>
+<td><a href="/wiki/nfs-logs/disk#e3">E3</a></td>
+<td><code>zpool status</code> FAULTED、<code>ereport.fs.zfs.delay</code></td>
+<td>硬件</td>
+</tr>
+<tr>
+<td><a href="/wiki/nfs-logs/disk#e4">E4</a></td>
+<td>smartd <code>Currently unreadable (pending) sectors</code></td>
+<td>硬件前兆</td>
+</tr>
+<tr>
+<td><a href="/wiki/nfs-logs/iommu#f1">F1</a></td>
+<td><code>AMD-Vi: Completion-Wait loop timed out</code></td>
+<td>独立的平台问题</td>
+</tr>
+<tr>
+<td><a href="/wiki/nfs-logs/downstream#g1">G1</a></td>
+<td>关机卡在 NFS 卸载</td>
+<td>挂死的后果</td>
+</tr>
+<tr>
+<td><a href="/wiki/nfs-logs/downstream#g2">G2</a></td>
+<td>slurm <code>Kill task failed</code></td>
+<td>挂死的后果</td>
+</tr>
+<tr>
+<td><a href="/wiki/nfs-logs/downstream#g3">G3</a></td>
+<td>启动和模块加载的良性噪声</td>
+<td>良性</td>
+</tr>
+</tbody>
+</table>
+
+  
+  
+<div class="article-footer reveal fs14">
+    <section id="license">
+      <div class="header"><span>许可协议</span></div>
+      <div class="body"><p>本文采用 <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/4.0/">署名-相同方式共享 4.0 国际</a> 许可协议，转载请注明出处。</p>
+</div>
+    </section>
+    
+    <section id="share">
+      <div class="header"><span>分享文章</span></div>
+      <div class="body">
+        <div class="link"><input class="copy-area" readonly="true" id="copy-link" value="https://duanyll.com/wiki/nfs-logs/overview" /></div>
+        <div class="social-wrap dis-select"><a class="social share-item wechat" onclick="util.toggle(&quot;qrcode-wechat&quot)"><img src="https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.9/social/b32ef3da1162a.svg"/></a><a class="social share-item weibo" target="_blank" rel="external nofollow noopener noreferrer" href="https://service.weibo.com/share/share.php?url=https://duanyll.com/wiki/nfs-logs/overview&title=NFS 日志图鉴 - 总览 - duanyll&summary=这里收集了我们集群 2026 年排查 NFS 客户端挂死时见过的内核日志，每条附原文和简短的分析。排查经过和结论写在这篇文章里。我们的很多报错在网上搜不到一模一样的，所以单独整理出来，给搜到同一行报错的人参考。
+环境
+
+客户端十多台，..."><img src="https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.9/social/80c07e4dbb303.svg"/></a><a class="social share-item email" href="mailto:?subject=NFS 日志图鉴 - 总览 - duanyll&amp;body=https://duanyll.com/wiki/nfs-logs/overview"><img src="https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.9/social/a1b00e20f425d.svg"/></a><a class="social share-item link" onclick="util.copy(&quot;copy-link&quot;, &quot;复制成功&quot;)"><img src="https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.9/social/8411ed322ced6.svg"/></a><a class="social share-item print" onclick="window.print()"><img src="/img/print.svg" /></a><a class="social share-item source" target="_blank" rel="noopener" href="https://github.com/duanyll/duanyll.com-hexo/blob/master/source/wiki/nfs-logs/overview.md"><img src="https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.9/social/08a41b181ce68.svg"/></a></div>
+        
+        <div class="qrcode" id="qrcode-wechat" style="visibility:hidden;height:0">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=256x256&data=https://duanyll.com/wiki/nfs-logs/overview"/>
+        </div>
+        
+      </div>
+    </section>
+    
+      <section id="star">
+        <div class="body">
+          <span class="github-button-wrap">
+            <a class="github-button" 
+               target="_blank" rel="noopener" href="https://github.com/duanyll/duanyll.com-hexo" 
+               data-color-scheme="no-preference: light; light: light; dark: dark;" 
+               data-size="large" 
+               data-show-count="true" 
+               aria-label="Star this site on GitHub">Star</a>
+            <span>喜欢这个网站？在 GitHub 上给它一个 Star 吧！</span>
+          </span>
+        </div>
+      </section>
+    </div>
+
+  </article>
+  
+<div class="related-wrap reveal" id="read-next"><section class="body"><div class="item" id="prev"></div><div class="item" id="next"><div class="note">接下来阅读</div><a href="/wiki/nfs-logs/rdma">NFS 日志图鉴 - RDMA 传输层</a></div></section></div>
+
+  
+
+  <div class='related-wrap md-text reveal' id="comments">
+    <section class='header cmt-title cap theme'>
+      快来参与讨论吧
+    </section>
+    <section class='body cmt-body utterances'>
+      
+
+<!-- <svg class="loading" style="vertical-align: middle;fill: currentColor;overflow: hidden;" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2709"><path d="M832 512c0-176-144-320-320-320V128c211.2 0 384 172.8 384 384h-64zM192 512c0 176 144 320 320 320v64C300.8 896 128 723.2 128 512h64z" p-id="2710"></path></svg> -->
+
+<div id="utterances" repo="duanyll/duanyll.com-comment" issue-term="pathname" theme="switch" label="Comment" enabled="true" issue_term="pathname"></div>
+
+    </section>
+  </div>
+
+
+
+
+      
+      
+<footer class="page-footer reveal fs12"><hr><div class="sitemap"><div class="sitemap-group"><span class="fs14">博客</span><a href="/">近期</a><a href="/categories">分类</a><a href="/tags">标签</a><a href="/archives">归档</a></div><div class="sitemap-group"><span class="fs14">项目</span><a target="_blank" rel="noopener" href="https://github.com/duanyll">开源库</a><a href="/wiki/">文档</a><a target="_blank" rel="noopener" href="https://github.com/duanyll/scoop-bucket">Scoop Bucket</a></div><div class="sitemap-group"><span class="fs14">社交</span><a href="/about/#comments">留言板</a><a target="_blank" rel="noopener" href="https://netunion.org">NetUnion</a><a target="_blank" rel="noopener" href="https://www.travellings.cn/go.html">开往</a></div><div class="sitemap-group"><span class="fs14">更多</span><a href="/about">关于本站</a><a target="_blank" rel="noopener" href="https://github.com/duanyll/duanyll.com-hexo">GitHub 源码</a><a target="_blank" rel="noopener" href="https://duanyll.cloudflareaccess.com">Dashboard</a></div></div><div class="text"><p>本站由 <a target="_blank" rel="noopener" href="https://github.com/duanyll">duanyll</a> 使用 <a target="_blank" rel="noopener" href="https://github.com/xaoxuu/hexo-theme-stellar">Stellar</a> 主题创建。 本博客所有文章除特别声明外，均采用 <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> 许可协议，转载请注明出处。</p>
+</div></footer>
+
+      <div class='float-panel mobile-only blur' style='display:none'>
+  <button type='button' class='sidebar-toggle mobile' onclick='sidebar.toggle()'>
+    <svg class="icon" style="width: 1em; height: 1em;vertical-align: middle;fill: currentColor;overflow: hidden;" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="15301"><path d="M566.407 808.3c26.9-0.1 49.3-20.8 51.6-47.6-1.9-27.7-23.9-49.7-51.6-51.6h-412.6c-28.2-1.4-52.6 19.5-55.5 47.6 2.3 26.8 24.6 47.5 51.6 47.6h416.5v4z m309.3-249.9c26.9-0.1 49.3-20.8 51.6-47.6-2.2-26.8-24.6-47.5-51.6-47.6h-721.9c-27.7-2.8-52.5 17.4-55.3 45.1-0.1 0.8-0.1 1.7-0.2 2.5 0.9 27.2 23.6 48.5 50.7 47.6H875.707z m-103.1-245.9c26.9-0.1 49.3-20.8 51.6-47.6-0.4-28.3-23.2-51.1-51.5-51.6h-618.9c-29.5-1.1-54.3 21.9-55.5 51.4v0.2c1.4 27.8 25.2 49.2 53 47.8 0.8 0 1.7-0.1 2.5-0.2h618.8z" p-id="15302"></path><path d="M566.407 808.3c26.9-0.1 49.3-20.8 51.6-47.6-1.9-27.7-23.9-49.7-51.6-51.6h-412.6c-28.2-1.4-52.6 19.5-55.5 47.6 1.9 27.7 23.9 49.7 51.6 51.6h416.5z m309.3-249.9c26.9-0.1 49.3-20.8 51.6-47.6-2.2-26.8-24.6-47.5-51.6-47.6h-721.9c-27.7-2.8-52.5 17.4-55.3 45.1-0.1 0.8-0.1 1.7-0.2 2.5 0.9 27.2 23.6 48.5 50.7 47.6H875.707z m-103.1-245.9c26.9-0.1 49.3-20.8 51.6-47.6-0.4-28.3-23.2-51.1-51.5-51.6h-618.9c-29.5-1.1-54.3 21.9-55.5 51.4v0.2c1.4 27.8 25.2 49.2 53 47.8 0.8 0 1.7-0.1 2.5-0.2h618.8z" p-id="15303"></path></svg>
+  </button>
+</div>
+
+    </div>
+  </div>
+  <div class='scripts'>
+    <script type="text/javascript">
+  const stellar = {
+    // 懒加载 css https://github.com/filamentgroup/loadCSS
+    loadCSS: (href, before, media, attributes) => {
+      var doc = window.document;
+      var ss = doc.createElement("link");
+      var ref;
+      if (before) {
+        ref = before;
+      } else {
+        var refs = (doc.body || doc.getElementsByTagName("head")[0]).childNodes;
+        ref = refs[refs.length - 1];
+      }
+      var sheets = doc.styleSheets;
+      if (attributes) {
+        for (var attributeName in attributes) {
+          if (attributes.hasOwnProperty(attributeName)) {
+            ss.setAttribute(attributeName, attributes[attributeName]);
+          }
+        }
+      }
+      ss.rel = "stylesheet";
+      ss.href = href;
+      ss.media = "only x";
+      function ready(cb) {
+        if (doc.body) {
+          return cb();
+        }
+        setTimeout(function () {
+          ready(cb);
+        });
+      }
+      ready(function () {
+        ref.parentNode.insertBefore(ss, before ? ref : ref.nextSibling);
+      });
+      var onloadcssdefined = function (cb) {
+        var resolvedHref = ss.href;
+        var i = sheets.length;
+        while (i--) {
+          if (sheets[i].href === resolvedHref) {
+            return cb();
+          }
+        }
+        setTimeout(function () {
+          onloadcssdefined(cb);
+        });
+      };
+      function loadCB() {
+        if (ss.addEventListener) {
+          ss.removeEventListener("load", loadCB);
+        }
+        ss.media = media || "all";
+      }
+      if (ss.addEventListener) {
+        ss.addEventListener("load", loadCB);
+      }
+      ss.onloadcssdefined = onloadcssdefined;
+      onloadcssdefined(loadCB);
+      return ss;
+    },
+
+    // 从 butterfly 和 volantis 获得灵感
+    loadScript: (src, opt) => new Promise((resolve, reject) => {
+      var script = document.createElement('script');
+      if (src.startsWith('/')){
+        // 主题自己的脚本带上版本号，见 scripts/helpers/asset_version.js
+        src = stellar.config.root + src.substring(1) + '?v=' + stellar.assetVersion;
+      }
+      script.src = src;
+      if (opt) {
+        for (let key of Object.keys(opt)) {
+          script[key] = opt[key]
+        }
+      } else {
+        // 默认异步，如果需要同步，第二个参数传入 {} 即可
+        script.async = true
+      }
+      script.onerror = reject
+      script.onload = script.onreadystatechange = function() {
+        const loadState = this.readyState
+        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+        script.onload = script.onreadystatechange = null
+        resolve()
+      }
+      document.head.appendChild(script)
+    }),
+
+    // https://github.com/jerryc127/hexo-theme-butterfly
+    jQuery: (fn) => {
+      if (typeof jQuery === 'undefined') {
+        stellar.loadScript(stellar.plugins.jQuery).then(fn)
+      } else {
+        fn()
+      }
+    }
+  };
+  stellar.version = '1.21.0';
+  stellar.assetVersion = 'c055d91f';
+  stellar.github = 'https://github.com/xaoxuu/hexo-theme-stellar/tree/1.21.0';
+  stellar.config = {
+    date_suffix: {
+      just: '刚刚',
+      min: '分钟前',
+      hour: '小时前',
+      day: '天前',
+      month: '个月前',
+    },
+    root : '/',
+  };
+
+  // required plugins (only load if needs)
+  stellar.plugins = {
+    jQuery: 'https://gcore.jsdelivr.net/npm/jquery@3.6.2/dist/jquery.min.js'
+  };
+
+  if ('local_search') {
+    stellar.search = {};
+    stellar.search.service = 'local_search';
+    if (stellar.search.service == 'local_search') {
+      let service_obj = Object.assign({}, {"field":"all","path":"/search.json","content":true,"sort":"-date"});
+      stellar.search[stellar.search.service] = service_obj;
+    }
+  }
+
+  // stellar js
+  stellar.plugins.stellar = Object.assign({"sites":"/js/plugins/sites.js","friends":"/js/plugins/friends.js","ghinfo":"/js/plugins/ghinfo.js","timeline":"/js/plugins/timeline.js","linkcard":"/js/plugins/linkcard.js","fcircle":"/js/plugins/fcircle.js","weibo":"/js/plugins/weibo.js","memos":"/js/plugins/memos.js"});
+
+  stellar.plugins.marked = Object.assign("https://cdn.bootcdn.net/ajax/libs/marked/4.0.18/marked.min.js");
+  // optional plugins
+  if ('false' == 'true') {
+    stellar.plugins.lazyload = Object.assign({"enable":false,"js":"https://gcore.jsdelivr.net/npm/vanilla-lazyload@17.8.3/dist/lazyload.min.js","transition":"blur"});
+  }
+  if ('' == 'true') {
+    stellar.plugins.scrollreveal = Object.assign({"enable":null,"js":"https://gcore.jsdelivr.net/npm/scrollreveal@4.0.9/dist/scrollreveal.min.js","distance":"8px","duration":500,"interval":100,"scale":1});
+  }
+  if ('true' == 'true') {
+    stellar.plugins.preload = Object.assign({"enable":true,"service":"flying_pages","instant_page":"https://gcore.jsdelivr.net/gh/volantis-x/cdn-volantis@4.1.2/js/instant_page.js","flying_pages":"https://gcore.jsdelivr.net/gh/gijo-varghese/flying-pages@2.1.2/flying-pages.min.js"});
+  }
+  if ('true' == 'true') {
+    stellar.plugins.fancybox = Object.assign({"enable":true,"js":"https://gcore.jsdelivr.net/npm/@fancyapps/ui@4.0/dist/fancybox.umd.js","css":"https://gcore.jsdelivr.net/npm/@fancyapps/ui@4.0/dist/fancybox.css","selector":".md-text.content img:not(.article-footer img)"});
+  }
+  if ('false' == 'true') {
+    stellar.plugins.heti = Object.assign({"enable":false,"css":"https://unpkg.com/heti@0.9.2/umd/heti.min.css","js":"https://unpkg.com/heti@0.9.2/umd/heti-addon.min.js"});
+  }
+  if ('true' == 'true') {
+    stellar.plugins.copycode = Object.assign({"enable":true,"js":"/js/plugins/copycode.js","default_text":"Copy","success_text":"Copied"});
+  }
+  if ('true' == 'true') {
+    stellar.plugins.plot = Object.assign({"enable":true,"js":"/js/plugins/plot.js","plotly":"https://gcore.jsdelivr.net/npm/plotly.js-dist-min@4.1.1/plotly.min.js"});
+  }
+</script>
+
+<!-- required -->
+
+  <script src="/js/main.js?v=c055d91f" async></script>
+
+
+<!-- optional -->
+
+  <script>
+  function loadUtterances() {
+    const els = document.querySelectorAll("#comments #utterances");
+    if (els.length === 0) return;
+    els.forEach((el, i) => {
+      try {
+        el.innerHTML = '';
+      } catch (error) {
+        console.error(error);
+      }
+      var script = document.createElement('script');
+      script.src = 'https://utteranc.es/client.js';
+      script.async = true;
+      for (let key of Object.keys(el.attributes)) {
+        let attr = el.attributes[key];
+        if (['class', 'id'].includes(attr.name) === false) {
+          var name = attr.name;
+          var value = attr.value;
+          if (name == 'theme' && value == 'switch') {
+            value = window.currentTheme == 'dark' ? 'github-dark' : 'github-light';
+          }
+          script.setAttribute(name, value);
+        }
+      }
+      el.appendChild(script);
+    });
+  }
+  window.addEventListener('DOMContentLoaded', (event) => {
+      loadUtterances();
+  });
+</script>
+
+
+
+
+
+  
+<script src="https://buttons.github.io/buttons.js" async></script>
+
+
+
+<!-- inject -->
+
+
+  </div>
+</body>
+</html>
