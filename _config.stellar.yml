@@ -272,7 +272,8 @@ plugins:
     # 可以处理评论区的图片（不支持 iframe 类评论系统）例如：
     # 使用twikoo评论可以写: .tk-content img:not([class*="emo"])
     # 使用waline评论可以写: #waline_container .vcontent img
-    selector: .md-text.content img # 多个选择器用英文逗号隔开
+    # 文章底部的许可、分享区（.article-footer）也在 .md-text.content 里面，那里的图标和二维码不算
+    selector: .md-text.content img:not(.article-footer img) # 多个选择器用英文逗号隔开
 
   # 赫蹏 (Heti) - 专为中文网页内容设计的排版样式增强
   # https://github.com/sivan/heti
