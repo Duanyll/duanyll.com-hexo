@@ -12,6 +12,22 @@ const moment = require("moment");
 const { Command } = require("commander");
 
 const pandocDir = path.join(__dirname, "..", "pandoc");
+const { flatten } = require(path.join(pandocDir, "ipynb2md"));
+
+/**
+ * 读一篇文章的 markdown。notebook 文章先摊平（pandoc/ipynb2md.js）；取出来的图用本地路径引用，
+ * 其中的 plotly 图由 pandoc/filters/plot.lua 导出成 PDF。
+ */
+function readPost(inFile) {
+  const text = fs.readFileSync(inFile, "utf8");
+  if (!inFile.endsWith(".ipynb")) return text;
+  const assetDir = path.join(__dirname, "..", ".cache", "plot");
+  return flatten(text, {
+    assetDir,
+    assetRef: (name) => path.join(assetDir, name),
+    warn: (message) => console.warn(`⚠️  ${message}`),
+  });
+}
 
 /**
  * 把 _config.yml 里给 MathJax 定义的宏翻译成 LaTeX 的 \newcommand，写进 macros.tex
@@ -70,7 +86,7 @@ function retriveDateFromFilename(filename) {
  * 文章标了 nopdf 时返回空字符串。
  */
 function prepareMarkdown(inFile, hexoConfig) {
-  let mdText = fs.readFileSync(inFile, "utf8");
+  let mdText = readPost(inFile);
 
   const frontMatter = mdText.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n/);
   const data = frontMatter ? yaml.load(frontMatter[1]) : {};
@@ -179,7 +195,7 @@ if (require.main === module) {
     .name("pdf-maker")
     .description("Convert Markdown files to PDF using Pandoc and LaTeX")
     .version("1.0.0")
-    .argument("<input>", "Input Markdown file path")
+    .argument("<input>", "Input Markdown (.md) or notebook (.ipynb) file path")
     .argument("[output]", "Output PDF file path (optional)")
     .option(
       "-t, --temp-dir <dir>",
@@ -212,9 +228,9 @@ Dependencies:
         process.exit(1);
       }
 
-      if (!input.endsWith(".md")) {
+      if (!input.endsWith(".md") && !input.endsWith(".ipynb")) {
         console.error(
-          `❌ Error: Input file must be a Markdown file (.md): ${input}`
+          `❌ Error: Input file must be a Markdown file (.md) or a notebook (.ipynb): ${input}`
         );
         process.exit(1);
       }

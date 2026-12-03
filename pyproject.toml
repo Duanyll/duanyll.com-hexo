@@ -1,0 +1,29 @@
+# 文章配图用的 Python 环境，由 uv 管理（uv sync / uv run）。在 VS Code 里打开文章目录下的
+# notebook 时，kernel 选这个环境（仓库根目录的 .venv）。
+# 画图要用新的包就加在 dependencies 里，然后 uv lock。
+[project]
+name = "blogfig"
+version = "0"
+requires-python = ">=3.13"
+dependencies = [
+  "numpy",
+  "pandas",
+  "plotly>=6",
+  # 在 notebook 里运行和显示 plotly 图
+  "ipykernel",
+  "nbformat",
+  # 不开 VS Code 也能运行 notebook：uv run python -m blogfig.run 某篇文章.ipynb
+  "nbclient",
+  # %%tikz 读 notebook 的 front matter
+  "pyyaml",
+  # 把图导出成 PDF，只有 yarn make-pdf 用到；需要本机装有 Chrome
+  "kaleido>=1",
+]
+
+# python/blogfig 是给 notebook 用的小模块（本站的图表样式），uv sync 时以可编辑方式装进环境
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = "python"

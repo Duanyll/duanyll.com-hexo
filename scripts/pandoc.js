@@ -108,7 +108,8 @@ function renderSync(data) {
 render.disableNunjucks = true;
 renderSync.disableNunjucks = true;
 
-for (const ext of ["md", "markdown"]) {
+// .ipynb 到这里时已经被 scripts/notebook.js 摊平成 markdown 了
+for (const ext of ["md", "markdown", "ipynb"]) {
   hexo.extend.renderer.register(ext, "html", renderSync, true);
   hexo.extend.renderer.register(ext, "html", render);
 }

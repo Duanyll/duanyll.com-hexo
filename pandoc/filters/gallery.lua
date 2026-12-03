@@ -40,5 +40,6 @@ function Div(el)
     }
   end
 
-  return pandoc.Div({ pandoc.Plain(images) }, pandoc.Attr(el.identifier, { 'gallery' }))
+  -- 其他的类留着，比如 ::: {.gallery .l-page}
+  return pandoc.Div({ pandoc.Plain(images) }, pandoc.Attr(el.identifier, el.classes))
 end

@@ -84,7 +84,10 @@ pagination_dir: page
 ## include:/exclude: options only apply to the 'source/' folder
 include: []
 exclude: []
+# 文章旁边的同名目录放配图用的脚本和数据（_posts/分类/文章名/），整个目录不交给 Hexo：
+# 里面的 json、yaml、html 否则会被当成文章
 ignore:
+  - "**/source/_posts/*/*/**"
 
 # Extensions
 ## Plugins: https://hexo.io/plugins/

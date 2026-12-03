@@ -31,6 +31,11 @@ jobs:
       # Do not deploy a build that is missing its home page or stylesheet.
       - name: Check build output
         run: test -s public/index.html && test -s public/css/main.css
+      # Notebook posts are built from the outputs saved in the .ipynb; no Python runs here.
+      # A cell that was saved with an error, or with a caption but no figure, leaves a marked
+      # placeholder in the page (pandoc/ipynb2md.js). List the pages that have one and fail.
+      - name: Check notebook posts
+        run: "! grep -rl 'class=\"cell-error\"' public"
       - name: Normalize URLs
         run: yarn normalize-slash
       - name: Deploy

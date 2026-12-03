@@ -1,7 +1,8 @@
--- 站内链接：把指向仓库里其他 markdown 文件的链接改写成发布后的地址。
+-- 站内链接：把指向仓库里其他文章（.md 或 notebook 文章 .ipynb）的链接改写成发布后的地址。
 --
 --   [文字](./2023-7-12-Python-CMake.md#标题)   ->  /2023/7/12/Python-CMake/#标题
 --   [文字](/source/wiki/pve/disk.md)           ->  /wiki/pve/disk/
+--   [文字](./2026-12-3-Distill-Layout.ipynb)   ->  /2026/12/3/Distill-Layout/
 --
 -- 相对路径要知道当前文件在哪，由元数据 source-path 给出（相对 source/ 的路径）。
 -- 给了元数据 site-url 时（出 PDF 用），结果再拼成完整网址。
@@ -40,7 +41,7 @@ local function rewrite(url)
       file = '/' .. year .. '/' .. month:gsub('^0+', '') .. '/' .. day:gsub('^0+', '') .. '/' .. title
     end
   end
-  file = file:gsub('^/source', ''):gsub('%.md$', '/')
+  file = file:gsub('^/source', ''):gsub('%.md$', '/'):gsub('%.ipynb$', '/')
   if anchor ~= '' then file = file .. '#' .. anchor end
   if file:sub(1, 1) == '/' then file = site_url .. file end
   return file

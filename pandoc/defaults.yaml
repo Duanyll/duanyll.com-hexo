@@ -14,6 +14,9 @@ filters:
   - ${.}/filters/card.lua
   - ${.}/filters/callout.lua
   - ${.}/filters/gallery.lua
+  - ${.}/filters/layout.lua
+  - ${.}/filters/plot.lua
+  - ${.}/filters/notebook.lua
   - ${.}/filters/image.lua
   - ${.}/filters/tikz.lua
   - ${.}/filters/code.lua

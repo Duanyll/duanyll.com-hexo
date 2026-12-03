@@ -10,6 +10,10 @@ _multiconfig.yml
 temp/
 pdf/
 
+# notebook 文章的 Python 环境（uv）
+.venv/
+__pycache__/
+
 # https://yarnpkg.com/getting-started/qa#which-files-should-be-gitignored
 .pnp.*
 .yarn/*
