@@ -1,7 +1,7 @@
 ---
 title: About
 date: 2023-02-05T16:32:37.000Z
-menu-id: about
+menu_id: about
 sidebar:
   - ghuser
 ---
