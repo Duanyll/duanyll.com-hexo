@@ -13,85 +13,24 @@ To build this site, you have to
 
 And the static site will be inside the `public` folder. Refer to [.github\workflows\hexo.yml](.github/workflows/hexo.yml) for CI build process.
 
-## Markdown Writing Extensions
+## Writing Posts
 
-Posts are written in [Pandoc Markdown](https://pandoc.org/MANUAL.html#pandocs-markdown) and rendered by Pandoc for both the website and the PDF export. Everything beyond plain Pandoc is implemented as a Lua filter in [pandoc/filters](pandoc/filters); each file starts with a description of the syntax it handles. [pandoc/defaults.yaml](pandoc/defaults.yaml) lists them in order, and [scripts/pandoc.js](scripts/pandoc.js) is the glue that makes Hexo call Pandoc. No Hexo tag plugins (`{% ... %}`) are used.
+Posts are written in [Pandoc Markdown](https://pandoc.org/MANUAL.html#pandocs-markdown) and rendered by Pandoc for both the website and the PDF export. Everything beyond plain Pandoc is implemented as a Lua filter in [pandoc/filters](pandoc/filters); each file starts with a description of the syntax it handles.
 
-### Link Cards
+The syntax is documented in two files that are pages of the site as well. Each of them is the reference and the visual test for what it describes:
 
-A URL in a paragraph of its own becomes a card. The title, description and icon are fetched in the browser. To set the title yourself, write a normal link with the `card` class.
-
-```markdown
-https://github.com/duanyll/duanyll.com-hexo
-
-[A custom title](https://example.com){.card}
-```
-
-### Callouts and Folds
-
-Fenced divs named `note`, `tip`, `warning` or `danger` become callouts. A first paragraph that is entirely bold is the title. `fold` (collapsed) and `fold-open` (expanded) become `<details>`, with the first paragraph as the summary. The two can be combined as `::: {.fold .warning}`. A blank line is required before the opening `:::`, and before the closing `:::` when the body ends with a list or a quote (otherwise Prettier folds the fence into the last item). The build warns about any `:::` that ends up as plain text.
-
-```markdown
-::: warning
-**Optional title**
-
-Body. Lists, code blocks and math all work here.
-:::
-
-::: fold
-Summary line
-
-Body.
-:::
-```
-
-Any other `::: name` or `[text]{.name}` is passed through as a `<div>` or `<span>` with that class, so a new effect only needs CSS.
-
-### Figures and Galleries
-
-An image with alt text, alone in a paragraph, becomes a figure with the alt text as its caption (Markdown and math are allowed in it). An image with empty alt text has no caption. Wrap several images in a `gallery` div to lay them out in a row.
-
-```markdown
-![Caption with $x^2$](https://example.com/a.png){width=60%}
-
-::: gallery
-![](https://example.com/a.png)
-![](https://example.com/b.png)
-:::
-```
-
-### Math Macros
-
-[.vscode/settings.json](.vscode/settings.json) and [_config.yml](_config.yml) contain math macros to make writing math easier. [.vscode/settings.json](.vscode/settings.json) defines macros for KaTeX rendering in the [Markdown All in One](https://marketplace.visualstudio.com/items?itemName=yzhang.markdown-all-in-one) VSCode extension, while [_config.yml](_config.yml) defines macros for MathJax rendering in Hexo. All maths are rendered to SVGs at build time and embedded in the HTML. This wastes bandwidth but actually makes the site faster than rendering math on the client side.
-
-### URL Conversion
-
-Markdown links referring to other markdown files will be converted to correct URLs. To trigger the conversion, the URL should begin with `/` (relative to project root) or `./` (relative to current directory). For example, `[link text](/source/_posts/oi/2018-10-16-Simulate-Anneal.md)` will be converted to `/2018/10/16/Simulate-Anneal/`. This allows to navigate to other posts within Visual Studio Code.
-
-### TikZ Graphics
-
-TikZ pictures are written as raw LaTeX blocks. On the website they are rendered to SVG at build time by [node-tikzjax](https://github.com/prinsss/node-tikzjax) (see [pandoc/tikz2svg.js](pandoc/tikz2svg.js)); in the PDF they are compiled by LaTeX itself. Packages and TikZ libraries go into `header-includes` in the front matter. Chinese labels are supported.
-
-`````
----
-header-includes: |
-  \usetikzlibrary{positioning, arrows.meta}
----
-
-```{=latex}
-\begin{tikzpicture}
-\draw (0,0) -- (1,1);
-\end{tikzpicture}
-```
-`````
+- [source/about/markdown.md](source/about/markdown.md), published at [duanyll.com/about/markdown](https://duanyll.com/about/markdown): link cards, callouts, figures, wide layouts, math, TikZ, links between posts, and how notebook posts are written. Every example on it is rendered from the source shown above it.
+- [source/_posts/tech/2026-12-3-Distill-Layout.ipynb](source/_posts/tech/2026-12-3-Distill-Layout.ipynb), a notebook post that shows the wide layouts with interactive Plotly figures.
 
 ## PDF Export
 
-This site supports exporting posts to PDF files via Pandoc and LaTeX. All above Markdown extensions are supported in the PDF export. To export a post to PDF, run the following command:
+This site supports exporting posts to PDF files via Pandoc and LaTeX. All Markdown extensions are supported in the PDF export. To export a post to PDF, run the following command:
 
 ```bash
 yarn make-pdf source/_posts/your-post.md
 ```
+
+Notebook posts (`.ipynb`) work too. Their Plotly figures are exported as vector graphics, which needs `uv sync` and a local Chrome.
 
 ## Known Issues
 

@@ -9,6 +9,7 @@ from: markdown+autolink_bare_uris
 wrap: none
 
 filters:
+  - ${.}/filters/demo.lua
   - ${.}/filters/lint.lua
   - ${.}/filters/links.lua
   - ${.}/filters/card.lua
