@@ -30,25 +30,35 @@ function readPost(inFile) {
 }
 
 /**
- * 把 _config.yml 里给 MathJax 定义的宏翻译成 LaTeX 的 \newcommand，写进 macros.tex
+ * 把 _config.yml 里给 MathJax 定义的宏翻译成 LaTeX，写进 macros.tex。
+ *
+ * 这些宏只在公式里生效，和网页上一样。不能全局 \renewcommand：有的宏和 TeX 自己的命令重名，
+ * 比如 \empty 被改掉以后，靠它判断"是否为空"的宏包就会报错（删除线就是这样坏的）。
+ *
+ * 以 R: "\\mathbb{R}" 为例，生成：
+ *   \newcommand{\mathmacroR}{\mathbb{R}}   定义存在一个不会重名的名字下
+ *   \let\R\mathmacroR                       每次进入数学模式时执行（\everymath、\everydisplay）
+ *   \providecommand{\R}{\mathmacroR}       公式外的定义，不覆盖已有命令。
+ *                                           标题里的公式写进目录时会在公式外展开，没有定义就报错
  */
 function makeMacros(outDir, hexoConfig) {
-  const mathMacros = _.map(
-    hexoConfig.mathjax?.extension_options?.macros,
-    (def, name) => {
-      const body = _.isArray(def)
-        ? `{\\${name}}[${def[1]}]{${def[0]}}`
-        : `{\\${name}}{${def}}`;
-      return `\\providecommand{\\${name}}{}\\renewcommand${body}`;
-    }
-  ).join("\n");
-  const extraMacros = [
+  const macros = hexoConfig.mathjax?.extension_options?.macros;
+  const define = _.map(macros, (def, name) => {
+    const body = _.isArray(def) ? `[${def[1]}]{${def[0]}}` : `{${def}}`;
+    return `\\newcommand{\\mathmacro${name}}${body}\\providecommand{\\${name}}{\\mathmacro${name}}`;
+  });
+  const use = _.map(macros, (def, name) => `\\let\\${name}\\mathmacro${name}`);
+  const lines = [
+    ...define,
+    `\\newcommand{\\usemathmacros}{${use.join("")}}`,
+    `\\everymath\\expandafter{\\the\\everymath\\usemathmacros}`,
+    `\\everydisplay\\expandafter{\\the\\everydisplay\\usemathmacros}`,
     // Pandoc generate `\[` and `\]` for math block, but we want numbered equations
     `\\renewcommand{\\[}{\\begin{equation}}`,
     `\\renewcommand{\\]}{\\end{equation}}`,
-  ].join("\n");
+  ];
   const file = path.join(outDir, "macros.tex");
-  fs.writeFileSync(file, [mathMacros, extraMacros].join("\n"));
+  fs.writeFileSync(file, lines.join("\n"));
   return file;
 }
 

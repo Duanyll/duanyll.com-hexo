@@ -7,6 +7,13 @@
 \tcbuselibrary{breakable}
 \usepackage{caption} % 盒子里的图用 \captionof 加图注
 
+% 删除线、下划线、高亮：pandoc 输出的是 soul 宏包的 \st \ul \hl，而 soul 遇到中文会报错
+% （Reconstruction failed），换成 xeCJK 自带的实现
+\usepackage{xeCJKfntef}
+\DeclareRobustCommand{\st}[1]{\sout{#1}}
+\DeclareRobustCommand{\ul}[1]{\uline{#1}}
+\DeclareRobustCommand{\hl}[1]{\CJKunderanyline{0pt}{\textcolor{yellow}{\rule[-.5ex]{2pt}{2.5ex}}}{#1}}
+
 % 提示框和折叠，对应 pandoc/filters/callout.lua 输出的 callout-类型
 \tcbset{
   callout/.style={
