@@ -11,12 +11,17 @@
 背景透明、文字和网格的颜色跟着页面走，深色模式下把色板里的颜色逐个换成深色的。
 所以需要自己指定颜色时，用下面色板里的颜色，深色模式才会跟着变。
 
+多格的图在窄屏上会挤成一团。blogfig.responsive 把同一张图按几种版式（比如 1×6、2×3、下拉菜单切换）
+各画一遍，网页按容器的宽度挑一种；blogfig.tabs 把多列的图改成一次看一列、用下拉菜单切换。见 responsive.py。
+
 setup() 还会注册 %%tikz，在 notebook 里预览 TikZ 图，见 tikz.py。
 notebook 文章怎么写，见 pandoc/ipynb2md.js 开头。
 """
 
 import plotly.graph_objects as go
 import plotly.io as pio
+
+from .responsive import responsive, tabs
 
 # 本站的浅色色板。深色的那一套在主题的 js/plugins/plot.js 里，两边按位置一一对应，个数要一致。
 #   COLORWAY    区分类别，按顺序取

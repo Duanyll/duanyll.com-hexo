@@ -16,7 +16,8 @@
 //   #| caption: 三次训练的验证损失。      图注，可以写行内的 markdown
 //   #|   写不下就缩进两格接着写。
 //   #| layout: l-page                     版式类，见 pandoc/filters/layout.lua
-//   #| height: 360                        图的高度（像素），只对 plotly 图有效；不写就用图自己的 layout.height
+//   #| height: 360                        图的高度（像素），只对 plotly 图有效；不写就用图自己的 layout.height。
+//                                       随宽度换版式的图（blogfig.responsive）不要写，每种版式用自己的 layout.height
 //   #| code: show                         代码怎么办：fold 折叠（有输出时默认）、show 直接显示、hide 不显示
 //
 // 输出的种类：
