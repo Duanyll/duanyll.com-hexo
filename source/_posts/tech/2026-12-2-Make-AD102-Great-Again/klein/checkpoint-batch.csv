@@ -1,0 +1,11 @@
+batch,strategy,row_s_extrap,peak_alloc_extrap,peak_reserved_extrap,row_s_meas,peak_alloc_meas,peak_reserved_meas
+1,逐 block checkpoint,1.534,10.3,11.3,1.529,10.3,12.1
+1,保留 attention 输出,1.368,11.2,11.9,1.375,11.4,12.3
+1,Inductor 显存预算 0.3,1.443,11.5,11.6,1.441,11.5,12.2
+1,不重算,1.198,30.8,31.7,,,
+2,逐 block checkpoint,1.512,13.0,15.6,1.521,13.2,15.5
+2,保留 attention 输出,1.366,15.3,17.1,1.372,15.5,18.0
+2,Inductor 显存预算 0.3,1.431,15.3,16.3,1.439,15.5,17.2
+4,逐 block checkpoint,1.514,18.9,24.9,1.518,19.1,22.7
+4,保留 attention 输出,1.375,23.5,28.8,,,
+4,Inductor 显存预算 0.3,1.439,23.6,27.2,,,

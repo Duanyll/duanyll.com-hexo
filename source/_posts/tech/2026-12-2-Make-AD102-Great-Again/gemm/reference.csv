@@ -1,0 +1,29 @@
+card,precision,kind,kernel,pl,tflops,lo,hi,source
+RTX 4090,BF16→FP32,spec,,450,165.2,,,NVIDIA Ada 架构白皮书 v2.02 表 2
+RTX 4090,FP16→FP32,spec,,450,165.2,,,NVIDIA Ada 架构白皮书 v2.02 表 2
+RTX 4090,TF32,spec,,450,82.6,,,NVIDIA Ada 架构白皮书 v2.02 表 2
+RTX 4090,FP8→FP32,spec,,450,330.3,,,NVIDIA Ada 架构白皮书 v2.02 表 2
+RTX 4090,FP16→FP16,spec,,450,330.3,,,NVIDIA Ada 架构白皮书 v2.02 表 2
+RTX 4090,INT8,spec,,450,660.6,,,NVIDIA Ada 架构白皮书 v2.02 表 2
+RTX 6000 Ada,BF16→FP32,spec,,300,364.2,,,RTX 6000 Ada 数据手册（142 SM × 2505 MHz boost）
+RTX 6000 Ada,FP16→FP32,spec,,300,364.2,,,RTX 6000 Ada 数据手册（142 SM × 2505 MHz boost）
+RTX 6000 Ada,TF32,spec,,300,182.1,,,RTX 6000 Ada 数据手册（142 SM × 2505 MHz boost）
+RTX 6000 Ada,FP8→FP32,spec,,300,728.5,,,RTX 6000 Ada 数据手册（142 SM × 2505 MHz boost）
+RTX 6000 Ada,FP16→FP16,spec,,300,364.2,,,RTX 6000 Ada 数据手册（142 SM × 2505 MHz boost）
+RTX 5090,BF16→FP32,spec,,575,209.5,,,NVIDIA RTX Blackwell 架构白皮书 表 3
+RTX 5090,FP16→FP32,spec,,575,209.5,,,NVIDIA RTX Blackwell 架构白皮书 表 3
+RTX 5090,TF32,spec,,575,104.8,,,NVIDIA RTX Blackwell 架构白皮书 表 3
+RTX 5090,FP8→FP32,spec,,575,419.0,,,NVIDIA RTX Blackwell 架构白皮书 表 3
+RTX 5090,FP16→FP16,spec,,575,419.0,,,NVIDIA RTX Blackwell 架构白皮书 表 3
+RTX 5090,INT8,spec,,575,838.0,,,NVIDIA RTX Blackwell 架构白皮书 表 3
+RTX 6000 Ada,BF16→FP32,measured,default,300,104.5,104.1,104.9,geforce-half-rate：cublasGemmEx 默认算法，8192³
+RTX 6000 Ada,FP16→FP32,measured,default,300,98.7,97.4,100.0,geforce-half-rate：cublasGemmEx 默认算法，8192³
+RTX 6000 Ada,TF32,measured,default,300,65.9,65.4,66.4,geforce-half-rate：cublasGemmEx 默认算法，8192³
+RTX 6000 Ada,FP16→FP16,measured,default,300,121.2,118.4,123.9,geforce-half-rate：cublasGemmEx 默认算法，8192³
+RTX 6000 Ada,INT8,measured,default,300,314.3,309.9,318.7,geforce-half-rate：cublasGemmEx 默认算法，8192³
+RTX 5090,BF16→FP32,measured,default,575,224.2,224.2,224.2,geforce-half-rate：cublasGemmEx 默认算法，8192³
+RTX 5090,FP16→FP32,measured,default,575,212.6,212.6,212.6,geforce-half-rate：cublasGemmEx 默认算法，8192³
+RTX 5090,TF32,measured,default,575,112.4,112.4,112.4,geforce-half-rate：cublasGemmEx 默认算法，8192³
+RTX 5090,FP16→FP16,measured,default,575,307.2,307.2,307.2,geforce-half-rate：cublasGemmEx 默认算法，8192³
+RTX 5090,INT8,measured,default,575,601.6,601.6,601.6,geforce-half-rate：cublasGemmEx 默认算法，8192³
+RTX 5090,BF16→FP32,measured,best,575,236.5,234.0,239.0,QuACK GemmSm120，8192×8192

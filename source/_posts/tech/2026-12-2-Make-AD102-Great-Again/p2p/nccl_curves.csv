@@ -1,0 +1,169 @@
+platform,collective,mode,tool,driver,nccl,bytes,time_us,algbw,busbw
+单路 EPYC 7302 · 4× 48G,all-reduce,P2P（动态映射）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,8,23.62,0.0,0.0
+单路 EPYC 7302 · 4× 48G,all-reduce,P2P（动态映射）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,16,23.32,0.0,0.0
+单路 EPYC 7302 · 4× 48G,all-reduce,P2P（动态映射）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,32,23.35,0.0,0.0
+单路 EPYC 7302 · 4× 48G,all-reduce,P2P（动态映射）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,64,23.31,0.0,0.0
+单路 EPYC 7302 · 4× 48G,all-reduce,P2P（动态映射）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,128,24.45,0.01,0.01
+单路 EPYC 7302 · 4× 48G,all-reduce,P2P（动态映射）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,256,24.66,0.01,0.02
+单路 EPYC 7302 · 4× 48G,all-reduce,P2P（动态映射）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,512,24.8,0.02,0.03
+单路 EPYC 7302 · 4× 48G,all-reduce,P2P（动态映射）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,1024,24.46,0.04,0.06
+单路 EPYC 7302 · 4× 48G,all-reduce,P2P（动态映射）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,2048,24.51,0.08,0.13
+单路 EPYC 7302 · 4× 48G,all-reduce,P2P（动态映射）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,4096,24.54,0.17,0.25
+单路 EPYC 7302 · 4× 48G,all-reduce,P2P（动态映射）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,8192,26.09,0.31,0.47
+单路 EPYC 7302 · 4× 48G,all-reduce,P2P（动态映射）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,16384,25.42,0.64,0.97
+单路 EPYC 7302 · 4× 48G,all-reduce,P2P（动态映射）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,32768,25.49,1.29,1.93
+单路 EPYC 7302 · 4× 48G,all-reduce,P2P（动态映射）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,65536,34.35,1.91,2.86
+单路 EPYC 7302 · 4× 48G,all-reduce,P2P（动态映射）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,131072,47.83,2.74,4.11
+单路 EPYC 7302 · 4× 48G,all-reduce,P2P（动态映射）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,262144,72.25,3.63,5.44
+单路 EPYC 7302 · 4× 48G,all-reduce,P2P（动态映射）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,524288,101.92,5.14,7.72
+单路 EPYC 7302 · 4× 48G,all-reduce,P2P（动态映射）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,1048576,133.04,7.88,11.82
+单路 EPYC 7302 · 4× 48G,all-reduce,P2P（动态映射）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,2097152,218.16,9.61,14.42
+单路 EPYC 7302 · 4× 48G,all-reduce,P2P（动态映射）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,4194304,318.35,13.18,19.76
+单路 EPYC 7302 · 4× 48G,all-reduce,P2P（动态映射）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,8388608,581.57,14.42,21.64
+单路 EPYC 7302 · 4× 48G,all-reduce,P2P（动态映射）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,16777216,1068.34,15.7,23.56
+单路 EPYC 7302 · 4× 48G,all-reduce,P2P（动态映射）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,33554432,2070.43,16.21,24.31
+单路 EPYC 7302 · 4× 48G,all-reduce,P2P（动态映射）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,67108864,4100.73,16.37,24.55
+单路 EPYC 7302 · 4× 48G,all-reduce,P2P（动态映射）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,134217728,8191.75,16.38,24.58
+单路 EPYC 7302 · 4× 48G,all-reduce,P2P（动态映射）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,268435456,16343.9,16.42,24.64
+单路 EPYC 7302 · 4× 48G,all-reduce,P2P（动态映射）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,536870912,32511.6,16.51,24.77
+单路 EPYC 7302 · 4× 48G,all-reduce,P2P（动态映射）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,1073741824,64907.2,16.54,24.81
+单路 EPYC 7302 · 4× 48G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,8,24.75,0.0,0.0
+单路 EPYC 7302 · 4× 48G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,16,24.41,0.0,0.0
+单路 EPYC 7302 · 4× 48G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,32,24.54,0.0,0.0
+单路 EPYC 7302 · 4× 48G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,64,24.83,0.0,0.0
+单路 EPYC 7302 · 4× 48G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,128,24.88,0.01,0.01
+单路 EPYC 7302 · 4× 48G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,256,24.41,0.01,0.02
+单路 EPYC 7302 · 4× 48G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,512,24.6,0.02,0.03
+单路 EPYC 7302 · 4× 48G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,1024,24.97,0.04,0.06
+单路 EPYC 7302 · 4× 48G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,2048,25.02,0.08,0.12
+单路 EPYC 7302 · 4× 48G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,4096,25.3,0.16,0.24
+单路 EPYC 7302 · 4× 48G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,8192,25.25,0.32,0.49
+单路 EPYC 7302 · 4× 48G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,16384,25.32,0.65,0.97
+单路 EPYC 7302 · 4× 48G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,32768,34.07,0.96,1.44
+单路 EPYC 7302 · 4× 48G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,65536,61.96,1.06,1.59
+单路 EPYC 7302 · 4× 48G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,131072,118.41,1.11,1.66
+单路 EPYC 7302 · 4× 48G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,262144,238.25,1.1,1.65
+单路 EPYC 7302 · 4× 48G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,524288,349.2,1.5,2.25
+单路 EPYC 7302 · 4× 48G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,1048576,518.1,2.02,3.04
+单路 EPYC 7302 · 4× 48G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,2097152,1232.6,1.7,2.55
+单路 EPYC 7302 · 4× 48G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,4194304,2355.01,1.78,2.67
+单路 EPYC 7302 · 4× 48G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,8388608,4580.63,1.83,2.75
+单路 EPYC 7302 · 4× 48G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,16777216,9360.71,1.79,2.69
+单路 EPYC 7302 · 4× 48G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,33554432,18746.5,1.79,2.68
+单路 EPYC 7302 · 4× 48G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,67108864,37550.0,1.79,2.68
+单路 EPYC 7302 · 4× 48G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,134217728,74430.5,1.8,2.7
+单路 EPYC 7302 · 4× 48G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,268435456,149013.0,1.8,2.7
+单路 EPYC 7302 · 4× 48G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,536870912,302305.0,1.78,2.66
+单路 EPYC 7302 · 4× 48G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,1073741824,626851.0,1.71,2.57
+单路 EPYC 7302 · 4× 24G,all-reduce,P2P（static 全映射）,nccl-tests 2.17.6,590.48.01 + P2P mod,2.25.1,8,23.66,0.0,0.0
+单路 EPYC 7302 · 4× 24G,all-reduce,P2P（static 全映射）,nccl-tests 2.17.6,590.48.01 + P2P mod,2.25.1,16,23.03,0.0,0.0
+单路 EPYC 7302 · 4× 24G,all-reduce,P2P（static 全映射）,nccl-tests 2.17.6,590.48.01 + P2P mod,2.25.1,32,23.35,0.0,0.0
+单路 EPYC 7302 · 4× 24G,all-reduce,P2P（static 全映射）,nccl-tests 2.17.6,590.48.01 + P2P mod,2.25.1,64,23.15,0.0,0.0
+单路 EPYC 7302 · 4× 24G,all-reduce,P2P（static 全映射）,nccl-tests 2.17.6,590.48.01 + P2P mod,2.25.1,128,23.23,0.01,0.01
+单路 EPYC 7302 · 4× 24G,all-reduce,P2P（static 全映射）,nccl-tests 2.17.6,590.48.01 + P2P mod,2.25.1,256,23.34,0.01,0.02
+单路 EPYC 7302 · 4× 24G,all-reduce,P2P（static 全映射）,nccl-tests 2.17.6,590.48.01 + P2P mod,2.25.1,512,23.57,0.02,0.03
+单路 EPYC 7302 · 4× 24G,all-reduce,P2P（static 全映射）,nccl-tests 2.17.6,590.48.01 + P2P mod,2.25.1,1024,23.71,0.04,0.06
+单路 EPYC 7302 · 4× 24G,all-reduce,P2P（static 全映射）,nccl-tests 2.17.6,590.48.01 + P2P mod,2.25.1,2048,23.35,0.09,0.13
+单路 EPYC 7302 · 4× 24G,all-reduce,P2P（static 全映射）,nccl-tests 2.17.6,590.48.01 + P2P mod,2.25.1,4096,23.27,0.18,0.26
+单路 EPYC 7302 · 4× 24G,all-reduce,P2P（static 全映射）,nccl-tests 2.17.6,590.48.01 + P2P mod,2.25.1,8192,23.3,0.35,0.53
+单路 EPYC 7302 · 4× 24G,all-reduce,P2P（static 全映射）,nccl-tests 2.17.6,590.48.01 + P2P mod,2.25.1,16384,23.61,0.69,1.04
+单路 EPYC 7302 · 4× 24G,all-reduce,P2P（static 全映射）,nccl-tests 2.17.6,590.48.01 + P2P mod,2.25.1,32768,24.38,1.34,2.02
+单路 EPYC 7302 · 4× 24G,all-reduce,P2P（static 全映射）,nccl-tests 2.17.6,590.48.01 + P2P mod,2.25.1,65536,33.31,1.97,2.95
+单路 EPYC 7302 · 4× 24G,all-reduce,P2P（static 全映射）,nccl-tests 2.17.6,590.48.01 + P2P mod,2.25.1,131072,48.54,2.7,4.05
+单路 EPYC 7302 · 4× 24G,all-reduce,P2P（static 全映射）,nccl-tests 2.17.6,590.48.01 + P2P mod,2.25.1,262144,73.63,3.56,5.34
+单路 EPYC 7302 · 4× 24G,all-reduce,P2P（static 全映射）,nccl-tests 2.17.6,590.48.01 + P2P mod,2.25.1,524288,92.04,5.7,8.54
+单路 EPYC 7302 · 4× 24G,all-reduce,P2P（static 全映射）,nccl-tests 2.17.6,590.48.01 + P2P mod,2.25.1,1048576,128.02,8.19,12.29
+单路 EPYC 7302 · 4× 24G,all-reduce,P2P（static 全映射）,nccl-tests 2.17.6,590.48.01 + P2P mod,2.25.1,2097152,195.21,10.74,16.11
+单路 EPYC 7302 · 4× 24G,all-reduce,P2P（static 全映射）,nccl-tests 2.17.6,590.48.01 + P2P mod,2.25.1,4194304,322.38,13.01,19.52
+单路 EPYC 7302 · 4× 24G,all-reduce,P2P（static 全映射）,nccl-tests 2.17.6,590.48.01 + P2P mod,2.25.1,8388608,563.04,14.9,22.35
+单路 EPYC 7302 · 4× 24G,all-reduce,P2P（static 全映射）,nccl-tests 2.17.6,590.48.01 + P2P mod,2.25.1,16777216,1040.79,16.12,24.18
+单路 EPYC 7302 · 4× 24G,all-reduce,P2P（static 全映射）,nccl-tests 2.17.6,590.48.01 + P2P mod,2.25.1,33554432,2038.38,16.46,24.69
+单路 EPYC 7302 · 4× 24G,all-reduce,P2P（static 全映射）,nccl-tests 2.17.6,590.48.01 + P2P mod,2.25.1,67108864,4055.98,16.55,24.82
+单路 EPYC 7302 · 4× 24G,all-reduce,P2P（static 全映射）,nccl-tests 2.17.6,590.48.01 + P2P mod,2.25.1,134217728,8080.03,16.61,24.92
+单路 EPYC 7302 · 4× 24G,all-reduce,P2P（static 全映射）,nccl-tests 2.17.6,590.48.01 + P2P mod,2.25.1,268435456,16128.4,16.64,24.97
+单路 EPYC 7302 · 4× 24G,all-reduce,P2P（static 全映射）,nccl-tests 2.17.6,590.48.01 + P2P mod,2.25.1,536870912,32199.2,16.67,25.01
+单路 EPYC 7302 · 4× 24G,all-reduce,P2P（static 全映射）,nccl-tests 2.17.6,590.48.01 + P2P mod,2.25.1,1073741824,64215.7,16.72,25.08
+单路 EPYC 7302 · 4× 24G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,590.48.01 + P2P mod,2.25.1,8,22.7,0.0,0.0
+单路 EPYC 7302 · 4× 24G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,590.48.01 + P2P mod,2.25.1,16,23.02,0.0,0.0
+单路 EPYC 7302 · 4× 24G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,590.48.01 + P2P mod,2.25.1,32,23.18,0.0,0.0
+单路 EPYC 7302 · 4× 24G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,590.48.01 + P2P mod,2.25.1,64,24.05,0.0,0.0
+单路 EPYC 7302 · 4× 24G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,590.48.01 + P2P mod,2.25.1,128,24.36,0.01,0.01
+单路 EPYC 7302 · 4× 24G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,590.48.01 + P2P mod,2.25.1,256,24.33,0.01,0.02
+单路 EPYC 7302 · 4× 24G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,590.48.01 + P2P mod,2.25.1,512,24.02,0.02,0.03
+单路 EPYC 7302 · 4× 24G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,590.48.01 + P2P mod,2.25.1,1024,24.08,0.04,0.06
+单路 EPYC 7302 · 4× 24G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,590.48.01 + P2P mod,2.25.1,2048,24.15,0.08,0.13
+单路 EPYC 7302 · 4× 24G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,590.48.01 + P2P mod,2.25.1,4096,24.07,0.17,0.26
+单路 EPYC 7302 · 4× 24G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,590.48.01 + P2P mod,2.25.1,8192,24.08,0.34,0.51
+单路 EPYC 7302 · 4× 24G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,590.48.01 + P2P mod,2.25.1,16384,24.31,0.67,1.01
+单路 EPYC 7302 · 4× 24G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,590.48.01 + P2P mod,2.25.1,32768,28.72,1.14,1.71
+单路 EPYC 7302 · 4× 24G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,590.48.01 + P2P mod,2.25.1,65536,54.39,1.2,1.81
+单路 EPYC 7302 · 4× 24G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,590.48.01 + P2P mod,2.25.1,131072,97.17,1.35,2.02
+单路 EPYC 7302 · 4× 24G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,590.48.01 + P2P mod,2.25.1,262144,185.04,1.42,2.12
+单路 EPYC 7302 · 4× 24G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,590.48.01 + P2P mod,2.25.1,524288,209.32,2.5,3.76
+单路 EPYC 7302 · 4× 24G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,590.48.01 + P2P mod,2.25.1,1048576,366.77,2.86,4.29
+单路 EPYC 7302 · 4× 24G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,590.48.01 + P2P mod,2.25.1,2097152,729.38,2.88,4.31
+单路 EPYC 7302 · 4× 24G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,590.48.01 + P2P mod,2.25.1,4194304,1425.04,2.94,4.41
+单路 EPYC 7302 · 4× 24G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,590.48.01 + P2P mod,2.25.1,8388608,2848.47,2.94,4.42
+单路 EPYC 7302 · 4× 24G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,590.48.01 + P2P mod,2.25.1,16777216,5550.27,3.02,4.53
+单路 EPYC 7302 · 4× 24G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,590.48.01 + P2P mod,2.25.1,33554432,10824.9,3.1,4.65
+单路 EPYC 7302 · 4× 24G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,590.48.01 + P2P mod,2.25.1,67108864,21629.3,3.1,4.65
+单路 EPYC 7302 · 4× 24G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,590.48.01 + P2P mod,2.25.1,134217728,43282.7,3.1,4.65
+单路 EPYC 7302 · 4× 24G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,590.48.01 + P2P mod,2.25.1,268435456,86836.8,3.09,4.64
+单路 EPYC 7302 · 4× 24G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,590.48.01 + P2P mod,2.25.1,536870912,174372.0,3.08,4.62
+单路 EPYC 7302 · 4× 24G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,590.48.01 + P2P mod,2.25.1,1073741824,351469.0,3.06,4.58
+双路 Xeon Silver 4416+ · 8× 48G,all-reduce,P2P（动态映射）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,8,34.83,0.0,0.0
+双路 Xeon Silver 4416+ · 8× 48G,all-reduce,P2P（动态映射）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,16,34.23,0.0,0.0
+双路 Xeon Silver 4416+ · 8× 48G,all-reduce,P2P（动态映射）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,32,34.04,0.0,0.0
+双路 Xeon Silver 4416+ · 8× 48G,all-reduce,P2P（动态映射）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,64,33.84,0.0,0.0
+双路 Xeon Silver 4416+ · 8× 48G,all-reduce,P2P（动态映射）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,128,34.89,0.0,0.01
+双路 Xeon Silver 4416+ · 8× 48G,all-reduce,P2P（动态映射）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,256,33.9,0.01,0.01
+双路 Xeon Silver 4416+ · 8× 48G,all-reduce,P2P（动态映射）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,512,34.18,0.01,0.03
+双路 Xeon Silver 4416+ · 8× 48G,all-reduce,P2P（动态映射）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,1024,35.16,0.03,0.05
+双路 Xeon Silver 4416+ · 8× 48G,all-reduce,P2P（动态映射）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,2048,33.97,0.06,0.11
+双路 Xeon Silver 4416+ · 8× 48G,all-reduce,P2P（动态映射）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,4096,34.9,0.12,0.21
+双路 Xeon Silver 4416+ · 8× 48G,all-reduce,P2P（动态映射）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,8192,34.13,0.24,0.42
+双路 Xeon Silver 4416+ · 8× 48G,all-reduce,P2P（动态映射）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,16384,34.42,0.48,0.83
+双路 Xeon Silver 4416+ · 8× 48G,all-reduce,P2P（动态映射）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,32768,34.94,0.94,1.64
+双路 Xeon Silver 4416+ · 8× 48G,all-reduce,P2P（动态映射）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,65536,35.03,1.87,3.27
+双路 Xeon Silver 4416+ · 8× 48G,all-reduce,P2P（动态映射）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,131072,36.86,3.56,6.22
+双路 Xeon Silver 4416+ · 8× 48G,all-reduce,P2P（动态映射）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,262144,55.72,4.7,8.23
+双路 Xeon Silver 4416+ · 8× 48G,all-reduce,P2P（动态映射）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,524288,100.98,5.19,9.09
+双路 Xeon Silver 4416+ · 8× 48G,all-reduce,P2P（动态映射）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,1048576,126.65,8.28,14.49
+双路 Xeon Silver 4416+ · 8× 48G,all-reduce,P2P（动态映射）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,2097152,229.35,9.14,16.0
+双路 Xeon Silver 4416+ · 8× 48G,all-reduce,P2P（动态映射）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,4194304,413.19,10.15,17.76
+双路 Xeon Silver 4416+ · 8× 48G,all-reduce,P2P（动态映射）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,8388608,745.45,11.25,19.69
+双路 Xeon Silver 4416+ · 8× 48G,all-reduce,P2P（动态映射）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,16777216,1461.4,11.48,20.09
+双路 Xeon Silver 4416+ · 8× 48G,all-reduce,P2P（动态映射）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,33554432,2905.39,11.55,20.21
+双路 Xeon Silver 4416+ · 8× 48G,all-reduce,P2P（动态映射）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,67108864,5795.43,11.58,20.26
+双路 Xeon Silver 4416+ · 8× 48G,all-reduce,P2P（动态映射）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,134217728,11570.2,11.6,20.3
+双路 Xeon Silver 4416+ · 8× 48G,all-reduce,P2P（动态映射）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,268435456,23061.5,11.64,20.37
+双路 Xeon Silver 4416+ · 8× 48G,all-reduce,P2P（动态映射）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,536870912,46040.0,11.66,20.41
+双路 Xeon Silver 4416+ · 8× 48G,all-reduce,P2P（动态映射）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,1073741824,91927.1,11.68,20.44
+双路 Xeon Silver 4416+ · 8× 48G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,8,35.27,0.0,0.0
+双路 Xeon Silver 4416+ · 8× 48G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,16,35.07,0.0,0.0
+双路 Xeon Silver 4416+ · 8× 48G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,32,34.41,0.0,0.0
+双路 Xeon Silver 4416+ · 8× 48G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,64,34.28,0.0,0.0
+双路 Xeon Silver 4416+ · 8× 48G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,128,35.41,0.0,0.01
+双路 Xeon Silver 4416+ · 8× 48G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,256,34.87,0.01,0.01
+双路 Xeon Silver 4416+ · 8× 48G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,512,35.1,0.01,0.03
+双路 Xeon Silver 4416+ · 8× 48G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,1024,35.02,0.03,0.05
+双路 Xeon Silver 4416+ · 8× 48G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,2048,34.81,0.06,0.1
+双路 Xeon Silver 4416+ · 8× 48G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,4096,35.27,0.12,0.2
+双路 Xeon Silver 4416+ · 8× 48G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,8192,34.9,0.23,0.41
+双路 Xeon Silver 4416+ · 8× 48G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,16384,35.17,0.47,0.82
+双路 Xeon Silver 4416+ · 8× 48G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,32768,35.25,0.93,1.63
+双路 Xeon Silver 4416+ · 8× 48G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,65536,35.54,1.84,3.23
+双路 Xeon Silver 4416+ · 8× 48G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,131072,84.21,1.56,2.72
+双路 Xeon Silver 4416+ · 8× 48G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,262144,73.78,3.55,6.22
+双路 Xeon Silver 4416+ · 8× 48G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,524288,211.97,2.47,4.33
+双路 Xeon Silver 4416+ · 8× 48G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,1048576,182.18,5.76,10.07
+双路 Xeon Silver 4416+ · 8× 48G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,2097152,289.03,7.26,12.7
+双路 Xeon Silver 4416+ · 8× 48G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,4194304,481.52,8.71,15.24
+双路 Xeon Silver 4416+ · 8× 48G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,8388608,992.42,8.45,14.79
+双路 Xeon Silver 4416+ · 8× 48G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,16777216,2578.64,6.51,11.39
+双路 Xeon Silver 4416+ · 8× 48G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,33554432,6164.53,5.44,9.53
+双路 Xeon Silver 4416+ · 8× 48G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,67108864,12255.2,5.48,9.58
+双路 Xeon Silver 4416+ · 8× 48G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,134217728,24334.9,5.52,9.65
+双路 Xeon Silver 4416+ · 8× 48G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,268435456,48027.6,5.59,9.78
+双路 Xeon Silver 4416+ · 8× 48G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,536870912,95253.6,5.64,9.86
+双路 Xeon Silver 4416+ · 8× 48G,all-reduce,NCCL 默认（退回 SHM）,nccl-tests 2.17.6,595.71.05 + P2P mod,2.27.3,1073741824,189936.0,5.65,9.89

@@ -1,0 +1,237 @@
+case,pass,kernel,state,tflops,sm_mhz,power_w,flop_clk_sm
+llm-2k,fwd,FlashAttention 2,原厂,153.8,2668,446.3,450
+llm-2k,fwd,FlashAttention 2,解锁,204.1,2041,442.0,782
+llm-2k,fwd,FlashInfer,原厂,148.6,2790,438.0,416
+llm-2k,fwd,FlashInfer,解锁,221.7,2289,444.5,757
+llm-2k,fwd,SDPA 默认（flash）,原厂,151.2,2660,446.9,444
+llm-2k,fwd,SDPA 默认（flash）,解锁,200.5,2054,448.1,763
+llm-2k,fwd,SDPA cuDNN,原厂,143.8,2790,442.0,403
+llm-2k,fwd,SDPA cuDNN,解锁,210.9,2349,450.2,701
+llm-2k,fwd,FA4（sm80 路径）,原厂,135.5,2790,426.5,380
+llm-2k,fwd,FA4（sm80 路径）,解锁,195.4,2404,446.6,635
+llm-2k,fwd,Triton bf16,原厂,143.8,2754,443.3,408
+llm-2k,fwd,Triton bf16,解锁,209.2,2417,449.8,676
+llm-2k,fwd,Triton fp16 累加,原厂,213.2,2434,452.4,684
+llm-2k,fwd,Triton fp16 累加,解锁,210.6,2410,455.6,683
+llm-2k,fwd,SageAttention 1 *,原厂,149.1,2790,423.1,418
+llm-2k,fwd,SageAttention 1 *,解锁,148.4,2760,426.4,420
+llm-2k,fwd,Triton int8 QK + fp16 累加 PV *,原厂,267.8,2539,454.7,824
+llm-2k,fwd,Triton int8 QK + fp16 累加 PV *,解锁,267.1,2527,444.8,826
+llm-2k,fwd,Triton fp8 QK + fp8 PV *,原厂,268.6,2668,454.0,787
+llm-2k,fwd,Triton fp8 QK + fp8 PV *,解锁,353.5,2244,449.0,1231
+llm-2k,fwd,Triton int8 QK + fp8 PV *,原厂,325.3,2513,444.6,1011
+llm-2k,fwd,Triton int8 QK + fp8 PV *,解锁,361.2,2265,446.0,1246
+llm-2k,bwd,FlashAttention 2,原厂,124.5,2790,429.1,349
+llm-2k,bwd,FlashAttention 2,解锁,156.2,2573,452.9,474
+llm-2k,bwd,SDPA 默认（flash）,原厂,125.4,2790,434.0,351
+llm-2k,bwd,SDPA 默认（flash）,解锁,156.1,2575,452.4,474
+llm-2k,bwd,SDPA cuDNN,原厂,105.2,2790,410.6,295
+llm-2k,bwd,SDPA cuDNN,解锁,135.1,2684,446.0,393
+llm-2k,bwd,Triton bf16,原厂,115.8,2790,392.9,324
+llm-2k,bwd,Triton bf16,解锁,161.7,2611,449.3,484
+llm-2k,fwdbwd,FlashAttention 2,原厂,132.9,2756,448.4,377
+llm-2k,fwdbwd,FlashAttention 2,解锁,172.1,2529,448.7,531
+llm-2k,fwdbwd,SDPA 默认（flash）,原厂,132.9,2754,449.0,377
+llm-2k,fwdbwd,SDPA 默认（flash）,解锁,169.0,2474,444.5,534
+llm-2k,fwdbwd,SDPA cuDNN,原厂,114.2,2790,419.0,320
+llm-2k,fwdbwd,SDPA cuDNN,解锁,152.2,2557,445.2,465
+llm-2k,fwdbwd,Triton bf16,原厂,123.2,2790,401.7,345
+llm-2k,fwdbwd,Triton bf16,解锁,174.8,2554,443.4,535
+llm-8k,fwd,FlashAttention 2,原厂,162.9,2720,454.6,468
+llm-8k,fwd,FlashAttention 2,解锁,234.0,2204,451.2,829
+llm-8k,fwd,FlashInfer,原厂,157.3,2790,407.5,440
+llm-8k,fwd,FlashInfer,解锁,248.3,2384,448.8,814
+llm-8k,fwd,SDPA 默认（flash）,原厂,159.9,2716,447.8,460
+llm-8k,fwd,SDPA 默认（flash）,解锁,228.9,2224,451.3,804
+llm-8k,fwd,SDPA cuDNN,原厂,155.4,2790,412.1,435
+llm-8k,fwd,SDPA cuDNN,解锁,240.5,2414,443.9,778
+llm-8k,fwd,SDPA efficient,原厂,105.4,2790,417.7,295
+llm-8k,fwd,SDPA efficient,解锁,136.9,2596,447.2,412
+llm-8k,fwd,FA4（sm80 路径）,原厂,145.7,2790,407.8,408
+llm-8k,fwd,FA4（sm80 路径）,解锁,219.2,2461,446.9,696
+llm-8k,fwd,Triton bf16,原厂,157.9,2790,427.2,442
+llm-8k,fwd,Triton bf16,解锁,242.4,2458,449.1,770
+llm-8k,fwd,Triton fp16 累加,原厂,241.8,2492,447.5,758
+llm-8k,fwd,Triton fp16 累加,解锁,239.1,2476,450.8,754
+llm-8k,fwd,SageAttention 1 *,原厂,252.8,2581,450.8,765
+llm-8k,fwd,SageAttention 1 *,解锁,250.0,2539,454.0,769
+llm-8k,fwd,Triton int8 QK + fp16 累加 PV *,原厂,309.0,2583,448.7,935
+llm-8k,fwd,Triton int8 QK + fp16 累加 PV *,解锁,309.3,2589,449.2,934
+llm-8k,fwd,Triton fp8 QK + fp8 PV *,原厂,301.2,2740,446.0,859
+llm-8k,fwd,Triton fp8 QK + fp8 PV *,解锁,427.5,2328,451.6,1435
+llm-8k,fwd,Triton int8 QK + fp8 PV *,原厂,376.2,2587,446.6,1136
+llm-8k,fwd,Triton int8 QK + fp8 PV *,解锁,436.7,2352,450.3,1451
+llm-8k,bwd,FlashAttention 2,原厂,155.4,2790,436.0,435
+llm-8k,bwd,FlashAttention 2,解锁,204.3,2397,427.3,666
+llm-8k,bwd,SDPA 默认（flash）,原厂,156.5,2781,441.9,440
+llm-8k,bwd,SDPA 默认（flash）,解锁,203.7,2405,427.7,662
+llm-8k,bwd,SDPA cuDNN,原厂,136.2,2790,421.8,382
+llm-8k,bwd,SDPA cuDNN,解锁,181.3,2517,439.1,563
+llm-8k,bwd,SDPA efficient,原厂,61.2,2770,447.5,173
+llm-8k,bwd,SDPA efficient,解锁,65.8,2645,445.2,194
+llm-8k,bwd,Triton bf16,原厂,142.6,2790,386.7,399
+llm-8k,bwd,Triton bf16,解锁,208.9,2531,437.0,645
+llm-8k,fwdbwd,FlashAttention 2,原厂,158.0,2767,442.1,446
+llm-8k,fwdbwd,FlashAttention 2,解锁,216.8,2397,442.4,706
+llm-8k,fwdbwd,SDPA 默认（flash）,原厂,158.0,2749,443.8,449
+llm-8k,fwdbwd,SDPA 默认（flash）,解锁,214.6,2392,445.7,701
+llm-8k,fwdbwd,SDPA cuDNN,原厂,141.4,2790,422.7,396
+llm-8k,fwdbwd,SDPA cuDNN,解锁,196.5,2491,448.8,616
+llm-8k,fwdbwd,SDPA efficient,原厂,69.6,2770,435.5,196
+llm-8k,fwdbwd,SDPA efficient,解锁,77.3,2634,444.5,229
+llm-8k,fwdbwd,Triton bf16,原厂,146.8,2790,395.4,411
+llm-8k,fwdbwd,Triton bf16,解锁,219.9,2520,449.2,682
+llm-32k,fwd,FlashAttention 2,原厂,167.7,2728,453.5,480
+llm-32k,fwd,FlashAttention 2,解锁,245.8,2240,446.3,857
+llm-32k,fwd,FlashInfer,原厂,163.8,2790,399.2,459
+llm-32k,fwd,FlashInfer,解锁,262.0,2395,453.6,855
+llm-32k,fwd,SDPA 默认（flash）,原厂,165.1,2723,447.9,474
+llm-32k,fwd,SDPA 默认（flash）,解锁,239.8,2251,443.6,832
+llm-32k,fwd,SDPA cuDNN,原厂,162.2,2790,408.2,454
+llm-32k,fwd,SDPA cuDNN,解锁,254.2,2426,444.0,819
+llm-32k,fwd,FA4（sm80 路径）,原厂,151.4,2790,398.0,424
+llm-32k,fwd,FA4（sm80 路径）,解锁,230.4,2459,444.6,732
+llm-32k,fwd,Triton bf16,原厂,165.3,2790,422.8,463
+llm-32k,fwd,Triton bf16,解锁,257.5,2458,455.4,819
+llm-32k,fwd,Triton fp16 累加,原厂,257.3,2494,445.7,806
+llm-32k,fwd,Triton fp16 累加,解锁,254.1,2462,452.2,806
+llm-32k,fwd,SageAttention 1 *,原厂,306.7,2517,449.3,952
+llm-32k,fwd,SageAttention 1 *,解锁,303.3,2475,452.8,957
+llm-32k,fwd,Triton int8 QK + fp16 累加 PV *,原厂,316.7,2626,441.6,942
+llm-32k,fwd,Triton int8 QK + fp16 累加 PV *,解锁,316.9,2626,449.9,943
+llm-32k,fwd,Triton fp8 QK + fp8 PV *,原厂,321.2,2759,445.2,909
+llm-32k,fwd,Triton fp8 QK + fp8 PV *,解锁,460.1,2323,450.8,1547
+llm-32k,fwd,Triton int8 QK + fp8 PV *,原厂,403.8,2598,444.0,1215
+llm-32k,fwd,Triton int8 QK + fp8 PV *,解锁,473.1,2346,445.9,1576
+llm-32k,bwd,FlashAttention 2,原厂,164.1,2754,422.0,465
+llm-32k,bwd,FlashAttention 2,解锁,215.1,2331,400.0,721
+llm-32k,bwd,SDPA 默认（flash）,原厂,164.9,2734,417.6,471
+llm-32k,bwd,SDPA 默认（flash）,解锁,214.0,2334,399.7,716
+llm-32k,bwd,SDPA cuDNN,原厂,147.9,2790,420.0,414
+llm-32k,bwd,SDPA cuDNN,解锁,193.7,2417,416.6,626
+llm-32k,bwd,Triton bf16,原厂,152.9,2790,391.0,428
+llm-32k,bwd,Triton bf16,解锁,222.0,2480,409.3,699
+llm-32k,fwdbwd,FlashAttention 2,原厂,165.7,2746,430.9,471
+llm-32k,fwdbwd,FlashAttention 2,解锁,225.9,2323,418.7,760
+llm-32k,fwdbwd,SDPA 默认（flash）,原厂,165.7,2740,434.8,473
+llm-32k,fwdbwd,SDPA 默认（flash）,解锁,223.6,2347,424.9,744
+llm-32k,fwdbwd,SDPA cuDNN,原厂,151.6,2790,422.5,424
+llm-32k,fwdbwd,SDPA cuDNN,解锁,208.8,2415,423.5,675
+llm-32k,fwdbwd,Triton bf16,原厂,156.3,2790,395.5,438
+llm-32k,fwdbwd,Triton bf16,解锁,233.1,2464,424.7,739
+dit-flux,fwd,FlashAttention 2,原厂,162.1,2790,409.0,454
+dit-flux,fwd,FlashAttention 2,解锁,257.2,2398,445.2,838
+dit-flux,fwd,FlashInfer,原厂,159.7,2790,402.0,447
+dit-flux,fwd,FlashInfer,解锁,246.3,2433,444.7,791
+dit-flux,fwd,SDPA 默认（flash）,原厂,158.9,2790,410.3,445
+dit-flux,fwd,SDPA 默认（flash）,解锁,244.7,2418,447.8,791
+dit-flux,fwd,SDPA cuDNN,原厂,158.0,2790,404.0,442
+dit-flux,fwd,SDPA cuDNN,解锁,247.3,2434,456.0,793
+dit-flux,fwd,SDPA efficient,原厂,103.4,2790,405.8,290
+dit-flux,fwd,SDPA efficient,解锁,136.3,2623,450.3,406
+dit-flux,fwd,FA4（sm80 路径）,原厂,154.2,2790,387.6,432
+dit-flux,fwd,FA4（sm80 路径）,解锁,241.7,2491,451.3,758
+dit-flux,fwd,Triton bf16,原厂,161.1,2790,408.9,451
+dit-flux,fwd,Triton bf16,解锁,252.7,2408,443.6,820
+dit-flux,fwd,Triton fp16 累加,原厂,243.8,2524,445.7,754
+dit-flux,fwd,Triton fp16 累加,解锁,241.1,2499,450.6,754
+dit-flux,fwd,SageAttention 1 *,原厂,262.2,2615,448.0,784
+dit-flux,fwd,SageAttention 1 *,解锁,260.2,2592,443.5,784
+dit-flux,fwd,Triton int8 QK + fp16 累加 PV *,原厂,311.5,2605,442.9,934
+dit-flux,fwd,Triton int8 QK + fp16 累加 PV *,解锁,309.3,2583,447.9,936
+dit-flux,fwd,Triton fp8 QK + fp8 PV *,原厂,305.8,2757,445.4,867
+dit-flux,fwd,Triton fp8 QK + fp8 PV *,解锁,439.8,2392,444.7,1436
+dit-flux,fwd,Triton int8 QK + fp8 PV *,原厂,377.8,2634,442.5,1121
+dit-flux,fwd,Triton int8 QK + fp8 PV *,解锁,443.7,2518,453.3,1377
+dit-flux,bwd,FlashAttention 2,原厂,154.2,2790,432.3,432
+dit-flux,bwd,FlashAttention 2,解锁,201.1,2469,424.5,636
+dit-flux,bwd,SDPA 默认（flash）,原厂,152.4,2790,435.1,427
+dit-flux,bwd,SDPA 默认（flash）,解锁,200.5,2460,426.8,637
+dit-flux,bwd,SDPA cuDNN,原厂,133.9,2790,408.7,375
+dit-flux,bwd,SDPA cuDNN,解锁,182.6,2531,445.9,564
+dit-flux,bwd,SDPA efficient,原厂,61.7,2790,418.4,173
+dit-flux,bwd,SDPA efficient,解锁,67.8,2727,454.7,194
+dit-flux,bwd,Triton bf16,原厂,140.0,2790,369.1,392
+dit-flux,bwd,Triton bf16,解锁,207.2,2607,444.0,621
+dit-flux,fwdbwd,FlashAttention 2,原厂,157.2,2790,423.4,440
+dit-flux,fwdbwd,FlashAttention 2,解锁,218.4,2475,443.1,689
+dit-flux,fwdbwd,SDPA 默认（flash）,原厂,155.1,2786,422.7,435
+dit-flux,fwdbwd,SDPA 默认（flash）,解锁,214.5,2475,449.0,677
+dit-flux,fwdbwd,SDPA cuDNN,原厂,140.7,2790,410.2,394
+dit-flux,fwdbwd,SDPA cuDNN,解锁,199.1,2513,443.3,619
+dit-flux,fwdbwd,SDPA efficient,原厂,70.0,2790,413.5,196
+dit-flux,fwdbwd,SDPA efficient,解锁,79.3,2709,450.4,229
+dit-flux,fwdbwd,Triton bf16,原厂,145.5,2790,388.6,407
+dit-flux,fwdbwd,Triton bf16,解锁,217.6,2575,446.9,660
+dit-wan,fwd,FlashAttention 2,原厂,171.8,2790,407.2,481
+dit-wan,fwd,FlashAttention 2,解锁,273.4,2380,443.0,897
+dit-wan,fwd,FlashInfer,原厂,168.5,2790,409.3,472
+dit-wan,fwd,FlashInfer,解锁,260.6,2410,443.8,845
+dit-wan,fwd,SDPA 默认（flash）,原厂,167.9,2790,410.1,470
+dit-wan,fwd,SDPA 默认（flash）,解锁,259.0,2405,457.3,841
+dit-wan,fwd,SDPA cuDNN,原厂,163.5,2790,405.2,458
+dit-wan,fwd,SDPA cuDNN,解锁,254.5,2425,448.6,820
+dit-wan,fwd,FA4（sm80 路径）,原厂,161.7,2790,388.3,453
+dit-wan,fwd,FA4（sm80 路径）,解锁,257.7,2472,454.7,814
+dit-wan,fwd,Triton bf16,原厂,170.5,2790,406.2,478
+dit-wan,fwd,Triton bf16,解锁,268.6,2385,450.8,880
+dit-wan,fwd,Triton fp16 累加,原厂,262.3,2489,446.4,823
+dit-wan,fwd,Triton fp16 累加,解锁,259.7,2476,450.2,819
+dit-wan,fwd,SageAttention 1 *,原厂,306.6,2558,445.5,936
+dit-wan,fwd,SageAttention 1 *,解锁,303.6,2523,449.5,940
+dit-wan,fwd,Triton int8 QK + fp16 累加 PV *,原厂,335.6,2467,445.2,1063
+dit-wan,fwd,Triton int8 QK + fp16 累加 PV *,解锁,332.0,2449,445.7,1059
+dit-wan,fwd,Triton fp8 QK + fp8 PV *,原厂,326.3,2754,442.8,926
+dit-wan,fwd,Triton fp8 QK + fp8 PV *,解锁,468.7,2319,450.5,1579
+dit-wan,fwd,Triton int8 QK + fp8 PV *,原厂,410.1,2598,454.0,1233
+dit-wan,fwd,Triton int8 QK + fp8 PV *,解锁,482.4,2356,447.2,1600
+dit-wan,bwd,FlashAttention 2,原厂,165.5,2737,421.3,472
+dit-wan,bwd,FlashAttention 2,解锁,219.3,2289,402.9,748
+dit-wan,bwd,SDPA 默认（flash）,原厂,164.9,2752,430.6,468
+dit-wan,bwd,SDPA 默认（flash）,解锁,216.5,2351,394.0,720
+dit-wan,bwd,SDPA cuDNN,原厂,127.5,2790,387.5,357
+dit-wan,bwd,SDPA cuDNN,解锁,176.0,2565,423.0,536
+dit-wan,fwdbwd,FlashAttention 2,原厂,167.4,2748,423.9,476
+dit-wan,fwdbwd,FlashAttention 2,解锁,233.5,2329,415.1,783
+dit-wan,fwdbwd,SDPA 默认（flash）,原厂,165.5,2752,419.3,470
+dit-wan,fwdbwd,SDPA 默认（flash）,解锁,228.2,2368,410.4,753
+dit-wan,fwdbwd,SDPA cuDNN,原厂,135.8,2790,395.0,380
+dit-wan,fwdbwd,SDPA cuDNN,解锁,194.9,2547,431.9,598
+dit-hd64,fwd,FlashAttention 2,原厂,162.0,2742,444.0,461
+dit-hd64,fwd,FlashAttention 2,解锁,237.4,2286,442.1,811
+dit-hd64,fwd,FlashInfer,原厂,159.5,2790,413.8,447
+dit-hd64,fwd,FlashInfer,解锁,248.0,2361,448.3,821
+dit-hd64,fwd,SDPA 默认（flash）,原厂,164.8,2753,444.6,468
+dit-hd64,fwd,SDPA 默认（flash）,解锁,236.8,2311,444.1,800
+dit-hd64,fwd,SDPA cuDNN,原厂,160.6,2790,395.8,450
+dit-hd64,fwd,SDPA cuDNN,解锁,251.2,2481,442.7,791
+dit-hd64,fwd,FA4（sm80 路径）,原厂,168.8,2790,433.5,473
+dit-hd64,fwd,FA4（sm80 路径）,解锁,255.9,2337,450.6,856
+dit-hd64,fwd,Triton bf16,原厂,169.2,2790,435.6,474
+dit-hd64,fwd,Triton bf16,解锁,253.6,2356,450.7,841
+dit-hd64,fwd,Triton fp16 累加,原厂,251.8,2456,446.5,801
+dit-hd64,fwd,Triton fp16 累加,解锁,251.6,2446,444.9,803
+dit-hd64,fwd,SageAttention 1 *,原厂,267.6,2441,444.0,856
+dit-hd64,fwd,SageAttention 1 *,解锁,264.4,2419,451.3,854
+dit-hd64,fwd,Triton int8 QK + fp16 累加 PV *,原厂,325.6,2422,454.2,1050
+dit-hd64,fwd,Triton int8 QK + fp16 累加 PV *,解锁,322.1,2401,451.4,1048
+dit-hd64,fwd,Triton fp8 QK + fp8 PV *,原厂,307.7,2697,452.5,891
+dit-hd64,fwd,Triton fp8 QK + fp8 PV *,解锁,420.0,2300,445.7,1426
+dit-hd64,fwd,Triton int8 QK + fp8 PV *,原厂,359.5,2556,450.2,1099
+dit-hd64,fwd,Triton int8 QK + fp8 PV *,解锁,399.9,2388,450.1,1308
+dit-hd64,bwd,FlashAttention 2,原厂,154.1,2790,403.8,431
+dit-hd64,bwd,FlashAttention 2,解锁,232.8,2476,451.1,735
+dit-hd64,bwd,SDPA 默认（flash）,原厂,154.1,2790,404.1,432
+dit-hd64,bwd,SDPA 默认（flash）,解锁,224.7,2497,454.3,703
+dit-hd64,bwd,SDPA cuDNN,原厂,130.9,2790,369.0,367
+dit-hd64,bwd,SDPA cuDNN,解锁,188.9,2657,455.4,555
+dit-hd64,bwd,Triton bf16,原厂,132.1,2790,364.2,370
+dit-hd64,bwd,Triton bf16,解锁,192.9,2625,441.0,574
+dit-hd64,fwdbwd,FlashAttention 2,原厂,157.3,2790,414.3,441
+dit-hd64,fwdbwd,FlashAttention 2,解锁,234.9,2419,451.0,759
+dit-hd64,fwdbwd,SDPA 默认（flash）,原厂,158.3,2790,421.7,443
+dit-hd64,fwdbwd,SDPA 默认（flash）,解锁,229.9,2432,450.3,738
+dit-hd64,fwdbwd,SDPA cuDNN,原厂,139.0,2790,374.6,389
+dit-hd64,fwdbwd,SDPA cuDNN,解锁,204.4,2613,452.4,611
+dit-hd64,fwdbwd,Triton bf16,原厂,139.2,2790,389.6,390
+dit-hd64,fwdbwd,Triton bf16,解锁,203.8,2575,451.9,618

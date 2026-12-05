@@ -1,0 +1,26 @@
+order,workload,step,seconds,source
+先解锁,rollout,原厂 eager,1.345,实测
+先解锁,rollout,解锁,1.153,实测
+先解锁,rollout,逐 block compile,0.858,实测
+先解锁,rollout,max-autotune,0.691,实测
+先解锁,rollout,外部 FA2,0.682,实测
+先解锁,rollout,LoRA 折进 GEMM,0.647,实测
+先解锁,training,原厂 eager,2.982,实测
+先解锁,training,解锁,2.602,实测
+先解锁,training,逐 block compile,1.984,实测
+先解锁,training,max-autotune,1.607,实测
+先解锁,training,外部 FA2,1.59,实测
+先解锁,training,LoRA 折进 GEMM,1.529,实测
+先解锁,training,保留 attention 输出,1.379,实测
+先解锁,training,不重算（48G）,1.198,外推
+后解锁,rollout,原厂 eager,1.345,实测
+后解锁,rollout,逐 block compile,1.032,实测
+后解锁,rollout,max-autotune,1.008,实测
+后解锁,rollout,FA2 + LoRA 折进 GEMM,0.965,实测
+后解锁,rollout,解锁,0.647,实测
+后解锁,training,原厂 eager,2.982,实测
+后解锁,training,逐 block compile,2.381,实测
+后解锁,training,max-autotune,2.292,实测
+后解锁,training,FA2 + LoRA 折进 GEMM + 保留 attention 输出,1.975,实测
+后解锁,training,解锁,1.379,实测
+后解锁,training,不重算（48G）,1.198,外推
