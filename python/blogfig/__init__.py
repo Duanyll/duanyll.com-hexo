@@ -21,7 +21,8 @@ notebook 文章怎么写，见 pandoc/ipynb2md.js 开头。
 import plotly.graph_objects as go
 import plotly.io as pio
 
-from .responsive import responsive, tabs
+from .responsive import responsive as responsive
+from .responsive import tabs as tabs
 
 # 本站的浅色色板。深色的那一套在主题的 js/plugins/plot.js 里，两边按位置一一对应，个数要一致。
 #   COLORWAY    区分类别，按顺序取
