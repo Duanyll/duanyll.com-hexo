@@ -3,10 +3,10 @@ card,metric,tflops,lo,hi,note
 原厂 4090,gemm_default,165.5,,,本文实测：450 W，8192³，持续 5 s，cublasGemmEx 默认
 原厂 4090,gemm_best,179.6,,,本文实测：450 W，8192³，持续 5 s，穷举最优 kernel
 原厂 4090,attention,167.0,162.0,172.0,本文实测：450 W，Flux 4608 与 Wan 32760 两种形状，最快的精确 kernel
-完全体 4090 48G,spec,330.3,,,NVIDIA 没有这个数：按 2520 MHz boost 和每 SM 每周期 1024 flop 推算
-完全体 4090 48G,gemm_default,187.6,,,本文实测：450 W，8192³，持续 5 s，cublasGemmEx 默认
-完全体 4090 48G,gemm_best,283.4,,,本文实测：450 W，8192³，持续 5 s，穷举最优 kernel
-完全体 4090 48G,attention,265.0,257.0,273.0,本文实测：450 W，Flux 4608 与 Wan 32760 两种形状，最快的精确 kernel
+解锁 4090,spec,330.3,,,NVIDIA 没有这个数：按 2520 MHz boost 和每 SM 每周期 1024 flop 推算
+解锁 4090,gemm_default,187.6,,,本文实测：450 W，8192³，持续 5 s，cublasGemmEx 默认
+解锁 4090,gemm_best,283.4,,,本文实测：450 W，8192³，持续 5 s，穷举最优 kernel
+解锁 4090,attention,265.0,257.0,273.0,本文实测：450 W，Flux 4608 与 Wan 32760 两种形状，最快的精确 kernel
 RTX 6000 Ada,spec,364.2,,,数据手册，按 2505 MHz boost 计算
 RTX 6000 Ada,gemm_default,104.5,104.1,104.9,geforce-half-rate，300 W，cublasGemmEx 默认
 RTX 5090,spec,209.5,,,RTX Blackwell 白皮书，按 2407 MHz boost 计算
