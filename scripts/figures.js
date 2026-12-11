@@ -11,7 +11,7 @@ const reference = /\/figures\/([0-9a-f]{40}\.[a-z.]+)/g;
 
 hexo.extend.generator.register("figures", () => {
   const used = new Set();
-  // 直接读数据库而不是用传进来的 locals：hexo-hide-posts 会把 hidden 的文章从 locals 里拿掉
+  // 直接读数据库而不是用传进来的 locals：scripts/hidden.js 会把 hidden 的文章从 locals 里拿掉
   const pages = [...hexo.model("Post").toArray(), ...hexo.model("Page").toArray()];
   for (const page of pages) {
     for (const match of (page.content || "").matchAll(reference)) used.add(match[1]);
