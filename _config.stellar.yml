@@ -54,6 +54,7 @@ article:
   auto_excerpt: 200
   # 文章许可协议
   license: '本文采用 [署名-相同方式共享 4.0 国际](https://creativecommons.org/licenses/by-sa/4.0/) 许可协议，转载请注明出处。'
+  # 参与了正文写作的 AI 模型不在这里配：每篇文章在 front-matter 里写 ai，列出模型的名字，显示在文章末尾的版权卡片上
   # 分享
   share: [wechat, weibo, email, link, print, source]
   source_repo: https://github.com/duanyll/duanyll.com-hexo/blob/master/
