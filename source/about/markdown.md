@@ -77,6 +77,34 @@ A blank line is required before the opening `:::`, and before the closing `:::` 
 
 Any other `::: name` or `[text]{.name}` is passed through as a `<div>` or `<span>` with that class, so a new effect only needs CSS.
 
+## Steps
+
+`::: steps` around an ordered list turns it into numbered steps joined by a guide line. It is one of those CSS-only effects: the list stays plain Markdown, and the PDF shows an ordinary numbered list. Content indented under an item belongs to that step.
+
+````{.markdown .demo}
+::: steps
+
+1. **Install the server**
+
+   ```bash
+   apt install nfs-kernel-server
+   ```
+
+2. **Export the dataset**
+
+   ZFS exports a dataset through a property, so `/etc/exports` stays untouched.
+
+   ```bash
+   zfs set sharenfs=on tank
+   ```
+
+3. **Mount it on the client**
+
+   Add the mount to `/etc/fstab` and run `mount -a`.
+
+:::
+````
+
 ## Figures and Galleries
 
 An image with alt text, alone in a paragraph, becomes a figure with the alt text as its caption (Markdown and math are allowed in it). An image with empty alt text has no caption. Clicking an image opens a viewer that steps through the images of the post.
