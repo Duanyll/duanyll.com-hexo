@@ -5,7 +5,8 @@
 --   ![](b.png)
 --   :::
 --
--- 网页输出：<div class="gallery"><img ...><img ...></div>，横向排开，放不下时左右滑动。
+-- 网页输出：<div class="gallery"><div class="gallery-track"><img ...><img ...></div></div>，
+-- 横向排开，放不下时左右滑动。滚动的是里面那层，翻页按钮由主题的 js 加在外面那层上。
 -- PDF 输出：几张图等宽排成一行。
 
 local is_html = FORMAT:match('html') ~= nil
@@ -41,5 +42,6 @@ function Div(el)
   end
 
   -- 其他的类留着，比如 ::: {.gallery .l-page}
-  return pandoc.Div({ pandoc.Plain(images) }, pandoc.Attr(el.identifier, el.classes))
+  local track = pandoc.Div({ pandoc.Plain(images) }, pandoc.Attr('', { 'gallery-track' }))
+  return pandoc.Div({ track }, pandoc.Attr(el.identifier, el.classes))
 end

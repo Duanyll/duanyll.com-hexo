@@ -115,7 +115,7 @@ An image with alt text, alone in a paragraph, becomes a figure with the alt text
 ![](https://img.duanyll.com/img/1725195123586.jpg){width=40%}
 ```
 
-Wrap several images in a `gallery` div to lay them out in a row. A row that does not fit scrolls sideways.
+Wrap several images in a `gallery` div to lay them out in a row. A row that does not fit scrolls sideways. It fades out on each side that has more images, and with a mouse an arrow button appears there to page through them.
 
 ```{.markdown .demo}
 ::: gallery
