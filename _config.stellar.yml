@@ -50,6 +50,9 @@ article:
   # 没写的由文章路径生成占位封面，见主题的 scripts/helpers/cover.js
   # 图片封面在列表卡片上怎么摆：side 在右边单独占一栏，top 横在顶上，fade 铺在字后面。单篇文章可以在 front-matter 里写 cover_layout
   cover_layout: side
+  # 占位封面上可以画图标：front-matter 里写 cover_icons，一到三个 Iconify 的名字（如 lucide:cpu），要装对应的 @iconify-json 包。
+  # 画法：tiles 装在叠起来的玻璃方块里，bleed 放大倾斜、伸出封面的部分裁掉。单篇文章可以在 front-matter 里写 cover_icon_style
+  cover_icon_style: tiles
   # 如果没有指定 excerpt 和 description，将自动取多长的内容作为文章摘要？
   auto_excerpt: 200
   # 文章许可协议

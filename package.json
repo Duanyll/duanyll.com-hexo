@@ -23,6 +23,9 @@
     "node": ">=22.0.0"
   },
   "dependencies": {
+    "@iconify-json/lucide": "^1.2.165",
+    "@iconify-json/material-symbols": "^1.2.102",
+    "@iconify-json/simple-icons": "^1.2.106",
     "@types/glob": "^9.0.0",
     "@types/hexo": "^7.0.0",
     "ali-oss": "^6.23.0",
