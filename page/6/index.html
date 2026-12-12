@@ -1,0 +1,514 @@
+
+<!DOCTYPE html>
+<html lang='zh-CN'>
+
+<head>
+  <meta name="generator" content="Hexo 8.1.2">
+  <meta name="hexo-theme" content="https://github.com/xaoxuu/hexo-theme-stellar/tree/1.21.0">
+  <meta charset="utf-8">
+  
+
+  <meta http-equiv='x-dns-prefetch-control' content='on' />
+  <link rel='dns-prefetch' href='https://gcore.jsdelivr.net'>
+  <link rel="preconnect" href="https://gcore.jsdelivr.net" crossorigin>
+  <link rel='dns-prefetch' href='//unpkg.com'>
+
+  <meta name="renderer" content="webkit">
+  <meta name="force-rendering" content="webkit">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+  <meta name="HandheldFriendly" content="True" >
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="theme-color" content="#f8f8f8">
+
+  
+  
+  <title>duanyll</title>
+
+  
+    <meta name="description" content="Hi, I&#39;m duanyll. Nice to meet you.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="duanyll">
+<meta property="og:url" content="https://duanyll.com/page/6/">
+<meta property="og:site_name" content="duanyll">
+<meta property="og:description" content="Hi, I&#39;m duanyll. Nice to meet you.">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="duanyll">
+<meta name="twitter:card" content="summary">
+  
+  
+  
+  
+
+  <!-- feed -->
+  
+    <link rel="alternate" href="/atom.xml" title="duanyll" type="application/atom+xml">
+  
+
+  <link rel="preload" href="/fonts/red-hat-display/red-hat-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+  
+    <link rel="stylesheet" href="/css/main.css?v=6f1d8b7a">
+  
+
+  
+    <link rel="shortcut icon" href="https://cdn.duanyll.com/favicon.ico">
+  
+
+  
+
+  
+
+
+  
+
+  
+    <script>
+      var darkmodeSettings = localStorage.getItem('darkmode') || 'auto';
+      var enableDarkmode = darkmodeSettings == 'true' 
+        || (darkmodeSettings == 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      if (enableDarkmode) {
+        document.documentElement.classList.add('global-darkmode');
+      }
+      window.currentTheme = enableDarkmode ? 'dark' : 'light';
+      // 侧栏的明暗开关按这个属性显示对应的图标
+      document.documentElement.dataset.darkmode = darkmodeSettings;
+    </script>
+  
+</head>
+
+<body>
+  <script>
+    // 侧栏搜索框下面的彩线（css/_layouts/widgets/search.styl）。要赶在侧栏画出来之前跑：
+    // 把上一页彩线的状态写成这一页过渡的起点，再按时钟定流动的相位，翻页前后就接得上。
+    // 会话存储里记的是色相，空串表示彩虹。
+    (function () {
+      var root = document.documentElement.style;
+      var hue = document.body.style.getPropertyValue('--accent-h').trim();
+      root.setProperty('--line-delay', -(Date.now() % 10000) + 'ms'); // 周期和样式表里的 $line-period 一致
+      try {
+        var prev = sessionStorage.getItem('line') || '';
+        if (prev !== '') {
+          root.setProperty('--line-from-t', 1);
+          // 两页都有强调色时，起点取离这一页色相近的那个角度，转的时候走近路
+          root.setProperty('--line-from-h', hue === '' ? prev : Math.round(+hue + ((prev - hue) % 360 + 540) % 360 - 180));
+        }
+        sessionStorage.setItem('line', hue);
+        // 从往返缓存里回来的页面不会重新跑这段脚本，显示出来时再记一遍
+        addEventListener('pageshow', function () { sessionStorage.setItem('line', hue); });
+      } catch (e) {}
+    })();
+  </script>
+  <div class='wash' aria-hidden='true'></div>
+  
+
+
+  <div class='l_body' id='start'>
+    <aside class='l_left' layout=''>
+    
+
+  
+
+<header class="header"><div class="logo-wrap"><a class="avatar" href="/about/"><div class="bg" style="opacity:0;background-image:url(https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.4/avatar/round/rainbow64@3x.webp);"></div><img no-lazy class="avatar" src="https://cdn.duanyll.com/android-chrome-192x192.png"></a><a class="title" href="/"><div class="main" ff="title">duanyll</div><div class="sub normal cap">qwq</div><div class="sub hover cap" style="opacity:0"> QWQ</div></a></div>
+
+<nav class="menu dis-select" style="--n:3;--i:0"><span class="pill" aria-hidden="true"></span><a class="nav-item active" href="/">文章</a><a class="nav-item" href="/wiki/">Wiki</a><a class="nav-item" href="/about/">关于</a></nav>
+</header>
+
+
+<div class="widgets">
+<widget class="widget-wrapper search"><div class="widget-body"><div class="search-wrapper" id="search"><form class="search-form"><input type="text" class="search-input" id="search-input" placeholder="文章搜索"><svg class="ico search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg></form><div id="search-result"></div><div class="search-no-result">没有找到内容！</div></div></div></widget>
+
+<widget class="widget-wrapper recent"><div class="widget-header cap dis-select"><span class="name">最近更新</span></div><div class="widget-body related-posts fs14"><a class="item title" href="/2026/12/2/Make-AD102-Great-Again/"><span class="title">Make AD102 Great Again - 终极 4090 炼丹指南</span></a><a class="item title" href="/2026/12/1/NFS-Saga/"><span class="title">深度学习场景现代内核 NFS 踩坑实战</span></a><a class="item title" href="/2026/7/13/4090-48G-P2P/"><span class="title">给 48G 魔改 4090 解锁 PCIe P2P：动态 BAR1 映射的实现</span></a><a class="item title" href="/2026/1/19/NFS-Over-RDMA/"><span class="title">Mellanox Connect-X 5 网卡 SN2700 交换机 NFS Over RDMA (RoCEv2) 配置指北</span></a><a class="item title" href="/2025/11/26/HPE-cx555a/"><span class="title">HPE cx555a 100G 网卡刷入以太网固件指北</span></a></div></widget>
+
+<widget class="widget-wrapper tagcloud"><div class="widget-header cap dis-select"><span class="name">标签云</span></div><div class="widget-body fs14"><a href="/tags/Agent/" style="font-size: 12px;" class="tag -0">Agent</a> <a href="/tags/DDIM/" style="font-size: 12px;" class="tag -0">DDIM</a> <a href="/tags/Flow-Matching/" style="font-size: 12px;" class="tag -0">Flow Matching</a> <a href="/tags/GPU/" style="font-size: 13px;" class="tag -1">GPU</a> <a href="/tags/NVIDIA/" style="font-size: 13px;" class="tag -1">NVIDIA</a> <a href="/tags/cmake/" style="font-size: 13px;" class="tag -1">cmake</a> <a href="/tags/codeforces/" style="font-size: 12px;" class="tag -0">codeforces</a> <a href="/tags/comfyui/" style="font-size: 12px;" class="tag -0">comfyui</a> <a href="/tags/ddzgame/" style="font-size: 12px;" class="tag -0">ddzgame</a> <a href="/tags/docker/" style="font-size: 13px;" class="tag -1">docker</a> <a href="/tags/dotnet/" style="font-size: 14px;" class="tag -2">dotnet</a> <a href="/tags/dp/" style="font-size: 15px;" class="tag -3">dp</a> <a href="/tags/exgcd/" style="font-size: 12px;" class="tag -0">exgcd</a> <a href="/tags/freepbx/" style="font-size: 12px;" class="tag -0">freepbx</a> <a href="/tags/infra/" style="font-size: 16px;" class="tag -3">infra</a> <a href="/tags/jekyll/" style="font-size: 12px;" class="tag -0">jekyll</a> <a href="/tags/kmp/" style="font-size: 12px;" class="tag -0">kmp</a> <a href="/tags/lca/" style="font-size: 15px;" class="tag -3">lca</a> <a href="/tags/linux/" style="font-size: 14px;" class="tag -2">linux</a> <a href="/tags/noip2018/" style="font-size: 15px;" class="tag -3">noip2018</a> <a href="/tags/oi/" style="font-size: 24px;" class="tag -10">oi</a> <a href="/tags/planegame/" style="font-size: 13px;" class="tag -1">planegame</a> <a href="/tags/py32/" style="font-size: 13px;" class="tag -1">py32</a> <a href="/tags/python/" style="font-size: 12px;" class="tag -0">python</a> <a href="/tags/pytorch/" style="font-size: 12px;" class="tag -0">pytorch</a> <a href="/tags/scc/" style="font-size: 12px;" class="tag -0">scc</a> <a href="/tags/stm32/" style="font-size: 13px;" class="tag -1">stm32</a> <a href="/tags/ubuntu/" style="font-size: 12px;" class="tag -0">ubuntu</a> <a href="/tags/voip/" style="font-size: 12px;" class="tag -0">voip</a> <a href="/tags/vscode/" style="font-size: 17px;" class="tag -4">vscode</a> <a href="/tags/%E4%BF%A1%E6%81%AF%E8%AE%BA/" style="font-size: 12px;" class="tag -0">信息论</a> <a href="/tags/%E5%85%AC%E5%91%8A/" style="font-size: 12px;" class="tag -0">公告</a> <a href="/tags/%E5%88%86%E5%9D%97/" style="font-size: 12px;" class="tag -0">分块</a> <a href="/tags/%E5%88%86%E7%B1%BB%E8%AE%A8%E8%AE%BA/" style="font-size: 12px;" class="tag -0">分类讨论</a> <a href="/tags/%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92/" style="font-size: 12px;" class="tag -0">动态规划</a> <a href="/tags/%E5%8D%9A%E5%BC%88%E8%AE%BA/" style="font-size: 12px;" class="tag -0">博弈论</a> <a href="/tags/%E5%98%89%E7%AB%8B%E5%88%9Beda/" style="font-size: 16px;" class="tag -3">嘉立创eda</a> <a href="/tags/%E5%9B%BE%E8%AE%BA/" style="font-size: 19px;" class="tag -6">图论</a> <a href="/tags/%E5%AE%B9%E6%96%A5%E5%8E%9F%E7%90%86/" style="font-size: 12px;" class="tag -0">容斥原理</a> <a href="/tags/%E5%BA%9F%E8%AF%9D/" style="font-size: 15px;" class="tag -3">废话</a> <a href="/tags/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/" style="font-size: 18px;" class="tag -5">强化学习</a> <a href="/tags/%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B/" style="font-size: 19px;" class="tag -6">微分方程</a> <a href="/tags/%E6%80%9D%E7%BB%B4%E9%A2%98/" style="font-size: 17px;" class="tag -4">思维题</a> <a href="/tags/%E6%80%BB%E7%BB%93/" style="font-size: 15px;" class="tag -3">总结</a> <a href="/tags/%E6%8C%87%E5%8C%97/" style="font-size: 22px;" class="tag -8">指北</a> <a href="/tags/%E6%8E%A7%E5%88%B6%E7%90%86%E8%AE%BA/" style="font-size: 12px;" class="tag -0">控制理论</a> <a href="/tags/%E6%90%9C%E7%B4%A2/" style="font-size: 12px;" class="tag -0">搜索</a> <a href="/tags/%E6%90%9E%E4%BA%8B%E6%83%85/" style="font-size: 13px;" class="tag -1">搞事情</a> <a href="/tags/%E6%95%99%E7%A8%8B/" style="font-size: 13px;" class="tag -1">教程</a> <a href="/tags/%E6%95%B0%E5%80%BC%E5%88%86%E6%9E%90/" style="font-size: 21px;" class="tag -8">数值分析</a> <a href="/tags/%E6%95%B0%E5%AD%A6/" style="font-size: 13px;" class="tag -1">数学</a> <a href="/tags/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/" style="font-size: 14px;" class="tag -2">数据结构</a> <a href="/tags/%E6%95%B0%E8%AE%BA/" style="font-size: 18px;" class="tag -5">数论</a> <a href="/tags/%E6%96%87%E5%8C%96%E8%AF%BE/" style="font-size: 16px;" class="tag -3">文化课</a> <a href="/tags/%E6%96%BD%E5%B7%A5%E7%8E%B0%E5%9C%BA/" style="font-size: 14px;" class="tag -2">施工现场</a> <a href="/tags/%E6%97%B6%E9%97%B4%E5%BA%8F%E5%88%97/" style="font-size: 13px;" class="tag -1">时间序列</a> <a href="/tags/%E6%A0%91%E7%8A%B6%E6%95%B0%E7%BB%84/" style="font-size: 12px;" class="tag -0">树状数组</a> <a href="/tags/%E6%A6%82%E7%8E%87dp/" style="font-size: 13px;" class="tag -1">概率dp</a> <a href="/tags/%E6%A8%A1%E6%8B%9F/" style="font-size: 12px;" class="tag -0">模拟</a> <a href="/tags/%E6%A8%A1%E6%8B%9F%E9%80%80%E7%81%AB/" style="font-size: 12px;" class="tag -0">模拟退火</a> <a href="/tags/%E6%AC%A7%E6%8B%89%E5%87%BD%E6%95%B0/" style="font-size: 12px;" class="tag -0">欧拉函数</a> <a href="/tags/%E6%AF%94%E8%B5%9B/" style="font-size: 12px;" class="tag -0">比赛</a> <a href="/tags/%E6%AF%9B%E6%A6%82/" style="font-size: 12px;" class="tag -0">毛概</a> <a href="/tags/%E7%82%BC%E4%B8%B9/" style="font-size: 15px;" class="tag -3">炼丹</a> <a href="/tags/%E7%94%9F%E6%88%90%E6%A8%A1%E5%9E%8B/" style="font-size: 12px;" class="tag -0">生成模型</a> <a href="/tags/%E7%94%9F%E7%89%A9/" style="font-size: 15px;" class="tag -3">生物</a> <a href="/tags/%E7%94%B5%E5%AD%90%E8%AE%BE%E8%AE%A1/" style="font-size: 17px;" class="tag -4">电子设计</a> <a href="/tags/%E7%9F%A9%E9%98%B5/" style="font-size: 12px;" class="tag -0">矩阵</a> <a href="/tags/%E7%9F%A9%E9%98%B5%E5%88%86%E6%9E%90/" style="font-size: 13px;" class="tag -1">矩阵分析</a> <a href="/tags/%E7%A6%BB%E6%95%A3%E6%95%B0%E5%AD%A6/" style="font-size: 12px;" class="tag -0">离散数学</a> <a href="/tags/%E7%AE%97%E6%B3%95/" style="font-size: 13px;" class="tag -1">算法</a> <a href="/tags/%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0/" style="font-size: 12px;" class="tag -0">线性代数</a> <a href="/tags/%E7%BA%BF%E6%80%A7%E7%B3%BB%E7%BB%9F/" style="font-size: 12px;" class="tag -0">线性系统</a> <a href="/tags/%E7%BA%BF%E6%AE%B5%E6%A0%91/" style="font-size: 12px;" class="tag -0">线段树</a> <a href="/tags/%E7%BB%84%E5%90%88%E6%95%B0%E5%AD%A6/" style="font-size: 12px;" class="tag -0">组合数学</a> <a href="/tags/%E7%BD%91%E7%BB%9C/" style="font-size: 13px;" class="tag -1">网络</a> <a href="/tags/%E8%B4%AA%E5%BF%83/" style="font-size: 13px;" class="tag -1">贪心</a> <a href="/tags/%E9%A1%B9%E7%9B%AE/" style="font-size: 20px;" class="tag -7">项目</a> <a href="/tags/%E9%A2%98%E8%A7%A3/" style="font-size: 23px;" class="tag -9">题解</a> <a href="/tags/%E9%A9%AC%E5%8E%9F/" style="font-size: 13px;" class="tag -1">马原</a></div></widget>
+
+
+</div>
+<footer class="footer dis-select"><div class="social-wrap"><a class="social" title="GitHub" href="https://github.com/duanyll" target="_blank" rel="external nofollow noopener noreferrer" aria-label="GitHub"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a><a class="social" title="留言板" href="/about/#comments" rel="noopener noreferrer" aria-label="留言板"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg></a><a class="social" title="RSS" href="/atom.xml" rel="noopener noreferrer" aria-label="RSS"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg></a><a class="social" title="开往" href="https://www.travellings.cn/go.html" target="_blank" rel="external nofollow noopener noreferrer" aria-label="开往"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.1V7a4 4 0 0 0 8 0V3.1"/><path d="m9 15-1-1"/><path d="m15 15 1-1"/><path d="M9 19c-2.8 0-5-2.2-5-5v-4a8 8 0 0 1 16 0v4c0 2.8-2.2 5-5 5Z"/><path d="m8 19-2 3"/><path d="m16 19 2 3"/></svg></a><a class="social" title="切换明暗" href="javascript:darkmode.next()" rel="noopener noreferrer" aria-label="切换明暗"><svg class="ico dm-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v2"/><path d="M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715"/><path d="M16 12a4 4 0 0 0-4-4"/><path d="m19 5-1.256 1.256"/><path d="M20 12h2"/></svg><svg class="ico dm-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg><svg class="ico dm-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></a></div></footer>
+
+    </aside>
+    <div class='l_main list'>
+      
+  
+
+<header class="header mobile-only"><div class="logo-wrap"><a class="avatar" href="/about/"><div class="bg" style="opacity:0;background-image:url(https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.4/avatar/round/rainbow64@3x.webp);"></div><img no-lazy class="avatar" src="https://cdn.duanyll.com/android-chrome-192x192.png"></a><a class="title" href="/"><div class="main" ff="title">duanyll</div><div class="sub normal cap">qwq</div><div class="sub hover cap" style="opacity:0"> QWQ</div></a></div></header>
+
+
+
+      
+        
+
+
+  
+
+<div class="nav-wrap"><nav class="sub post cap"><a class="active" href="/">近期发布</a><a href="/categories">分类</a><a href="/tags">标签</a><a href="/archives">归档</a><a href="/wiki/tags/%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0/">笔记</a><a target="_blank" rel="noopener" href="https://www.travellings.cn/go.html">开往</a></nav></div>
+  <div class="post-list post"><div class="post-card post has-arrow accent-scope cover-fade" style="--accent-h:322.4;--cover:radial-gradient(ellipse 81.6% 83.2% at 52% 18% in oklab,oklch(0.808 0.116 322.4) 0%,oklch(0.808 0.116 322.4/0) 100%),radial-gradient(ellipse 77.8% 81% at 98.4% 12.7% in oklab,oklch(0.75 0.143 5.9) 0%,oklch(0.75 0.143 5.9/0) 100%),radial-gradient(ellipse 87.9% 49.5% at 70.1% 46.9% in oklab,oklch(0.863 0.146 287.5) 0%,oklch(0.863 0.146 287.5/0) 100%),radial-gradient(ellipse 88.3% 78.7% at 37% 13.9% in oklab,oklch(0.748 0.129 256.4) 0%,oklch(0.748 0.129 256.4/0) 100%),radial-gradient(ellipse 65.9% 48% at 56.8% 76.4% in oklab,oklch(0.767 0.117 339.8) 0%,oklch(0.767 0.117 339.8/0) 100%),conic-gradient(from 43.1deg at 22.8% 120% in oklab,oklch(0.866 0.12 5.9/0),oklch(0.866 0.12 5.9/.9) 12%,oklch(0.768 0.15 287.5/.7) 22%,oklch(0.866 0.12 5.9/0) 34%,oklch(0.768 0.15 287.5/.8) 48%,oklch(0.866 0.12 5.9/0) 60%),linear-gradient(oklch(.94 .03 322.4),oklch(.94 .03 322.4));--cover-dark:radial-gradient(ellipse 81.6% 83.2% at 52% 18% in oklab,oklch(0.446 0.1 322.4) 0%,oklch(0.446 0.1 322.4/0) 100%),radial-gradient(ellipse 77.8% 81% at 98.4% 12.7% in oklab,oklch(0.356 0.124 5.9) 0%,oklch(0.356 0.124 5.9/0) 100%),radial-gradient(ellipse 87.9% 49.5% at 70.1% 46.9% in oklab,oklch(0.533 0.127 287.5) 0%,oklch(0.533 0.127 287.5/0) 100%),radial-gradient(ellipse 88.3% 78.7% at 37% 13.9% in oklab,oklch(0.352 0.112 256.4) 0%,oklch(0.352 0.112 256.4/0) 100%),radial-gradient(ellipse 65.9% 48% at 56.8% 76.4% in oklab,oklch(0.382 0.101 339.8) 0%,oklch(0.382 0.101 339.8/0) 100%),conic-gradient(from 43.1deg at 22.8% 120% in oklab,oklch(0.538 0.104 5.9/0),oklch(0.538 0.104 5.9/.9) 12%,oklch(0.384 0.13 287.5/.7) 22%,oklch(0.538 0.104 5.9/0) 34%,oklch(0.384 0.13 287.5/.8) 48%,oklch(0.538 0.104 5.9/0) 60%),linear-gradient(oklch(.22 .04 322.4),oklch(.22 .04 322.4))"><div class="card-cover" style="view-transition-name:cover-xhvrxa"><div class="cover-art"></div></div>
+<article class="card-body"><div class="card-meta"><time datetime="2023-03-24T00:00:00.000Z">2023-03-24</time><span class="cat">课程</span></div><h2 class="post-title"><span>数值分析作业 - 线性方程组的直接求解</span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></h2><p class="excerpt">Problem 1
+
+条件数
+
+误差放大因子
+
+
+
+Problem 2
+
+Gauss 消元
+
+列主消元
+
+LU 分解
+由此前的 Gauss 消元过程
+
+
+LUP 分解
+由列主消元过程
+
+
+Problem 3
+
+Gauss 消元
+gaussElimination[A_?SquareMatrixQ, B_?VectorQ] :=
+  Module[{a, b, n, x, sum, xmult}...</p>
+<div class="article-tags"><a class="tag" href="/tags/%E6%95%B0%E5%80%BC%E5%88%86%E6%9E%90/">数值分析</a></div>
+</article>
+<a class="card-cover-link" href="/2023/3/24/Numeric-3/" aria-label="数值分析作业 - 线性方程组的直接求解"></a></div><div class="post-card post has-arrow accent-scope cover-fade" style="--accent-h:194.6;--cover:radial-gradient(ellipse 69.5% 56.8% at 49.4% 74.1% in oklab,oklch(0.781 0.144 194.6) 0%,oklch(0.781 0.144 194.6/0) 100%),radial-gradient(ellipse 89.7% 66.9% at 4.4% 44.3% in oklab,oklch(0.837 0.143 215.7) 0%,oklch(0.837 0.143 215.7/0) 100%),radial-gradient(ellipse 63.1% 53.3% at 97.3% 86.9% in oklab,oklch(0.782 0.128 177.7) 0%,oklch(0.782 0.128 177.7/0) 100%),radial-gradient(ellipse 67.3% 63.7% at 37.7% 5.4% in oklab,oklch(0.824 0.13 253.2) 0%,oklch(0.824 0.13 253.2/0) 100%),radial-gradient(ellipse 88.3% 74.7% at 64.2% 67.5% in oklab,oklch(0.853 0.121 203) 0%,oklch(0.853 0.121 203/0) 100%),linear-gradient(oklch(.94 .03 194.6),oklch(.94 .03 194.6));--cover-dark:radial-gradient(ellipse 69.5% 56.8% at 49.4% 74.1% in oklab,oklch(0.405 0.125 194.6) 0%,oklch(0.405 0.125 194.6/0) 100%),radial-gradient(ellipse 89.7% 66.9% at 4.4% 44.3% in oklab,oklch(0.493 0.124 215.7) 0%,oklch(0.493 0.124 215.7/0) 100%),radial-gradient(ellipse 63.1% 53.3% at 97.3% 86.9% in oklab,oklch(0.406 0.111 177.7) 0%,oklch(0.406 0.111 177.7/0) 100%),radial-gradient(ellipse 67.3% 63.7% at 37.7% 5.4% in oklab,oklch(0.473 0.113 253.2) 0%,oklch(0.473 0.113 253.2/0) 100%),radial-gradient(ellipse 88.3% 74.7% at 64.2% 67.5% in oklab,oklch(0.518 0.104 203) 0%,oklch(0.518 0.104 203/0) 100%),linear-gradient(oklch(.22 .04 194.6),oklch(.22 .04 194.6))"><div class="card-cover" style="view-transition-name:cover-1ks519i"><div class="cover-art"></div></div>
+<article class="card-body"><div class="card-meta"><time datetime="2023-03-18T00:00:00.000Z">2023-03-18</time><span class="cat">课程</span></div><h2 class="post-title"><span>数值分析作业 - 非线性求解方程</span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></h2><p class="excerpt">Problem 1
+
+分析收敛阶:
+
+二分法每步将误差缩小 , 线性收敛, 收敛阶为 , 
+割线法收敛阶为 
+不动点迭代 , 收敛阶为 , 
+不动点迭代 , 收敛阶为 , 
+牛顿法收敛阶为 
+
+先比较收敛阶大小, 收敛阶为  时比较  的大小, 可以判断收敛速度: 
+Problem 2
+
+
+
+
+
+
+
+则牛顿法对应的不动点迭代  阶收敛, 误差满足
+
+Problem 3
+
+
+ 局部收敛
+ 不收...</p>
+<div class="article-tags"><a class="tag" href="/tags/%E6%95%B0%E5%80%BC%E5%88%86%E6%9E%90/">数值分析</a></div>
+</article>
+<a class="card-cover-link" href="/2023/3/18/Numeric-2/" aria-label="数值分析作业 - 非线性求解方程"></a></div><div class="post-card post has-arrow accent-scope cover-fade" style="--accent-h:152;--cover:radial-gradient(ellipse 89.4% 44.1% at 42.3% 15.7% in oklab,oklch(0.759 0.123 152) 0%,oklch(0.759 0.123 152/0) 100%),radial-gradient(ellipse 70.5% 87.5% at 74.8% 88.3% in oklab,oklch(0.787 0.147 177) 0%,oklch(0.787 0.147 177/0) 100%),radial-gradient(ellipse 74% 75.5% at 34.2% 35.5% in oklab,oklch(0.807 0.12 132.1) 0%,oklch(0.807 0.12 132.1/0) 100%),radial-gradient(ellipse 84.5% 64.7% at 12.1% 26.1% in oklab,oklch(0.86 0.101 63.6) 0%,oklch(0.86 0.101 63.6/0) 100%),radial-gradient(ellipse 50.5% 57.1% at 74.4% 90.7% in oklab,oklch(0.867 0.15 162) 0%,oklch(0.867 0.15 162/0) 100%),conic-gradient(from 185.9deg at 57.9% 112.1% in oklab,oklch(0.866 0.12 177/0),oklch(0.866 0.12 177/.9) 12%,oklch(0.768 0.15 132.1/.7) 22%,oklch(0.866 0.12 177/0) 34%,oklch(0.768 0.15 132.1/.8) 48%,oklch(0.866 0.12 177/0) 60%),linear-gradient(oklch(.94 .03 152),oklch(.94 .03 152));--cover-dark:radial-gradient(ellipse 89.4% 44.1% at 42.3% 15.7% in oklab,oklch(0.37 0.107 152) 0%,oklch(0.37 0.107 152/0) 100%),radial-gradient(ellipse 70.5% 87.5% at 74.8% 88.3% in oklab,oklch(0.414 0.127 177) 0%,oklch(0.414 0.127 177/0) 100%),radial-gradient(ellipse 74% 75.5% at 34.2% 35.5% in oklab,oklch(0.414 0.104 132.1) 0%,oklch(0.414 0.104 132.1/0) 100%),radial-gradient(ellipse 84.5% 64.7% at 12.1% 26.1% in oklab,oklch(0.508 0.088 63.6) 0%,oklch(0.508 0.088 63.6/0) 100%),radial-gradient(ellipse 50.5% 57.1% at 74.4% 90.7% in oklab,oklch(0.539 0.13 162) 0%,oklch(0.539 0.13 162/0) 100%),conic-gradient(from 185.9deg at 57.9% 112.1% in oklab,oklch(0.538 0.104 177/0),oklch(0.538 0.104 177/.9) 12%,oklch(0.384 0.13 132.1/.7) 22%,oklch(0.538 0.104 177/0) 34%,oklch(0.384 0.13 132.1/.8) 48%,oklch(0.538 0.104 177/0) 60%),linear-gradient(oklch(.22 .04 152),oklch(.22 .04 152))"><div class="card-cover" style="view-transition-name:cover-14nklk0"><div class="cover-art"></div></div>
+<article class="card-body"><div class="card-meta"><time datetime="2023-03-11T00:00:00.000Z">2023-03-11</time><span class="cat">课程</span></div><h2 class="post-title"><span>数值分析作业 - 浮点运算和误差</span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></h2><p class="excerpt">Problem 1
+
+说明
+
+分析单精度计算 fl(9.4)−fl(9)−fl(0.4) 的结果，并进行计算机实践。
+
+
+
+
+
+
+
+
+
+
+
+Symbol
+Exponent
+mantissa
+
+
+
+
+9.4f
++ 0
+3 + 127 = 10000010
+100101100110011001100110
+
+
+9.0f
++ 0
+3 + 127 = 10000010
+100100000000000...</p>
+<div class="article-tags"><a class="tag" href="/tags/%E6%95%B0%E5%80%BC%E5%88%86%E6%9E%90/">数值分析</a></div>
+</article>
+<a class="card-cover-link" href="/2023/3/11/Numeric-1/" aria-label="数值分析作业 - 浮点运算和误差"></a></div><div class="post-card post has-arrow accent-scope cover-fade" style="--accent-h:32.9;--cover:radial-gradient(ellipse 86.9% 72.7% at 86.6% 80% in oklab,oklch(0.781 0.13 32.9) 0%,oklch(0.781 0.13 32.9/0) 100%),radial-gradient(ellipse 47.9% 45.9% at 15.7% 68.4% in oklab,oklch(0.8 0.147 55.5) 0%,oklch(0.8 0.147 55.5/0) 100%),radial-gradient(ellipse 63.1% 86% at 25.3% 45.3% in oklab,oklch(0.866 0.121 14.9) 0%,oklch(0.866 0.121 14.9/0) 100%),radial-gradient(ellipse 68.6% 64.4% at 44.1% 55.6% in oklab,oklch(0.85 0.09 99.8) 0%,oklch(0.85 0.09 99.8/0) 100%),radial-gradient(ellipse 83.2% 43% at 65.3% 9.4% in oklab,oklch(0.851 0.137 41.9) 0%,oklch(0.851 0.137 41.9/0) 100%),conic-gradient(from 39.5deg at 2.1% 131.4% in oklab,oklch(0.866 0.12 55.5/0),oklch(0.866 0.12 55.5/.9) 12%,oklch(0.768 0.15 14.9/.7) 22%,oklch(0.866 0.12 55.5/0) 34%,oklch(0.768 0.15 14.9/.8) 48%,oklch(0.866 0.12 55.5/0) 60%),linear-gradient(oklch(.94 .03 32.9),oklch(.94 .03 32.9));--cover-dark:radial-gradient(ellipse 86.9% 72.7% at 86.6% 80% in oklab,oklch(0.404 0.112 32.9) 0%,oklch(0.404 0.112 32.9/0) 100%),radial-gradient(ellipse 47.9% 45.9% at 15.7% 68.4% in oklab,oklch(0.432 0.127 55.5) 0%,oklch(0.432 0.127 55.5/0) 100%),radial-gradient(ellipse 63.1% 86% at 25.3% 45.3% in oklab,oklch(0.538 0.105 14.9) 0%,oklch(0.538 0.105 14.9/0) 100%),radial-gradient(ellipse 68.6% 64.4% at 44.1% 55.6% in oklab,oklch(0.403 0.078 99.8) 0%,oklch(0.403 0.078 99.8/0) 100%),radial-gradient(ellipse 83.2% 43% at 65.3% 9.4% in oklab,oklch(0.515 0.119 41.9) 0%,oklch(0.515 0.119 41.9/0) 100%),conic-gradient(from 39.5deg at 2.1% 131.4% in oklab,oklch(0.538 0.104 55.5/0),oklch(0.538 0.104 55.5/.9) 12%,oklch(0.384 0.13 14.9/.7) 22%,oklch(0.538 0.104 55.5/0) 34%,oklch(0.384 0.13 14.9/.8) 48%,oklch(0.538 0.104 55.5/0) 60%),linear-gradient(oklch(.22 .04 32.9),oklch(.22 .04 32.9))"><div class="card-cover" style="view-transition-name:cover-9z2kiq"><div class="cover-art"></div></div>
+<article class="card-body"><div class="card-meta"><time datetime="2023-02-21T00:00:00.000Z">2023-02-21</time><span class="cat">课程</span></div><h2 class="post-title"><span>离散数学速通</span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></h2><p class="excerpt">集合论
+
+集合的三大特征
+
+互异性
+确定性
+无序性
+
+子集, 真子集, 包含, 真包含
+基数 / 势, 有限集, 无限集
+
+可数集, 不可数集, 等势
+
+子集总数, 幂集
+并集, 交集, 差集, 补集, 对称差
+
+
+
+集合运算律 1
+
+
+
+集合运算律 2
+
+计数问题
+
+加法原理, 乘法原理
+排列问题, 组合问题
+
+圆排列
+
+容斥原理, 鸽笼原理
+离散概率, 概率函数
+递归关系
+
+命题逻辑
+
+...</p>
+<div class="article-tags"><a class="tag" href="/tags/%E7%A6%BB%E6%95%A3%E6%95%B0%E5%AD%A6/">离散数学</a></div>
+</article>
+<a class="card-cover-link" href="/2023/2/21/DiscreteMath/" aria-label="离散数学速通"></a></div><div class="post-card post has-arrow accent-scope cover-fade" style="--accent-h:256.2;--cover:radial-gradient(ellipse 80.3% 69.8% at 79.8% 80.4% in oklab,oklch(0.742 0.14 256.2) 0%,oklch(0.742 0.14 256.2/0) 100%),radial-gradient(ellipse 72.6% 45% at 34.8% 31.9% in oklab,oklch(0.832 0.147 282.9) 0%,oklch(0.832 0.147 282.9/0) 100%),radial-gradient(ellipse 81.7% 65.6% at 24.4% 49.5% in oklab,oklch(0.805 0.113 234.8) 0%,oklch(0.805 0.113 234.8/0) 100%),radial-gradient(ellipse 61.8% 47% at 64.7% 83.4% in oklab,oklch(0.84 0.1 175) 0%,oklch(0.84 0.1 175/0) 100%),radial-gradient(ellipse 70.3% 80.8% at 88.9% 87.8% in oklab,oklch(0.77 0.138 266.9) 0%,oklch(0.77 0.138 266.9/0) 100%),linear-gradient(oklch(.94 .03 256.2),oklch(.94 .03 256.2));--cover-dark:radial-gradient(ellipse 80.3% 69.8% at 79.8% 80.4% in oklab,oklch(0.343 0.122 256.2) 0%,oklch(0.343 0.122 256.2/0) 100%),radial-gradient(ellipse 72.6% 45% at 34.8% 31.9% in oklab,oklch(0.484 0.128 282.9) 0%,oklch(0.484 0.128 282.9/0) 100%),radial-gradient(ellipse 81.7% 65.6% at 24.4% 49.5% in oklab,oklch(0.442 0.098 234.8) 0%,oklch(0.442 0.098 234.8/0) 100%),radial-gradient(ellipse 61.8% 47% at 64.7% 83.4% in oklab,oklch(0.498 0.087 175) 0%,oklch(0.498 0.087 175/0) 100%),radial-gradient(ellipse 70.3% 80.8% at 88.9% 87.8% in oklab,oklch(0.387 0.12 266.9) 0%,oklch(0.387 0.12 266.9/0) 100%),linear-gradient(oklch(.22 .04 256.2),oklch(.22 .04 256.2))"><div class="card-cover" style="view-transition-name:cover-879ihf"><div class="cover-art"></div></div>
+<article class="card-body"><div class="card-meta"><time datetime="2023-02-10T00:00:00.000Z">2023-02-10</time><span class="cat">技术</span></div><h2 class="post-title"><span>关于迁移到 Hexo 的技术说明</span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></h2><p class="excerpt">前几天把本站从 Jekyll 迁移到了 Hexo, 原先的网站部署在 archive-2023.duanyll.com 下面说明迁移过程的一些技术问题以供参考.</p>
+<div class="article-tags"><a class="tag" href="/tags/%E5%85%AC%E5%91%8A/">公告</a></div>
+</article>
+<a class="card-cover-link" href="/2023/2/10/Migrate-To-Hexo/" aria-label="关于迁移到 Hexo 的技术说明"></a></div><div class="post-card post has-arrow accent-scope cover-fade" style="--accent-h:317.3;--cover:radial-gradient(ellipse 89.1% 54.7% at 89.4% 49.1% in oklab,oklch(0.801 0.141 317.3) 0%,oklch(0.801 0.141 317.3/0) 100%),radial-gradient(ellipse 53.7% 61% at 97.3% 12.5% in oklab,oklch(0.772 0.144 339.2) 0%,oklch(0.772 0.144 339.2/0) 100%),radial-gradient(ellipse 76.8% 56.6% at 53.7% 29.2% in oklab,oklch(0.772 0.148 299.9) 0%,oklch(0.772 0.148 299.9/0) 100%),radial-gradient(ellipse 69.3% 44.1% at 99.7% 86.1% in oklab,oklch(0.752 0.128 235.7) 0%,oklch(0.752 0.128 235.7/0) 100%),radial-gradient(ellipse 84% 75.3% at 30.6% 83.8% in oklab,oklch(0.774 0.137 326.1) 0%,oklch(0.774 0.137 326.1/0) 100%),linear-gradient(oklch(.94 .03 317.3),oklch(.94 .03 317.3));--cover-dark:radial-gradient(ellipse 89.1% 54.7% at 89.4% 49.1% in oklab,oklch(0.436 0.122 317.3) 0%,oklch(0.436 0.122 317.3/0) 100%),radial-gradient(ellipse 53.7% 61% at 97.3% 12.5% in oklab,oklch(0.39 0.125 339.2) 0%,oklch(0.39 0.125 339.2/0) 100%),radial-gradient(ellipse 76.8% 56.6% at 53.7% 29.2% in oklab,oklch(0.39 0.128 299.9) 0%,oklch(0.39 0.128 299.9/0) 100%),radial-gradient(ellipse 69.3% 44.1% at 99.7% 86.1% in oklab,oklch(0.358 0.111 235.7) 0%,oklch(0.358 0.111 235.7/0) 100%),radial-gradient(ellipse 84% 75.3% at 30.6% 83.8% in oklab,oklch(0.394 0.119 326.1) 0%,oklch(0.394 0.119 326.1/0) 100%),linear-gradient(oklch(.22 .04 317.3),oklch(.22 .04 317.3))"><div class="card-cover" style="view-transition-name:cover-1wumtbf"><div class="cover-art"></div></div>
+<article class="card-body"><div class="card-meta"><time datetime="2022-05-21T00:00:00.000Z">2022-05-21</time><span class="cat">OI</span></div><h2 class="post-title"><span>2022 UESTC ICPC Training for Dynamic Planning</span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></h2><p class="excerpt">http://acm-uestc-edu-cn-s.vpn.uestc.edu.cn:8118/contest/172/summaryhttp://acm-uestc-edu-cn-s.vpn.uestc.edu.cn:8118/contest/172/summary
+A
+首先考虑经典的  LCS 做法:
+
+ 指考虑了  的前  个字符和  的前  个字符的答案. 本题中公式涉及到  长度的...</p>
+<div class="article-tags"><a class="tag" href="/tags/%E9%A2%98%E8%A7%A3/">题解</a><a class="tag" href="/tags/oi/">oi</a><a class="tag" href="/tags/%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92/">动态规划</a></div>
+</article>
+<a class="card-cover-link" href="/2022/5/21/UESTC-ICPC-Training-DP/" aria-label="2022 UESTC ICPC Training for Dynamic Planning"></a></div><div class="post-card post has-arrow accent-scope cover-fade" style="--accent-h:300.8;--cover:radial-gradient(ellipse 79.3% 64.2% at 20.7% 99.4% in oklab,oklch(0.803 0.144 300.8) 0%,oklch(0.803 0.144 300.8/0) 100%),radial-gradient(ellipse 74.7% 41.2% at 53.4% 86.4% in oklab,oklch(0.741 0.146 338) 0%,oklch(0.741 0.146 338/0) 100%),radial-gradient(ellipse 66.2% 61.4% at 48.5% 62.4% in oklab,oklch(0.811 0.124 270.9) 0%,oklch(0.811 0.124 270.9/0) 100%),radial-gradient(ellipse 48.2% 40.1% at 64.8% 68.9% in oklab,oklch(0.798 0.135 11.8) 0%,oklch(0.798 0.135 11.8/0) 100%),radial-gradient(ellipse 81.3% 46.2% at 29.3% 22% in oklab,oklch(0.818 0.126 315.7) 0%,oklch(0.818 0.126 315.7/0) 100%),linear-gradient(16.7deg in oklab,oklch(0.852 0.135 338),oklch(0.782 0.15 300.8) 38%,oklch(0.824 0.09 11.8) 62%,oklch(0.852 0.135 338)),linear-gradient(oklch(.94 .03 300.8),oklch(.94 .03 300.8));--cover-dark:radial-gradient(ellipse 79.3% 64.2% at 20.7% 99.4% in oklab,oklch(0.439 0.124 300.8) 0%,oklch(0.439 0.124 300.8/0) 100%),radial-gradient(ellipse 74.7% 41.2% at 53.4% 86.4% in oklab,oklch(0.342 0.127 338) 0%,oklch(0.342 0.127 338/0) 100%),radial-gradient(ellipse 66.2% 61.4% at 48.5% 62.4% in oklab,oklch(0.451 0.107 270.9) 0%,oklch(0.451 0.107 270.9/0) 100%),radial-gradient(ellipse 48.2% 40.1% at 64.8% 68.9% in oklab,oklch(0.431 0.117 11.8) 0%,oklch(0.431 0.117 11.8/0) 100%),radial-gradient(ellipse 81.3% 46.2% at 29.3% 22% in oklab,oklch(0.462 0.109 315.7) 0%,oklch(0.462 0.109 315.7/0) 100%),linear-gradient(16.7deg in oklab,oklch(0.516 0.117 338),oklch(0.406 0.13 300.8) 38%,oklch(0.472 0.078 11.8) 62%,oklch(0.516 0.117 338)),linear-gradient(oklch(.22 .04 300.8),oklch(.22 .04 300.8))"><div class="card-cover" style="view-transition-name:cover-f993k3"><div class="cover-art"></div></div>
+<article class="card-body"><div class="card-meta"><time datetime="2022-05-21T00:00:00.000Z">2022-05-21</time><span class="cat">OI</span></div><h2 class="post-title"><span>2022 UESTC ICPC Training for Data Structures</span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></h2><p class="excerpt">http://acm-uestc-edu-cn-s.vpn.uestc.edu.cn:8118/contest/171/summaryhttp://acm-uestc-edu-cn-s.vpn.uestc.edu.cn:8118/contest/171/summary
+A
+首先对于每个物品，连续整除 d，匹配到能打开的最小钥匙。在钥匙编号从大到小排序后，可以  完成这一过程。容易理解，要使不...</p>
+<div class="article-tags"><a class="tag" href="/tags/%E9%A2%98%E8%A7%A3/">题解</a><a class="tag" href="/tags/oi/">oi</a><a class="tag" href="/tags/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/">数据结构</a></div>
+</article>
+<a class="card-cover-link" href="/2022/5/21/UESTC-ICPC-Training-Data-Structure/" aria-label="2022 UESTC ICPC Training for Data Structures"></a></div><div class="post-card post has-arrow accent-scope cover-fade" style="--accent-h:86.6;--cover:radial-gradient(ellipse 69.1% 69.1% at 75.3% 87% in oklab,oklch(0.92 0.117 86.6) 0%,oklch(0.92 0.117 86.6/0) 100%),radial-gradient(ellipse 77.5% 47.6% at 11.2% 43% in oklab,oklch(0.824 0.123 116.1) 0%,oklch(0.824 0.123 116.1/0) 100%),radial-gradient(ellipse 60.3% 72.6% at 46.3% 98.1% in oklab,oklch(0.83 0.141 63.1) 0%,oklch(0.83 0.141 63.1/0) 100%),radial-gradient(ellipse 73.7% 42.4% at 70.2% 53.8% in oklab,oklch(0.848 0.102 2.4) 0%,oklch(0.848 0.102 2.4/0) 100%),radial-gradient(ellipse 45.7% 72.4% at 62.1% 12.6% in oklab,oklch(0.863 0.126 98.4) 0%,oklch(0.863 0.126 98.4/0) 100%),linear-gradient(oklch(.94 .03 86.6),oklch(.94 .03 86.6));--cover-dark:radial-gradient(ellipse 69.1% 69.1% at 75.3% 87% in oklab,oklch(0.545 0.102 86.6) 0%,oklch(0.545 0.102 86.6/0) 100%),radial-gradient(ellipse 77.5% 47.6% at 11.2% 43% in oklab,oklch(0.402 0.106 116.1) 0%,oklch(0.402 0.106 116.1/0) 100%),radial-gradient(ellipse 60.3% 72.6% at 46.3% 98.1% in oklab,oklch(0.461 0.122 63.1) 0%,oklch(0.461 0.122 63.1/0) 100%),radial-gradient(ellipse 73.7% 42.4% at 70.2% 53.8% in oklab,oklch(0.51 0.088 2.4) 0%,oklch(0.51 0.088 2.4/0) 100%),radial-gradient(ellipse 45.7% 72.4% at 62.1% 12.6% in oklab,oklch(0.428 0.109 98.4) 0%,oklch(0.428 0.109 98.4/0) 100%),linear-gradient(oklch(.22 .04 86.6),oklch(.22 .04 86.6))"><div class="card-cover" style="view-transition-name:cover-12ssmci"><div class="cover-art"></div></div>
+<article class="card-body"><div class="card-meta"><time datetime="2022-04-30T00:00:00.000Z">2022-04-30</time><span class="cat">OI</span></div><h2 class="post-title"><span>2022 UESTC ICPC Training for Graph</span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></h2><p class="excerpt">http://acm-uestc-edu-cn-s.vpn.uestc.edu.cn:8118/contest/170/summaryhttp://acm-uestc-edu-cn-s.vpn.uestc.edu.cn:8118/contest/170/summary
+A
+POJ2914 Lutece 2710 Minimum Cut
+C
+容易证明只有行号列号之和奇偶性相同的情况下才能到达重...</p>
+<div class="article-tags"><a class="tag" href="/tags/%E9%A2%98%E8%A7%A3/">题解</a><a class="tag" href="/tags/oi/">oi</a><a class="tag" href="/tags/%E5%9B%BE%E8%AE%BA/">图论</a></div>
+</article>
+<a class="card-cover-link" href="/2022/4/30/UESTC-ICPC-Training-Graph/" aria-label="2022 UESTC ICPC Training for Graph"></a></div><div class="post-card post has-arrow accent-scope cover-fade" style="--accent-h:305.9;--cover:radial-gradient(ellipse 47.7% 49.1% at 29.7% 34.7% in oklab,oklch(0.872 0.146 305.9) 0%,oklch(0.872 0.146 305.9/0) 100%),radial-gradient(ellipse 86% 53.5% at 80.5% 44.2% in oklab,oklch(0.773 0.117 336.3) 0%,oklch(0.773 0.117 336.3/0) 100%),radial-gradient(ellipse 75.2% 73% at 16.8% 86.9% in oklab,oklch(0.87 0.122 281.5) 0%,oklch(0.87 0.122 281.5/0) 100%),radial-gradient(ellipse 81.5% 73.4% at 4.8% 19.8% in oklab,oklch(0.854 0.133 248) 0%,oklch(0.854 0.133 248/0) 100%),radial-gradient(ellipse 73.7% 40.5% at 90.9% 44.2% in oklab,oklch(0.782 0.133 318.1) 0%,oklch(0.782 0.133 318.1/0) 100%),linear-gradient(oklch(.94 .03 305.9),oklch(.94 .03 305.9));--cover-dark:radial-gradient(ellipse 47.7% 49.1% at 29.7% 34.7% in oklab,oklch(0.548 0.127 305.9) 0%,oklch(0.548 0.127 305.9/0) 100%),radial-gradient(ellipse 86% 53.5% at 80.5% 44.2% in oklab,oklch(0.392 0.101 336.3) 0%,oklch(0.392 0.101 336.3/0) 100%),radial-gradient(ellipse 75.2% 73% at 16.8% 86.9% in oklab,oklch(0.544 0.105 281.5) 0%,oklch(0.544 0.105 281.5/0) 100%),radial-gradient(ellipse 81.5% 73.4% at 4.8% 19.8% in oklab,oklch(0.519 0.115 248) 0%,oklch(0.519 0.115 248/0) 100%),radial-gradient(ellipse 73.7% 40.5% at 90.9% 44.2% in oklab,oklch(0.406 0.115 318.1) 0%,oklch(0.406 0.115 318.1/0) 100%),linear-gradient(oklch(.22 .04 305.9),oklch(.22 .04 305.9))"><div class="card-cover" style="view-transition-name:cover-18khhe2"><div class="cover-art"></div></div>
+<article class="card-body"><div class="card-meta"><time datetime="2022-04-22T00:00:00.000Z">2022-04-22</time><span class="cat">OI</span></div><h2 class="post-title"><span>洛谷 P4208 Lutece 2726 最小生成树计数模版</span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></h2><p class="excerpt">https://www.luogu.com.cn/problem/P4208https://www.luogu.com.cn/problem/P4208
+题意
+求  个节点,  条边的无向图的不同的最小生成树个数.
+问题本身的性质
+多尝试几个样例可以发现, 同一个图的所有最小生成树中, 相同边权的边的数量是一定相等的.
+通过 Kruscal 算法的贪心过程容易证明这个结论: 从权值最小的边开...</p>
+<div class="article-tags"><a class="tag" href="/tags/%E9%A2%98%E8%A7%A3/">题解</a><a class="tag" href="/tags/oi/">oi</a><a class="tag" href="/tags/%E5%9B%BE%E8%AE%BA/">图论</a></div>
+</article>
+<a class="card-cover-link" href="/2022/4/22/Luogu-P4208/" aria-label="洛谷 P4208 Lutece 2726 最小生成树计数模版"></a></div><div class="post-card post has-arrow accent-scope cover-fade" style="--accent-h:60.1;--cover:radial-gradient(ellipse 67% 62.9% at 28% 28.4% in oklab,oklch(0.792 0.146 60.1) 0%,oklch(0.792 0.146 60.1/0) 100%),radial-gradient(ellipse 70.7% 47.1% at 22.5% 59.9% in oklab,oklch(0.834 0.137 99.2) 0%,oklch(0.834 0.137 99.2/0) 100%),radial-gradient(ellipse 49.9% 64.8% at 29.2% 19.8% in oklab,oklch(0.802 0.119 28.8) 0%,oklch(0.802 0.119 28.8/0) 100%),radial-gradient(ellipse 77.3% 49.3% at 51.5% 42.9% in oklab,oklch(0.812 0.131 2.6) 0%,oklch(0.812 0.131 2.6/0) 100%),radial-gradient(ellipse 85.4% 40.7% at 24.5% 66.1% in oklab,oklch(0.84 0.139 75.7) 0%,oklch(0.84 0.139 75.7/0) 100%),conic-gradient(from 341.4deg at 91.4% 127% in oklab,oklch(0.866 0.12 99.2/0),oklch(0.866 0.12 99.2/.9) 12%,oklch(0.768 0.15 28.8/.7) 22%,oklch(0.866 0.12 99.2/0) 34%,oklch(0.768 0.15 28.8/.8) 48%,oklch(0.866 0.12 99.2/0) 60%),linear-gradient(oklch(.94 .03 60.1),oklch(.94 .03 60.1));--cover-dark:radial-gradient(ellipse 67% 62.9% at 28% 28.4% in oklab,oklch(0.409 0.127 60.1) 0%,oklch(0.409 0.127 60.1/0) 100%),radial-gradient(ellipse 70.7% 47.1% at 22.5% 59.9% in oklab,oklch(0.38 0.119 99.2) 0%,oklch(0.38 0.119 99.2/0) 100%),radial-gradient(ellipse 49.9% 64.8% at 29.2% 19.8% in oklab,oklch(0.437 0.103 28.8) 0%,oklch(0.437 0.103 28.8/0) 100%),radial-gradient(ellipse 77.3% 49.3% at 51.5% 42.9% in oklab,oklch(0.454 0.114 2.6) 0%,oklch(0.454 0.114 2.6/0) 100%),radial-gradient(ellipse 85.4% 40.7% at 24.5% 66.1% in oklab,oklch(0.446 0.12 75.7) 0%,oklch(0.446 0.12 75.7/0) 100%),conic-gradient(from 341.4deg at 91.4% 127% in oklab,oklch(0.538 0.104 99.2/0),oklch(0.538 0.104 99.2/.9) 12%,oklch(0.384 0.13 28.8/.7) 22%,oklch(0.538 0.104 99.2/0) 34%,oklch(0.384 0.13 28.8/.8) 48%,oklch(0.538 0.104 99.2/0) 60%),linear-gradient(oklch(.22 .04 60.1),oklch(.22 .04 60.1))"><div class="card-cover" style="view-transition-name:cover-epsf8s"><div class="cover-art"></div></div>
+<article class="card-body"><div class="card-meta"><time datetime="2022-04-19T00:00:00.000Z">2022-04-19</time><span class="cat">OI</span></div><h2 class="post-title"><span>洛谷 P4716 Lutece 2733 POJ3164 最小树形图模板</span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></h2><p class="excerpt">https://www.luogu.com.cn/problem/P4716https://www.luogu.com.cn/problem/P4716
+题意
+最小树形图是有向图上，从给定的根节点出发到达所有节点的一颗生成树。
+分析
+求解最小树形图的一种算法是的朱刘算法。
+考虑给除根节点外的每个点寻找一条最小的入边，如果找出的入边恰好构成一棵树，则容易证明这样的情况1是最优解。如果找不出入边...</p>
+<div class="article-tags"><a class="tag" href="/tags/%E9%A2%98%E8%A7%A3/">题解</a><a class="tag" href="/tags/oi/">oi</a><a class="tag" href="/tags/%E5%9B%BE%E8%AE%BA/">图论</a></div>
+</article>
+<a class="card-cover-link" href="/2022/4/19/Luogu-P4716/" aria-label="洛谷 P4716 Lutece 2733 POJ3164 最小树形图模板"></a></div></div>
+  
+  <div class='paginator-wrap dis-select'>
+  <a class="extend prev" rel="prev" href="/page/5/"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/4/">4</a><a class="page-number" href="/page/5/">5</a><span class="page-number current">6</span><a class="page-number" href="/page/7/">7</a><a class="page-number" href="/page/8/">8</a><span class="space">&hellip;</span><a class="page-number" href="/page/15/">15</a><a class="extend next" rel="next" href="/page/7/"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+  </div>
+
+
+
+
+      
+      
+<footer class="page-footer reveal fs12"><hr><div class="sitemap"><div class="sitemap-group"><span class="fs14">博客</span><a href="/">近期</a><a href="/categories">分类</a><a href="/tags">标签</a><a href="/archives">归档</a></div><div class="sitemap-group"><span class="fs14">项目</span><a target="_blank" rel="noopener" href="https://github.com/duanyll">开源库</a><a href="/wiki/">文档</a><a target="_blank" rel="noopener" href="https://github.com/duanyll/scoop-bucket">Scoop Bucket</a></div><div class="sitemap-group"><span class="fs14">社交</span><a href="/about/#comments">留言板</a><a target="_blank" rel="noopener" href="https://netunion.org">NetUnion</a><a target="_blank" rel="noopener" href="https://www.travellings.cn/go.html">开往</a></div><div class="sitemap-group"><span class="fs14">更多</span><a href="/about">关于本站</a><a target="_blank" rel="noopener" href="https://github.com/duanyll/duanyll.com-hexo">GitHub 源码</a><a target="_blank" rel="noopener" href="https://duanyll.cloudflareaccess.com">Dashboard</a></div></div><div class="text"><p>本站主题受到 <a target="_blank" rel="noopener" href="https://github.com/xaoxuu/hexo-theme-stellar">Stellar</a> 和 <a target="_blank" rel="noopener" href="https://github.com/cworld1/astro-theme-pure">Pure</a> 的启发。 所有文章除特别声明外，均采用 <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> 许可协议，转载请注明出处。</p>
+</div></footer>
+
+      <div class='float-panel mobile-only blur' style='display:none'>
+  <button type='button' class='sidebar-toggle mobile' onclick='sidebar.toggle()'>
+    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+  </button>
+</div>
+
+    </div>
+  </div>
+  <div class='scripts'>
+    <script type="text/javascript">
+  const stellar = {
+    // 懒加载 css https://github.com/filamentgroup/loadCSS
+    loadCSS: (href, before, media, attributes) => {
+      var doc = window.document;
+      var ss = doc.createElement("link");
+      var ref;
+      if (before) {
+        ref = before;
+      } else {
+        var refs = (doc.body || doc.getElementsByTagName("head")[0]).childNodes;
+        ref = refs[refs.length - 1];
+      }
+      var sheets = doc.styleSheets;
+      if (attributes) {
+        for (var attributeName in attributes) {
+          if (attributes.hasOwnProperty(attributeName)) {
+            ss.setAttribute(attributeName, attributes[attributeName]);
+          }
+        }
+      }
+      ss.rel = "stylesheet";
+      ss.href = href;
+      ss.media = "only x";
+      function ready(cb) {
+        if (doc.body) {
+          return cb();
+        }
+        setTimeout(function () {
+          ready(cb);
+        });
+      }
+      ready(function () {
+        ref.parentNode.insertBefore(ss, before ? ref : ref.nextSibling);
+      });
+      var onloadcssdefined = function (cb) {
+        var resolvedHref = ss.href;
+        var i = sheets.length;
+        while (i--) {
+          if (sheets[i].href === resolvedHref) {
+            return cb();
+          }
+        }
+        setTimeout(function () {
+          onloadcssdefined(cb);
+        });
+      };
+      function loadCB() {
+        if (ss.addEventListener) {
+          ss.removeEventListener("load", loadCB);
+        }
+        ss.media = media || "all";
+      }
+      if (ss.addEventListener) {
+        ss.addEventListener("load", loadCB);
+      }
+      ss.onloadcssdefined = onloadcssdefined;
+      onloadcssdefined(loadCB);
+      return ss;
+    },
+
+    // 从 butterfly 和 volantis 获得灵感
+    loadScript: (src, opt) => new Promise((resolve, reject) => {
+      var script = document.createElement('script');
+      if (src.startsWith('/')){
+        // 主题自己的脚本带上版本号，见 scripts/helpers/asset_version.js
+        src = stellar.config.root + src.substring(1) + '?v=' + stellar.assetVersion;
+      }
+      script.src = src;
+      if (opt) {
+        for (let key of Object.keys(opt)) {
+          script[key] = opt[key]
+        }
+      } else {
+        // 默认异步，如果需要同步，第二个参数传入 {} 即可
+        script.async = true
+      }
+      script.onerror = reject
+      script.onload = script.onreadystatechange = function() {
+        const loadState = this.readyState
+        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+        script.onload = script.onreadystatechange = null
+        resolve()
+      }
+      document.head.appendChild(script)
+    }),
+
+    // https://github.com/jerryc127/hexo-theme-butterfly
+    jQuery: (fn) => {
+      if (typeof jQuery === 'undefined') {
+        stellar.loadScript(stellar.plugins.jQuery).then(fn)
+      } else {
+        fn()
+      }
+    }
+  };
+  stellar.version = '1.21.0';
+  stellar.assetVersion = '6f1d8b7a';
+  stellar.github = 'https://github.com/xaoxuu/hexo-theme-stellar/tree/1.21.0';
+  stellar.config = {
+    date_suffix: {
+      just: '刚刚',
+      min: '分钟前',
+      hour: '小时前',
+      day: '天前',
+      month: '个月前',
+    },
+    root : '/',
+    ghapi: 'https://api.github.com',
+  };
+
+  // required plugins (only load if needs)
+  stellar.plugins = {
+    jQuery: 'https://gcore.jsdelivr.net/npm/jquery@3.6.2/dist/jquery.min.js'
+  };
+
+  if ('local_search') {
+    stellar.search = {};
+    stellar.search.service = 'local_search';
+    if (stellar.search.service == 'local_search') {
+      let service_obj = Object.assign({}, {"field":"all","path":"/search.json","content":true,"sort":"-date"});
+      stellar.search[stellar.search.service] = service_obj;
+    }
+  }
+
+  // stellar js
+  stellar.plugins.stellar = Object.assign({"sites":"/js/plugins/sites.js","friends":"/js/plugins/friends.js","ghinfo":"/js/plugins/ghinfo.js","timeline":"/js/plugins/timeline.js","linkcard":"/js/plugins/linkcard.js","fcircle":"/js/plugins/fcircle.js","weibo":"/js/plugins/weibo.js","memos":"/js/plugins/memos.js"});
+
+  stellar.plugins.marked = Object.assign("https://cdn.bootcdn.net/ajax/libs/marked/4.0.18/marked.min.js");
+  // optional plugins
+  if ('false' == 'true') {
+    stellar.plugins.lazyload = Object.assign({"enable":false,"js":"https://gcore.jsdelivr.net/npm/vanilla-lazyload@17.8.3/dist/lazyload.min.js","transition":"blur"});
+  }
+  if ('' == 'true') {
+    stellar.plugins.scrollreveal = Object.assign({"enable":null,"js":"https://gcore.jsdelivr.net/npm/scrollreveal@4.0.9/dist/scrollreveal.min.js","distance":"8px","duration":500,"interval":100,"scale":1});
+  }
+  if ('true' == 'true') {
+    stellar.plugins.preload = Object.assign({"enable":true,"service":"flying_pages","instant_page":"https://gcore.jsdelivr.net/gh/volantis-x/cdn-volantis@4.1.2/js/instant_page.js","flying_pages":"https://gcore.jsdelivr.net/gh/gijo-varghese/flying-pages@2.1.2/flying-pages.min.js"});
+  }
+  if ('true' == 'true') {
+    stellar.plugins.fancybox = Object.assign({"enable":true,"js":"https://gcore.jsdelivr.net/npm/@fancyapps/ui@4.0/dist/fancybox.umd.js","css":"https://gcore.jsdelivr.net/npm/@fancyapps/ui@4.0/dist/fancybox.css","selector":".md-text.content img:not(.article-footer img)"});
+  }
+  if ('false' == 'true') {
+    stellar.plugins.heti = Object.assign({"enable":false,"css":"https://unpkg.com/heti@0.9.2/umd/heti.min.css","js":"https://unpkg.com/heti@0.9.2/umd/heti-addon.min.js"});
+  }
+  if ('true' == 'true') {
+    stellar.plugins.copycode = Object.assign({"enable":true,"js":"/js/plugins/copycode.js","default_text":"Copy","success_text":"Copied"});
+  }
+  if ('true' == 'true') {
+    stellar.plugins.plot = Object.assign({"enable":true,"js":"/js/plugins/plot.js","plotly":"https://gcore.jsdelivr.net/npm/plotly.js-dist-min@4.1.1/plotly.min.js"});
+  }
+</script>
+
+<!-- required -->
+
+  <script src="/js/main.js?v=6f1d8b7a" async></script>
+
+
+<!-- optional -->
+
+
+
+<!-- inject -->
+
+
+  </div>
+</body>
+</html>

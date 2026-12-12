@@ -1,0 +1,434 @@
+
+<!DOCTYPE html>
+<html lang='zh-CN'>
+
+<head>
+  <meta name="generator" content="Hexo 8.1.2">
+  <meta name="hexo-theme" content="https://github.com/xaoxuu/hexo-theme-stellar/tree/1.21.0">
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+
+  <meta http-equiv='x-dns-prefetch-control' content='on' />
+  <link rel='dns-prefetch' href='https://gcore.jsdelivr.net'>
+  <link rel="preconnect" href="https://gcore.jsdelivr.net" crossorigin>
+  <link rel='dns-prefetch' href='//unpkg.com'>
+
+  <meta name="renderer" content="webkit">
+  <meta name="force-rendering" content="webkit">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+  <meta name="HandheldFriendly" content="True" >
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="theme-color" content="#f8f8f8">
+
+  
+  
+  <title>论亚当斯密悖论——“经济人”和“道德人”的统一 - duanyll</title>
+
+  
+    <meta name="description" content="摘要 亚当·斯密是18世纪著名的苏格兰哲学家和经济学家，著有《国富论》等经济学巨著和《道德情操论》等道德哲学作品。在对亚当·斯密的伦理思想体系的研究中，时常认为亚当·斯密的经济学理论鼓励人无限的追求自利，而道德哲学理论却强调人应当通过“合宜感”来约束自身的自利冲动，二者的矛盾即为“亚当·斯密悖论”，后世多有讨论研究。本文通过探讨亚当·斯密两部著作中“经济人”和“道德人”的行为的内在逻辑联系，尝试通">
+<meta property="og:type" content="article">
+<meta property="og:title" content="论亚当斯密悖论——“经济人”和“道德人”的统一">
+<meta property="og:url" content="https://duanyll.com/2022/6/15/WaterClass-2/">
+<meta property="og:site_name" content="duanyll">
+<meta property="og:description" content="摘要 亚当·斯密是18世纪著名的苏格兰哲学家和经济学家，著有《国富论》等经济学巨著和《道德情操论》等道德哲学作品。在对亚当·斯密的伦理思想体系的研究中，时常认为亚当·斯密的经济学理论鼓励人无限的追求自利，而道德哲学理论却强调人应当通过“合宜感”来约束自身的自利冲动，二者的矛盾即为“亚当·斯密悖论”，后世多有讨论研究。本文通过探讨亚当·斯密两部著作中“经济人”和“道德人”的行为的内在逻辑联系，尝试通">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2022-06-15T00:00:00.000Z">
+<meta property="article:modified_time" content="2022-06-15T00:00:00.000Z">
+<meta property="article:author" content="duanyll">
+<meta property="article:tag" content="通识教育">
+<meta name="twitter:card" content="summary">
+  
+  
+  
+  <meta name="keywords" content="通识教育">
+
+  <!-- feed -->
+  
+    <link rel="alternate" href="/atom.xml" title="duanyll" type="application/atom+xml">
+  
+
+  <link rel="preload" href="/fonts/red-hat-display/red-hat-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+  
+    <link rel="stylesheet" href="/css/main.css?v=6f1d8b7a">
+  
+
+  
+    <link rel="shortcut icon" href="https://cdn.duanyll.com/favicon.ico">
+  
+
+  
+
+  
+
+
+  
+
+  
+    <script>
+      var darkmodeSettings = localStorage.getItem('darkmode') || 'auto';
+      var enableDarkmode = darkmodeSettings == 'true' 
+        || (darkmodeSettings == 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      if (enableDarkmode) {
+        document.documentElement.classList.add('global-darkmode');
+      }
+      window.currentTheme = enableDarkmode ? 'dark' : 'light';
+      // 侧栏的明暗开关按这个属性显示对应的图标
+      document.documentElement.dataset.darkmode = darkmodeSettings;
+    </script>
+  
+</head>
+
+<body class="accent-scope" style="--accent-h:231.3">
+  <script>
+    // 侧栏搜索框下面的彩线（css/_layouts/widgets/search.styl）。要赶在侧栏画出来之前跑：
+    // 把上一页彩线的状态写成这一页过渡的起点，再按时钟定流动的相位，翻页前后就接得上。
+    // 会话存储里记的是色相，空串表示彩虹。
+    (function () {
+      var root = document.documentElement.style;
+      var hue = document.body.style.getPropertyValue('--accent-h').trim();
+      root.setProperty('--line-delay', -(Date.now() % 10000) + 'ms'); // 周期和样式表里的 $line-period 一致
+      try {
+        var prev = sessionStorage.getItem('line') || '';
+        if (prev !== '') {
+          root.setProperty('--line-from-t', 1);
+          // 两页都有强调色时，起点取离这一页色相近的那个角度，转的时候走近路
+          root.setProperty('--line-from-h', hue === '' ? prev : Math.round(+hue + ((prev - hue) % 360 + 540) % 360 - 180));
+        }
+        sessionStorage.setItem('line', hue);
+        // 从往返缓存里回来的页面不会重新跑这段脚本，显示出来时再记一遍
+        addEventListener('pageshow', function () { sessionStorage.setItem('line', hue); });
+      } catch (e) {}
+    })();
+  </script>
+  <div class='wash' aria-hidden='true'></div>
+  
+
+
+  <div class='l_body' id='start'>
+    <aside class='l_left' layout='post'>
+    
+
+  
+
+<header class="header"><div class="logo-wrap"><a class="avatar" href="/about/"><div class="bg" style="opacity:0;background-image:url(https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.4/avatar/round/rainbow64@3x.webp);"></div><img no-lazy class="avatar" src="https://cdn.duanyll.com/android-chrome-192x192.png"></a><a class="title" href="/"><div class="main" ff="title">duanyll</div><div class="sub normal cap">qwq</div><div class="sub hover cap" style="opacity:0"> QWQ</div></a></div>
+
+<nav class="menu dis-select" style="--n:3;--i:0"><span class="pill" aria-hidden="true"></span><a class="nav-item active" href="/">文章</a><a class="nav-item" href="/wiki/">Wiki</a><a class="nav-item" href="/about/">关于</a></nav>
+</header>
+
+
+<div class="widgets">
+<widget class="widget-wrapper search"><div class="widget-body"><div class="search-wrapper" id="search"><form class="search-form"><input type="text" class="search-input" id="search-input" data-filter="/" placeholder="文章搜索"><svg class="ico search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg></form><div id="search-result"></div><div class="search-no-result">没有找到内容！</div></div></div></widget>
+
+
+<widget class="widget-wrapper toc single" id="data-toc"><div class="widget-header cap dis-select"><span class="name">论亚当斯密悖论——“经济人”和“道德人”的统一</span></div><div class="widget-body fs14"><div class="doc-tree active"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%91%98%E8%A6%81"><span class="toc-text">摘要</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BB%AA%E8%AE%BA"><span class="toc-text">绪论</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%BB%8F%E6%B5%8E%E5%AD%A6%E5%92%8C%E4%BC%A6%E7%90%86%E5%AD%A6%E7%9A%84%E5%8F%AF%E6%AF%94%E6%80%A7"><span class="toc-text">经济学和伦理学的可比性</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BB%8F%E7%BA%AA%E4%BA%BA%E5%81%87%E8%AE%BE%E4%B8%AD%E5%AF%B9%E5%88%A9%E5%B7%B1%E7%9A%84%E8%87%AA%E5%8F%91%E7%BA%A6%E6%9D%9F"><span class="toc-text">经纪人假设中对利己的自发约束</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%B8%82%E5%9C%BA%E7%BB%8F%E6%B5%8E%E5%88%B6%E5%BA%A6%E7%9A%84%E4%B8%A4%E4%B8%AA%E6%96%B9%E9%9D%A2"><span class="toc-text">市场经济制度的两个方面</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%AE%88%E5%A4%9C%E4%BA%BA%E6%94%BF%E5%BA%9C%E7%9A%84%E7%BA%A6%E6%9D%9F"><span class="toc-text">守夜人政府的约束</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%B3%95%E5%BE%8B%E4%B8%8D%E6%98%AF%E7%BA%A6%E6%9D%9F%E7%9A%84%E5%8E%9F%E5%9B%A0"><span class="toc-text">法律不是约束的原因</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%90%88%E5%AE%9C%E6%98%AF%E5%88%A9%E5%B7%B1%E4%B8%BB%E4%B9%89%E7%9A%84%E9%81%93%E5%BE%B7"><span class="toc-text">合宜是利己主义的道德</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%88%A9%E5%B7%B1%E7%9A%84%E4%B8%AA%E4%BD%93%E9%9C%80%E8%A6%81%E9%81%93%E5%BE%B7"><span class="toc-text">利己的个体需要道德</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%90%88%E5%AE%9C%E6%84%9F%E8%83%BD%E8%A7%A3%E9%87%8A%E5%88%A9%E5%B7%B1%E7%9A%84%E8%B5%B7%E6%BA%90"><span class="toc-text">合宜感能解释利己的起源</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%85%AC%E6%AD%A3%E7%9A%84%E6%97%81%E8%A7%82%E8%80%85%E7%BA%A6%E6%9D%9F%E4%B8%AA%E4%BA%BA%E7%9A%84%E5%88%A9%E5%B7%B1"><span class="toc-text">公正的旁观者约束个人的利己</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BB%93%E8%AF%AD"><span class="toc-text">结语</span></a></li></ol></div></div></widget>
+
+
+
+
+</div>
+<footer class="footer dis-select"><div class="social-wrap"><a class="social" title="GitHub" href="https://github.com/duanyll" target="_blank" rel="external nofollow noopener noreferrer" aria-label="GitHub"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a><a class="social" title="留言板" href="/about/#comments" rel="noopener noreferrer" aria-label="留言板"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg></a><a class="social" title="RSS" href="/atom.xml" rel="noopener noreferrer" aria-label="RSS"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg></a><a class="social" title="开往" href="https://www.travellings.cn/go.html" target="_blank" rel="external nofollow noopener noreferrer" aria-label="开往"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.1V7a4 4 0 0 0 8 0V3.1"/><path d="m9 15-1-1"/><path d="m15 15 1-1"/><path d="M9 19c-2.8 0-5-2.2-5-5v-4a8 8 0 0 1 16 0v4c0 2.8-2.2 5-5 5Z"/><path d="m8 19-2 3"/><path d="m16 19 2 3"/></svg></a><a class="social" title="切换明暗" href="javascript:darkmode.next()" rel="noopener noreferrer" aria-label="切换明暗"><svg class="ico dm-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v2"/><path d="M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715"/><path d="M16 12a4 4 0 0 0-4-4"/><path d="m19 5-1.256 1.256"/><path d="M20 12h2"/></svg><svg class="ico dm-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg><svg class="ico dm-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></a></div></footer>
+
+    </aside>
+    <div class='l_main'>
+      
+
+      
+        
+
+
+<div class="bread-nav fs12"><div class="left"><div id="breadcrumb"><a class="cap breadcrumb" href="/">主页</a><span class="sep"></span><a class="cap breadcrumb" href="/">文章</a><span class="sep"></span><a class="cap breadcrumb-link" href="/categories/%E6%96%87%E5%AD%97/">文字</a></div></div></div>
+
+<article class='md-text content post'>
+
+<header class="article-header"><div class="article-hero" style="--accent-h:231.3;--cover:radial-gradient(ellipse 72.8% 81.1% at 33.2% 70.8% in oklab,oklch(0.742 0.114 231.3) 0%,oklch(0.742 0.114 231.3/0) 100%),radial-gradient(ellipse 50.1% 55.6% at 40.6% 52.3% in oklab,oklch(0.768 0.143 254.8) 0%,oklch(0.768 0.143 254.8/0) 100%),radial-gradient(ellipse 80% 79.9% at 28.6% 19.7% in oklab,oklch(0.863 0.122 212.5) 0%,oklch(0.863 0.122 212.5/0) 100%),radial-gradient(ellipse 86.7% 79.5% at 48% 16.2% in oklab,oklch(0.876 0.115 165.6) 0%,oklch(0.876 0.115 165.6/0) 100%),radial-gradient(ellipse 87% 51.4% at 76.5% 6.3% in oklab,oklch(0.86 0.142 240.7) 0%,oklch(0.86 0.142 240.7/0) 100%),conic-gradient(from 22.2deg at 24.4% 114% in oklab,oklch(0.866 0.12 254.8/0),oklch(0.866 0.12 254.8/.9) 12%,oklch(0.768 0.15 212.5/.7) 22%,oklch(0.866 0.12 254.8/0) 34%,oklch(0.768 0.15 212.5/.8) 48%,oklch(0.866 0.12 254.8/0) 60%),linear-gradient(oklch(.94 .03 231.3),oklch(.94 .03 231.3));--cover-dark:radial-gradient(ellipse 72.8% 81.1% at 33.2% 70.8% in oklab,oklch(0.344 0.099 231.3) 0%,oklch(0.344 0.099 231.3/0) 100%),radial-gradient(ellipse 50.1% 55.6% at 40.6% 52.3% in oklab,oklch(0.383 0.124 254.8) 0%,oklch(0.383 0.124 254.8/0) 100%),radial-gradient(ellipse 80% 79.9% at 28.6% 19.7% in oklab,oklch(0.533 0.106 212.5) 0%,oklch(0.533 0.106 212.5/0) 100%),radial-gradient(ellipse 86.7% 79.5% at 48% 16.2% in oklab,oklch(0.554 0.1 165.6) 0%,oklch(0.554 0.1 165.6/0) 100%),radial-gradient(ellipse 87% 51.4% at 76.5% 6.3% in oklab,oklch(0.529 0.123 240.7) 0%,oklch(0.529 0.123 240.7/0) 100%),conic-gradient(from 22.2deg at 24.4% 114% in oklab,oklch(0.538 0.104 254.8/0),oklch(0.538 0.104 254.8/.9) 12%,oklch(0.384 0.13 212.5/.7) 22%,oklch(0.538 0.104 254.8/0) 34%,oklch(0.384 0.13 212.5/.8) 48%,oklch(0.538 0.104 254.8/0) 60%),linear-gradient(oklch(.22 .04 231.3),oklch(.22 .04 231.3));view-transition-name:cover-1yvqg85"><div class="hero-glow cover-art"></div><div class="cover-art"></div></div><div class="article-meta"><span title="发布于"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg>隐藏文章 · <time datetime="2022-06-15T00:00:00.000Z">2022-06-15</time></span><span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>约 12 分钟</span></div><h1 class="article-title"><span>论亚当斯密悖论——“经济人”和“道德人”的统一</span></h1>
+<div class="article-tags"><span class="tag">通识教育</span></div>
+</header>
+
+
+<h2 id="摘要">摘要</h2>
+<p>亚当·斯密是18世纪著名的苏格兰哲学家和经济学家，著有《国富论》等经济学巨著和《道德情操论》等道德哲学作品。在对亚当·斯密的伦理思想体系的研究中，时常认为亚当·斯密的经济学理论鼓励人无限的追求自利，而道德哲学理论却强调人应当通过“合宜感”来约束自身的自利冲动，二者的矛盾即为“亚当·斯密悖论”，后世多有讨论研究。本文通过探讨亚当·斯密两部著作中“经济人”和“道德人”的行为的内在逻辑联系，尝试通过斯密本身的逻辑对矛盾作出阐释，论证人的自利和同情冲动可以和谐统一。</p>
+<p>关键词：亚当斯密、伦理学</p>
+<h2 id="绪论">绪论</h2>
+<p>亚当·斯密作为18世纪著名的经济学家，一生著有《国富论》等等在现代经济学学科中具有奠基性作用的著作，为后世的自由贸易理论、资本主义理论和自由主义理论奠定了基础。作为伦理学教授，斯密还著有《道德情操论》等道德哲学作品，阐述了斯密基于“同情心”和“合宜感”的道德理论。斯密在《国富论》中描绘了一个坚持自由主义、任何行动以利己出发的“经济人”形象，但在《道德情操论》中，斯密却认为人应当在“合宜感”的约束下，做出利他的行为。在对斯密的研究中，人们时常把两种观点对立起来，认为斯密在伦理学中称颂的道德与经济学中提倡的行为是矛盾的，这样的矛盾被称作“亚当·斯密”悖论。</p>
+<p>实际上，通过对斯密的理论的深入解读，可以发现，斯密的“经济人”假设本身并不完全是无限制的自私自利者，而“道德人”所受到的“合宜感”约束也是通过类比“看不见的手”的机制运作的。因此，斯密的经济学理论体系和伦理学理论体系能够得到统一，二者并不存在尖锐的矛盾。</p>
+<h3 id="经济学和伦理学的可比性">经济学和伦理学的可比性</h3>
+<p>要想探讨斯密的“经济人”和“道德人”是否矛盾，必须回答一个问题：“经济人”是否可以具有道德？换句话说，一种经济学理论是否蕴含一种道德判断？</p>
+<p>回答这个问题是困难的 。一方面，为了做到“公正客观”的研究，研究者需要在一个客观的情景中隐藏自身的主观价值判断；但另一方面，经济学研究的对象即人类的行为，要求研究者最终对对象的行为是否符合其理论、是否道德做出实际的判断。诸多经济学家认为经济学应当是一门类似于数学和物理学的、有客观的演绎推理过程构成的纯粹科学，处于一种“道德中立”的状态。相比法学等社会科学，经济学在理论假设上往往采用“理想模型”的概念，如马克思·韦伯 所说，“经济理论所作的假定几乎没有同事实完全一致过，但与之有不同程度的近似。”纯粹的经济学理论总是假定经济利益具有支配左右，并且设法排除政治、文化、伦理等因素的影响，既不能完全描述现实，又不是一种道德命令。因此，存粹的经济学理论可以坚持“非道德“的评价。</p>
+<p>但同时，马克思·韦伯又指出，经济理论“最直接并且常常是唯一的目的，就是要对国家经济政治政策的有关措施做出价值判断”。于是在经济学的讨论中，不可能完全排除价值判断。除了亚当·斯密，后世的经济学大师多在道德哲学方面颇有见解。经济学家不会抛弃道德诉求和道德关怀。因此，对斯密的“经济人”假设做出道德上的分析和评价是有意义的，可以探讨这样的经济话题中隐含的道德诉求。</p>
+<h2 id="经纪人假设中对利己的自发约束">经纪人假设中对利己的自发约束</h2>
+<p>深入解读《国富论》中“看不见的手”的思想，我们可以从斯密自身的论述逻辑中发现，斯密的“经济人”不能做到无限制的利己，他的利己行为应当受到一定的约束。</p>
+<h3 id="市场经济制度的两个方面">市场经济制度的两个方面</h3>
+<p>斯密本人在《国富论》中，对“看不见的手”这样的市场调节的运作机制做出了很好的解释 ：“他偏好维持国内生产甚于国外生产，只因为他想确保自己的资本安全；他努力使它的产出尽可能有最大价值，为的只是想尽可能增加他自己的利益；结果，在这种场合，和其他许多场合一样，他宛如被一只看不见的手引导，增进了一个在其意图之外的目的……”也就是说，在充分自由的市场中，一个人利己的动机，可以达到利他的结果。</p>
+<p>斯密意识到了，只有在特定的制度环境中，在自由的市场中，“看不见的手”才能够发挥作用；这暗示着如果不具有合适的市场制度，利己的动机并不一定能达到利他的结果。斯密对市场经济制度的见解实际上应当分为两个方面，一是人利己的行为动机，二是容纳人的动机的制度框架。事实上，制度框架的约束给人的行为划定了边界，对利己的人的行为具有着决定性的影响 。于是，有必要提出问题：在怎样的制度中，“看不见的手”才能发挥作用，人的利己动机才能转化为利他的结果呢？</p>
+<h3 id="守夜人政府的约束">守夜人政府的约束</h3>
+<p>尽管斯密本人在《国富论》一书中并没有强调“制度”一词，但斯密已经对自由市场经济需要的制度体系做出了设想和倡议。斯密认为统治者不必时刻考虑如何为人民谋福祉，而他能实施的最能提升人民福祉的政策就是自由放任，让市场自由运作。然而，在自由放任市场运作的大背景下，仍有事务是统治者不得不承担的，即为斯密提出的“君主的三项职责”，包括：第一，保护社会免于其他独立社会的暴力入侵；第二，尽可能保护社会中的每一个成员不受其他成员的不义伤害和压迫，要建立一套严正的司法机关；第三，建设和维持某些公共设施，这些设施只有由大社会运营时才能有足够的效率来弥补支出。这样的统治者实际上就是西方古典自由主义学说的“守夜人政府”。</p>
+<p>斯密的对政府的要求重点在于要政治减少对经济的干预，而从斯密为政府保留的职能中可以解读出市场经济制度的前提。首先，市场经济体系需要得到政治的保障，需要军队来保护其不受外敌侵犯，需要法律来保障其公正性，需要政府来维护小团体不能做到的事业等等，“看不见的手”要受到“看得见的手”的保护，而这只“看得见的手”绝不能是利己的。也就是说，并不是市场中的每一个要素都要是利己的，尽管政府要尽量淡出市场，但市场离不开政府，而政府不能是利己的。其次，市场中要有严正的司法机关来防止每个人受到其他人的侵害和压迫，那么市场中的每个人都要受到司法机关的规制。这样，如果一个人不能约束自身的利己动机，导致他侵害和压迫了他人，直接违背了利他的最终目的，“严正的司法机关”将对这种行为严惩不贷，结果是这样的个体不得不退出市场。因此，市场中活动的人的利己心必然存在一个限度和共识。</p>
+<h3 id="法律不是约束的原因">法律不是约束的原因</h3>
+<p>由此，我们会自然地提出一个问题：这样对利己心的限度是怎样决定的呢？法律并不能是这个问题的答案，这样实际上是颠倒了因果。法律的本质是将已经被社会认可的行为准则明确化、规范化，使其可以被国家的暴力机器所执行。所以，要有法律来约束利己心，实际上是社会上对利己心的限度已经达成了共识。为达到有关“利己”的共识，需要一种能够兼容“利己”动机和行为的道德体系，才能在这样的道德的指导下建立法律，并遵照法律执行。</p>
+<p>由此可见，要使得经济上看不见的手能够发挥作用，实际上是要求着道德上能够存在一种理论能够对人的利己心加以限制，斯密的经济理论中的利己，在道德的方面来看绝不能是无限制的。从道德的角度看，怎样寻找这样的能容忍“利己”的道德体系呢？</p>
+<h2 id="合宜是利己主义的道德">合宜是利己主义的道德</h2>
+<p>在《道德情操论》中斯密提倡将“合宜感”作为美德的基础。“合宜感”既不是彻底利己的道德，也不是彻底利他的道德，“合宜感”能够解释利己动机的起源，还能通过“公正的旁观者”对利己行为做出约束，能成为自由市场经济所需求的道德根基。</p>
+<h3 id="利己的个体需要道德">利己的个体需要道德</h3>
+<p>关于如何从利己的根本衍生出利他的结果，从道德的层面上来看，可以做出一些粗略的解释。如果一个人是自利的，意味着他要被爱，否则他就难以从其他人处获取利益。要被爱，就要值得被爱。怎样的人值得被爱呢？是拥有金钱和权力的人吗？斯密认为大众的朴素价值观很容易否决这样的观点 ：“我们对智慧与美德感到的那种尊敬，和我们队财富与显贵怀有的那种尊敬，无疑有所不同；而且要区分这种不同，也不需要有很高明的识别能力。”因此，获取被爱的正当途径，应当是通过智慧和美德来使一个人值得被爱，所以，利己的个体需要有道德。</p>
+<p>怎样的道德适合利己的个体？斯密对前人的道德哲学理论做出了归纳，将其分为三类。第一类是审慎的道德，代表着几乎无限制的利己主义；第二类是慈善的道德，代表着几乎无条件的利他主义，第三类则是斯密拥护的合宜的道德，在利己和利他之间取得了某种平衡。审慎的道德不适合市场经济，因为他完全忽视了他人的利益，甚至有可能直接导致对他人的伤害，有违整体繁荣的宗旨。而慈善的道德也不适合市场经济，在斯密的理论体系中，出于利己动机的总体结果会比出于利他动机的更好，而且每个人都最了解自身的需求，不应将个体的利益最大化托付给别人。只有合宜的道德能够贴合市场经济的需求。</p>
+<h3 id="合宜感能解释利己的起源">合宜感能解释利己的起源</h3>
+<p>斯密认为同情感（Sympathy）是人的一种基本情感。斯密所说的同情不不仅仅指代对弱者、对悲观事物的同情、怜悯之感（Pity, Compassion），还泛指与任何一种情感共鸣，从而产生相同的情感的体验。人与人之间彼此同情能够产生快感。通过他人的情感与自身的情感是否相合，能否带来同情的快感，就可以评论某人的情感是否合宜。关于如何评判某种感情合宜与否，斯密举了一个例子：“因我们的身体处千某种状态或倾向而产生的情感，任何强烈的表达，都是不得体的。狼吞虎咽的吃相普遍被认为是一项不礼貌的行为。然而，我们对饥饿，还是多少有些同情感。看到我们的同伴吃得津津有味，让我们觉得愉快；而所有难以咽下的表情，都会惹我们不快。”这个例子说明，相比于其他外在的道德、法律和规范等等评价标准，合宜感基于人的内在性质，更加地具有客观性，更少的具有历时性，是一种本质上的评判标准。</p>
+<p>斯密发现了人们对悲伤和快乐的同情存在差别：“虽然我们对悲伤的同情感通常比对快乐的同情感更为强烈，但悲伤的同情感通常远远不如主要当事人自然感觉到的悲伤那般强烈。……对于悲伤的同情与悲伤本身从来不会全然相同。”人的感情上的自发的不对等，导致顺境中的人比逆境中的人更容易获得人们的赞许，赢得更多的同情的快感。于是，为了获得更多同情的快感，人们有了雄心壮志，具备了利己的动机：要让自己更成功，才能获得更多的同情。</p>
+<h3 id="公正的旁观者约束个人的利己">公正的旁观者约束个人的利己</h3>
+<p>在斯密的道德哲学体系中，个人期望自利的合宜是如何转化为能促进社会和谐与分工、促进整体繁荣的，具有社会意义的同情心呢？斯密假设存在“公正的旁观者”，或解释为“他人的客观公正的价值观”，或用斯密书中常用的表述“‘自然女神’在全社会中的普遍意志”，或类比利维坦的社会意志。社会意义的同情心对个人实施监督的过程，可以简要概括为，人类社会道德的具现化就是通过他人对自身行为的评价而展现。如果一种行为伤害了他人的利益，在他人的利己主义观念下，势必不会给出好的评价。斯密举出了一个例子：“对他人实际有什么感受，或应该有什么感受，或在某种情况下肯定会有什么感受的顾虑与尊重，是唯一能够在大多数场合，把所有那些叛乱暴动的激情威吓镇压成公正的旁观者能够体谅与赞许的那种色调与性质的道理。”这段用词繁复的阐述说明了在“公正的旁观者”的监督下，偏激的、有害的情感受到了压制。</p>
+<p>若要深究斯密的“公正的旁观者”概念，应该要意识到，斯密的旁观者不仅仅只是独立于行为人的其他人，不仅仅有其他人对行为人的行为做出赞同或反对的道德评价，行为人在内心中已经假设了一个“公正的旁观者”，这个内心的旁观者对自我行为做出道德评判。正是得益于这个内心的旁观者预先评估社会对自身行为做出的评价，才能阻止不合宜的行为的发生。也就是说，一个人对自己的行为做出道德评判时，会将自己分裂为两个角色，一是被评判的行为者，二是进行评价的旁观者。这个内心的旁观者将他人的道德评判规则设置为自身的道德标准，通过想象和推测对自己的行为做出赞同或者反对的道德评价。这个内心的旁观者的评判依据，需要建立在全社会对整体繁荣的一致共识上，才能有足够的力量做到“公正”，才能克服个人的利己主义的消极方面。</p>
+<p>由此可见，斯密所言的“公正”，与更为古老的道德，如古希腊道德提倡的绝对理性的“公正”，基督教解释的反映上帝的神圣意志的“公正”，都有所区别。斯密公正概念非常简单，只需要“不适用自己看待两种对立的利益时所天然具有的眼光，而是用他人天然具有的眼光来考虑”。不是要求用“己所不欲，勿施于人”那样对所有的当事人做全面的换位思考，而只需要站在非当事人的角度来选择态度和做出评价。这样的“公正”反而更能具备客观和理性，相较于单纯利他的动机，更能具有客观性和普遍性。向社会推行这样的道德观念，更能提升社会的整体道德水准。</p>
+<p>客观存在的和内心假设的“公正”的旁观者，通过合宜感的渠道，正如市场经济中看不见的手，对人的利己动机做出了规制，使其可以得到利他的结果。</p>
+<h2 id="结语">结语</h2>
+<p>古往今来，在几乎一切的人类社会中，利他的动机和行为都能被称为一种美德，受到褒扬。然而，在斯密之前的诸多道德理论的实践中，受制于有限的生产能力，以及人性中的种种天然因素，利他的道德的推行总是受到阻力。亚当·斯密在经济学领域和道德哲学领域的重大发现，阐明了利己的动机在一定的条件和环境下也能达到利他的结果，能比以单纯利他为基础的道德观念具备更强的可实施性。依托受合宜限制的利己心建立的自由市场经济，成为了资本主义的理论基础。斯密的“经济人”和“道德人”的运作方式是统一的，都是在有条件的利己驱动下实现利他的结果，这对所谓“亚当·斯密悖论”做出了一种回应。</p>
+
+
+
+<div class="article-footer"><section class="copyright-card" style="--marks:3"><div class="cc-title">论亚当斯密悖论——“经济人”和“道德人”的统一</div><button type="button" class="cc-url" data-copy="https://duanyll.com/2022/6/15/WaterClass-2/" data-toast="复制成功" title="复制链接">https://duanyll.com/2022/6/15/WaterClass-2/</button><dl class="cc-meta"><div><dt>作者</dt><dd>duanyll</dd></div><div><dt>发布于</dt><dd><time datetime="2022-06-15T00:00:00.000Z">2022-06-15</time></dd></div><div><dt>许可协议</dt><dd><a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="license noopener" title="本文采用 署名-相同方式共享 4.0 国际 许可协议，转载请注明出处。">CC BY-SA 4.0</a></dd></div></dl><div class="cc-actions dis-select"><button type="button" class="cc-btn" title="微信扫码" aria-label="微信扫码" data-qr><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></svg></button><a class="cc-btn" title="分享到微博" aria-label="分享到微博" href="https://service.weibo.com/share/share.php?url=https%3A%2F%2Fduanyll.com%2F2022%2F6%2F15%2FWaterClass-2%2F&title=%E8%AE%BA%E4%BA%9A%E5%BD%93%E6%96%AF%E5%AF%86%E6%82%96%E8%AE%BA%E2%80%94%E2%80%94%E2%80%9C%E7%BB%8F%E6%B5%8E%E4%BA%BA%E2%80%9D%E5%92%8C%E2%80%9C%E9%81%93%E5%BE%B7%E4%BA%BA%E2%80%9D%E7%9A%84%E7%BB%9F%E4%B8%80%20-%20duanyll" target="_blank" rel="external nofollow noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10.098 20.323c-3.977.391-7.414-1.406-7.672-4.02-.259-2.609 2.759-5.047 6.74-5.441 3.979-.394 7.413 1.404 7.671 4.018.259 2.6-2.759 5.049-6.737 5.439l-.002.004zM9.05 17.219c-.384.616-1.208.884-1.829.602-.612-.279-.793-.991-.406-1.593.379-.595 1.176-.861 1.793-.601.622.263.82.972.442 1.592zm1.27-1.627c-.141.237-.449.353-.689.253-.236-.09-.313-.361-.177-.586.138-.227.436-.346.672-.24.239.09.315.36.18.601l.014-.028zm.176-2.719c-1.893-.493-4.033.45-4.857 2.118-.836 1.704-.026 3.591 1.886 4.21 1.983.64 4.318-.341 5.132-2.179.8-1.793-.201-3.642-2.161-4.149zm7.563-1.224c-.346-.105-.57-.18-.405-.615.375-.977.42-1.804 0-2.404-.781-1.112-2.915-1.053-5.364-.03 0 0-.766.331-.571-.271.376-1.217.315-2.224-.27-2.809-1.338-1.337-4.869.045-7.888 3.08C1.309 10.87 0 13.273 0 15.348c0 3.981 5.099 6.395 10.086 6.395 6.536 0 10.888-3.801 10.888-6.82 0-1.822-1.547-2.854-2.915-3.284v.01zm1.908-5.092c-.766-.856-1.908-1.187-2.96-.962-.436.09-.706.511-.616.932.09.42.511.691.932.602.511-.105 1.067.044 1.442.465.376.421.466.977.316 1.473-.136.406.089.856.51.992.405.119.857-.105.992-.512.33-1.021.12-2.178-.646-3.035l.03.045zm2.418-2.195c-1.576-1.757-3.905-2.419-6.054-1.968-.496.104-.812.587-.706 1.081.104.496.586.813 1.082.707 1.532-.331 3.185.15 4.296 1.383 1.112 1.246 1.429 2.943.947 4.416-.165.48.106 1.007.586 1.157.479.165.991-.104 1.157-.586.675-2.088.241-4.478-1.338-6.235l.03.045z"/></svg></a><a class="cc-btn" title="邮件分享" aria-label="邮件分享" href="mailto:?subject=%E8%AE%BA%E4%BA%9A%E5%BD%93%E6%96%AF%E5%AF%86%E6%82%96%E8%AE%BA%E2%80%94%E2%80%94%E2%80%9C%E7%BB%8F%E6%B5%8E%E4%BA%BA%E2%80%9D%E5%92%8C%E2%80%9C%E9%81%93%E5%BE%B7%E4%BA%BA%E2%80%9D%E7%9A%84%E7%BB%9F%E4%B8%80%20-%20duanyll&amp;body=https%3A%2F%2Fduanyll.com%2F2022%2F6%2F15%2FWaterClass-2%2F"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg></a><button type="button" class="cc-btn" title="复制链接" aria-label="复制链接" data-copy="https://duanyll.com/2022/6/15/WaterClass-2/" data-toast="复制成功"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13"/><path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11"/><path d="m9 15 6-6"/></svg></button><button type="button" class="cc-btn" title="打印" aria-label="打印" onclick="window.print()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg></button><a class="cc-btn" title="查看源码" aria-label="查看源码" href="https://github.com/duanyll/duanyll.com-hexo/blob/master/source/_posts/literature/2022-6-15-WaterClass-2.md" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg></a><a class="cc-star" href="https://github.com/duanyll/duanyll.com-hexo" target="_blank" rel="noopener" title="喜欢这个网站？在 GitHub 上给它一个 Star 吧！"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z"/></svg><span>Star</span><span class="count"></span></a></div><div class="cc-qr" hidden><img alt="" data-src="https://api.qrserver.com/v1/create-qr-code/?size=256x256&amp;data=https%3A%2F%2Fduanyll.com%2F2022%2F6%2F15%2FWaterClass-2%2F"></div><div class="cc-mark cc-circles"><svg class="ico" viewBox="5.5 -3.5 64 64" fill="currentColor" aria-hidden="true"><path d="M37.441-3.5c8.951,0,16.572,3.125,22.857,9.372c3.008,3.009,5.295,6.448,6.857,10.314 c1.561,3.867,2.344,7.971,2.344,12.314c0,4.381-0.773,8.486-2.314,12.313c-1.543,3.828-3.82,7.21-6.828,10.143 c-3.123,3.085-6.666,5.448-10.629,7.086c-3.961,1.638-8.057,2.457-12.285,2.457s-8.276-0.808-12.143-2.429 c-3.866-1.618-7.333-3.961-10.4-7.027c-3.067-3.066-5.4-6.524-7-10.372S5.5,32.767,5.5,28.5c0-4.229,0.809-8.295,2.428-12.2 c1.619-3.905,3.972-7.4,7.057-10.486C21.08-0.394,28.565-3.5,37.441-3.5z M37.557,2.272c-7.314,0-13.467,2.553-18.458,7.657 c-2.515,2.553-4.448,5.419-5.8,8.6c-1.354,3.181-2.029,6.505-2.029,9.972c0,3.429,0.675,6.734,2.029,9.913 c1.353,3.183,3.285,6.021,5.8,8.516c2.514,2.496,5.351,4.399,8.515,5.715c3.161,1.314,6.476,1.971,9.943,1.971 c3.428,0,6.75-0.665,9.973-1.999c3.219-1.335,6.121-3.257,8.713-5.771c4.99-4.876,7.484-10.99,7.484-18.344 c0-3.543-0.648-6.895-1.943-10.057c-1.293-3.162-3.18-5.98-5.654-8.458C50.984,4.844,44.795,2.272,37.557,2.272z M37.156,23.187 l-4.287,2.229c-0.458-0.951-1.019-1.619-1.685-2c-0.667-0.38-1.286-0.571-1.858-0.571c-2.856,0-4.286,1.885-4.286,5.657 c0,1.714,0.362,3.084,1.085,4.113c0.724,1.029,1.791,1.544,3.201,1.544c1.867,0,3.181-0.915,3.944-2.743l3.942,2 c-0.838,1.563-2,2.791-3.486,3.686c-1.484,0.896-3.123,1.343-4.914,1.343c-2.857,0-5.163-0.875-6.915-2.629 c-1.752-1.752-2.628-4.19-2.628-7.313c0-3.048,0.886-5.466,2.657-7.257c1.771-1.79,4.009-2.686,6.715-2.686 C32.604,18.558,35.441,20.101,37.156,23.187z M55.613,23.187l-4.229,2.229c-0.457-0.951-1.02-1.619-1.686-2 c-0.668-0.38-1.307-0.571-1.914-0.571c-2.857,0-4.287,1.885-4.287,5.657c0,1.714,0.363,3.084,1.086,4.113 c0.723,1.029,1.789,1.544,3.201,1.544c1.865,0,3.18-0.915,3.941-2.743l4,2c-0.875,1.563-2.057,2.791-3.541,3.686 c-1.486,0.896-3.105,1.343-4.857,1.343c-2.896,0-5.209-0.875-6.941-2.629c-1.736-1.752-2.602-4.19-2.602-7.313 c0-3.048,0.885-5.466,2.658-7.257c1.77-1.79,4.008-2.686,6.713-2.686C51.117,18.558,53.938,20.101,55.613,23.187z"/></svg><svg class="ico" viewBox="5.5 -3.5 64 64" fill="currentColor" aria-hidden="true"><path d="M37.443-3.5c8.988,0,16.57,3.085,22.742,9.257C66.393,11.967,69.5,19.548,69.5,28.5c0,8.991-3.049,16.476-9.145,22.456 C53.879,57.319,46.242,60.5,37.443,60.5c-8.649,0-16.153-3.144-22.514-9.43C8.644,44.784,5.5,37.262,5.5,28.5 c0-8.761,3.144-16.342,9.429-22.742C21.101-0.415,28.604-3.5,37.443-3.5z M37.557,2.272c-7.276,0-13.428,2.553-18.457,7.657 c-5.22,5.334-7.829,11.525-7.829,18.572c0,7.086,2.59,13.22,7.77,18.398c5.181,5.182,11.352,7.771,18.514,7.771 c7.123,0,13.334-2.607,18.629-7.828c5.029-4.838,7.543-10.952,7.543-18.343c0-7.276-2.553-13.465-7.656-18.571 C50.967,4.824,44.795,2.272,37.557,2.272z M46.129,20.557v13.085h-3.656v15.542h-9.944V33.643h-3.656V20.557 c0-0.572,0.2-1.057,0.599-1.457c0.401-0.399,0.887-0.6,1.457-0.6h13.144c0.533,0,1.01,0.2,1.428,0.6 C45.918,19.5,46.129,19.986,46.129,20.557z M33.042,12.329c0-3.008,1.485-4.514,4.458-4.514s4.457,1.504,4.457,4.514 c0,2.971-1.486,4.457-4.457,4.457S33.042,15.3,33.042,12.329z"/></svg><svg class="ico" viewBox="5.5 -3.5 64 64" fill="currentColor" aria-hidden="true"><path d="M37.443-3.5c8.951,0,16.531,3.105,22.742,9.315C66.393,11.987,69.5,19.548,69.5,28.5c0,8.954-3.049,16.457-9.145,22.514 C53.918,57.338,46.279,60.5,37.443,60.5c-8.649,0-16.153-3.143-22.514-9.429C8.644,44.786,5.5,37.264,5.5,28.501 c0-8.723,3.144-16.285,9.429-22.685C21.138-0.395,28.643-3.5,37.443-3.5z M37.557,2.272c-7.276,0-13.428,2.572-18.457,7.715 c-5.22,5.296-7.829,11.467-7.829,18.513c0,7.125,2.59,13.257,7.77,18.4c5.181,5.182,11.352,7.771,18.514,7.771 c7.123,0,13.334-2.609,18.629-7.828c5.029-4.876,7.543-10.99,7.543-18.343c0-7.313-2.553-13.485-7.656-18.513 C51.004,4.842,44.832,2.272,37.557,2.272z M23.271,23.985c0.609-3.924,2.189-6.962,4.742-9.114 c2.552-2.152,5.656-3.228,9.314-3.228c5.027,0,9.029,1.62,12,4.856c2.971,3.238,4.457,7.391,4.457,12.457 c0,4.915-1.543,9-4.627,12.256c-3.088,3.256-7.086,4.886-12.002,4.886c-3.619,0-6.743-1.085-9.371-3.257 c-2.629-2.172-4.209-5.257-4.743-9.257H31.1c0.19,3.886,2.533,5.829,7.029,5.829c2.246,0,4.057-0.972,5.428-2.914 c1.373-1.942,2.059-4.534,2.059-7.771c0-3.391-0.629-5.971-1.885-7.743c-1.258-1.771-3.066-2.657-5.43-2.657 c-4.268,0-6.667,1.885-7.2,5.656h2.343l-6.342,6.343l-6.343-6.343L23.271,23.985L23.271,23.985z"/></svg></div></section></div>
+
+</article>
+
+
+
+
+<div class="related-wrap reveal" id="related-posts">
+    <section class='header'>
+      <div class='title cap'>您可能感兴趣的文章</div>
+    </section>
+    <section class='body'>
+    <div class="related-posts"><a class="item" href="/2021/3/19/Biology-1/" title="高中生物必修一教材整理"><span class="title">高中生物必修一教材整理</span></a></div></section></div>
+
+
+
+  <div class='related-wrap md-text reveal' id="comments">
+    <section class='header cmt-title cap'>
+      快来参与讨论吧
+    </section>
+    <section class='body cmt-body utterances'>
+      
+
+<!-- <svg class="loading" style="vertical-align: middle;fill: currentColor;overflow: hidden;" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2709"><path d="M832 512c0-176-144-320-320-320V128c211.2 0 384 172.8 384 384h-64zM192 512c0 176 144 320 320 320v64C300.8 896 128 723.2 128 512h64z" p-id="2710"></path></svg> -->
+
+<div id="utterances" repo="duanyll/duanyll.com-comment" issue-term="pathname" theme="switch" label="Comment" enabled="true" issue_term="pathname"></div>
+
+    </section>
+  </div>
+
+
+
+      
+      
+<footer class="page-footer reveal fs12"><hr><div class="sitemap"><div class="sitemap-group"><span class="fs14">博客</span><a href="/">近期</a><a href="/categories">分类</a><a href="/tags">标签</a><a href="/archives">归档</a></div><div class="sitemap-group"><span class="fs14">项目</span><a target="_blank" rel="noopener" href="https://github.com/duanyll">开源库</a><a href="/wiki/">文档</a><a target="_blank" rel="noopener" href="https://github.com/duanyll/scoop-bucket">Scoop Bucket</a></div><div class="sitemap-group"><span class="fs14">社交</span><a href="/about/#comments">留言板</a><a target="_blank" rel="noopener" href="https://netunion.org">NetUnion</a><a target="_blank" rel="noopener" href="https://www.travellings.cn/go.html">开往</a></div><div class="sitemap-group"><span class="fs14">更多</span><a href="/about">关于本站</a><a target="_blank" rel="noopener" href="https://github.com/duanyll/duanyll.com-hexo">GitHub 源码</a><a target="_blank" rel="noopener" href="https://duanyll.cloudflareaccess.com">Dashboard</a></div></div><div class="text"><p>本站主题受到 <a target="_blank" rel="noopener" href="https://github.com/xaoxuu/hexo-theme-stellar">Stellar</a> 和 <a target="_blank" rel="noopener" href="https://github.com/cworld1/astro-theme-pure">Pure</a> 的启发。 所有文章除特别声明外，均采用 <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> 许可协议，转载请注明出处。</p>
+</div></footer>
+
+      <div class='float-panel mobile-only blur' style='display:none'>
+  <button type='button' class='sidebar-toggle mobile' onclick='sidebar.toggle()'>
+    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+  </button>
+</div>
+
+    </div>
+  </div>
+  <div class='scripts'>
+    <script type="text/javascript">
+  const stellar = {
+    // 懒加载 css https://github.com/filamentgroup/loadCSS
+    loadCSS: (href, before, media, attributes) => {
+      var doc = window.document;
+      var ss = doc.createElement("link");
+      var ref;
+      if (before) {
+        ref = before;
+      } else {
+        var refs = (doc.body || doc.getElementsByTagName("head")[0]).childNodes;
+        ref = refs[refs.length - 1];
+      }
+      var sheets = doc.styleSheets;
+      if (attributes) {
+        for (var attributeName in attributes) {
+          if (attributes.hasOwnProperty(attributeName)) {
+            ss.setAttribute(attributeName, attributes[attributeName]);
+          }
+        }
+      }
+      ss.rel = "stylesheet";
+      ss.href = href;
+      ss.media = "only x";
+      function ready(cb) {
+        if (doc.body) {
+          return cb();
+        }
+        setTimeout(function () {
+          ready(cb);
+        });
+      }
+      ready(function () {
+        ref.parentNode.insertBefore(ss, before ? ref : ref.nextSibling);
+      });
+      var onloadcssdefined = function (cb) {
+        var resolvedHref = ss.href;
+        var i = sheets.length;
+        while (i--) {
+          if (sheets[i].href === resolvedHref) {
+            return cb();
+          }
+        }
+        setTimeout(function () {
+          onloadcssdefined(cb);
+        });
+      };
+      function loadCB() {
+        if (ss.addEventListener) {
+          ss.removeEventListener("load", loadCB);
+        }
+        ss.media = media || "all";
+      }
+      if (ss.addEventListener) {
+        ss.addEventListener("load", loadCB);
+      }
+      ss.onloadcssdefined = onloadcssdefined;
+      onloadcssdefined(loadCB);
+      return ss;
+    },
+
+    // 从 butterfly 和 volantis 获得灵感
+    loadScript: (src, opt) => new Promise((resolve, reject) => {
+      var script = document.createElement('script');
+      if (src.startsWith('/')){
+        // 主题自己的脚本带上版本号，见 scripts/helpers/asset_version.js
+        src = stellar.config.root + src.substring(1) + '?v=' + stellar.assetVersion;
+      }
+      script.src = src;
+      if (opt) {
+        for (let key of Object.keys(opt)) {
+          script[key] = opt[key]
+        }
+      } else {
+        // 默认异步，如果需要同步，第二个参数传入 {} 即可
+        script.async = true
+      }
+      script.onerror = reject
+      script.onload = script.onreadystatechange = function() {
+        const loadState = this.readyState
+        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+        script.onload = script.onreadystatechange = null
+        resolve()
+      }
+      document.head.appendChild(script)
+    }),
+
+    // https://github.com/jerryc127/hexo-theme-butterfly
+    jQuery: (fn) => {
+      if (typeof jQuery === 'undefined') {
+        stellar.loadScript(stellar.plugins.jQuery).then(fn)
+      } else {
+        fn()
+      }
+    }
+  };
+  stellar.version = '1.21.0';
+  stellar.assetVersion = '6f1d8b7a';
+  stellar.github = 'https://github.com/xaoxuu/hexo-theme-stellar/tree/1.21.0';
+  stellar.config = {
+    date_suffix: {
+      just: '刚刚',
+      min: '分钟前',
+      hour: '小时前',
+      day: '天前',
+      month: '个月前',
+    },
+    root : '/',
+    ghapi: 'https://api.github.com',
+  };
+
+  // required plugins (only load if needs)
+  stellar.plugins = {
+    jQuery: 'https://gcore.jsdelivr.net/npm/jquery@3.6.2/dist/jquery.min.js'
+  };
+
+  if ('local_search') {
+    stellar.search = {};
+    stellar.search.service = 'local_search';
+    if (stellar.search.service == 'local_search') {
+      let service_obj = Object.assign({}, {"field":"all","path":"/search.json","content":true,"sort":"-date"});
+      stellar.search[stellar.search.service] = service_obj;
+    }
+  }
+
+  // stellar js
+  stellar.plugins.stellar = Object.assign({"sites":"/js/plugins/sites.js","friends":"/js/plugins/friends.js","ghinfo":"/js/plugins/ghinfo.js","timeline":"/js/plugins/timeline.js","linkcard":"/js/plugins/linkcard.js","fcircle":"/js/plugins/fcircle.js","weibo":"/js/plugins/weibo.js","memos":"/js/plugins/memos.js"});
+
+  stellar.plugins.marked = Object.assign("https://cdn.bootcdn.net/ajax/libs/marked/4.0.18/marked.min.js");
+  // optional plugins
+  if ('false' == 'true') {
+    stellar.plugins.lazyload = Object.assign({"enable":false,"js":"https://gcore.jsdelivr.net/npm/vanilla-lazyload@17.8.3/dist/lazyload.min.js","transition":"blur"});
+  }
+  if ('' == 'true') {
+    stellar.plugins.scrollreveal = Object.assign({"enable":null,"js":"https://gcore.jsdelivr.net/npm/scrollreveal@4.0.9/dist/scrollreveal.min.js","distance":"8px","duration":500,"interval":100,"scale":1});
+  }
+  if ('true' == 'true') {
+    stellar.plugins.preload = Object.assign({"enable":true,"service":"flying_pages","instant_page":"https://gcore.jsdelivr.net/gh/volantis-x/cdn-volantis@4.1.2/js/instant_page.js","flying_pages":"https://gcore.jsdelivr.net/gh/gijo-varghese/flying-pages@2.1.2/flying-pages.min.js"});
+  }
+  if ('true' == 'true') {
+    stellar.plugins.fancybox = Object.assign({"enable":true,"js":"https://gcore.jsdelivr.net/npm/@fancyapps/ui@4.0/dist/fancybox.umd.js","css":"https://gcore.jsdelivr.net/npm/@fancyapps/ui@4.0/dist/fancybox.css","selector":".md-text.content img:not(.article-footer img)"});
+  }
+  if ('false' == 'true') {
+    stellar.plugins.heti = Object.assign({"enable":false,"css":"https://unpkg.com/heti@0.9.2/umd/heti.min.css","js":"https://unpkg.com/heti@0.9.2/umd/heti-addon.min.js"});
+  }
+  if ('true' == 'true') {
+    stellar.plugins.copycode = Object.assign({"enable":true,"js":"/js/plugins/copycode.js","default_text":"Copy","success_text":"Copied"});
+  }
+  if ('true' == 'true') {
+    stellar.plugins.plot = Object.assign({"enable":true,"js":"/js/plugins/plot.js","plotly":"https://gcore.jsdelivr.net/npm/plotly.js-dist-min@4.1.1/plotly.min.js"});
+  }
+</script>
+
+<!-- required -->
+
+  <script src="/js/main.js?v=6f1d8b7a" async></script>
+
+
+<!-- optional -->
+
+  <script>
+  function loadUtterances() {
+    const els = document.querySelectorAll("#comments #utterances");
+    if (els.length === 0) return;
+    els.forEach((el, i) => {
+      try {
+        el.innerHTML = '';
+      } catch (error) {
+        console.error(error);
+      }
+      var script = document.createElement('script');
+      script.src = 'https://utteranc.es/client.js';
+      script.async = true;
+      for (let key of Object.keys(el.attributes)) {
+        let attr = el.attributes[key];
+        if (['class', 'id'].includes(attr.name) === false) {
+          var name = attr.name;
+          var value = attr.value;
+          if (name == 'theme' && value == 'switch') {
+            value = window.currentTheme == 'dark' ? 'github-dark' : 'github-light';
+          }
+          script.setAttribute(name, value);
+        }
+      }
+      el.appendChild(script);
+    });
+  }
+  window.addEventListener('DOMContentLoaded', (event) => {
+      loadUtterances();
+  });
+</script>
+
+
+
+
+<!-- inject -->
+
+
+  </div>
+</body>
+</html>

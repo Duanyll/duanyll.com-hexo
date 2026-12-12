@@ -1,0 +1,789 @@
+
+<!DOCTYPE html>
+<html lang='zh-CN'>
+
+<head>
+  <meta name="generator" content="Hexo 8.1.2">
+  <meta name="hexo-theme" content="https://github.com/xaoxuu/hexo-theme-stellar/tree/1.21.0">
+  <meta charset="utf-8">
+  
+
+  <meta http-equiv='x-dns-prefetch-control' content='on' />
+  <link rel='dns-prefetch' href='https://gcore.jsdelivr.net'>
+  <link rel="preconnect" href="https://gcore.jsdelivr.net" crossorigin>
+  <link rel='dns-prefetch' href='//unpkg.com'>
+
+  <meta name="renderer" content="webkit">
+  <meta name="force-rendering" content="webkit">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+  <meta name="HandheldFriendly" content="True" >
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="theme-color" content="#f8f8f8">
+
+  
+  
+  <title>深度学习场景现代内核 NFS 踩坑实战 - duanyll</title>
+
+  
+    <meta name="description" content="背景 NFS 可能是 Linux 中部署起来最简单的网络文件系统了。字面上来说，只需要随便找一些 Debian 作为服务端 apt install nfs-kernel-server zfs set sharenfs&#x3D;on tank 然后在客户端的 &#x2F;etc&#x2F;fstab 里加一行 192.168.1.100:&#x2F;tank &#x2F;mnt&#x2F;nfs nfs defaults 0 0 这就足以让共享文件系统工作">
+<meta property="og:type" content="article">
+<meta property="og:title" content="深度学习场景现代内核 NFS 踩坑实战">
+<meta property="og:url" content="https://duanyll.com/2026/12/1/NFS-Saga/">
+<meta property="og:site_name" content="duanyll">
+<meta property="og:description" content="背景 NFS 可能是 Linux 中部署起来最简单的网络文件系统了。字面上来说，只需要随便找一些 Debian 作为服务端 apt install nfs-kernel-server zfs set sharenfs&#x3D;on tank 然后在客户端的 &#x2F;etc&#x2F;fstab 里加一行 192.168.1.100:&#x2F;tank &#x2F;mnt&#x2F;nfs nfs defaults 0 0 这就足以让共享文件系统工作">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://img.duanyll.com/img/23658d65.png">
+<meta property="og:image" content="https://img.duanyll.com/img/d5066dff.png">
+<meta property="og:image" content="https://img.duanyll.com/img/40527601.png">
+<meta property="og:image" content="https://img.duanyll.com/img/3139f3f4.png">
+<meta property="og:image" content="https://img.duanyll.com/img/dc66a9dc.webp">
+<meta property="og:image" content="https://img.duanyll.com/img/4cd9b14e.png">
+<meta property="article:published_time" content="2026-12-01T00:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-01T00:00:00.000Z">
+<meta property="article:author" content="duanyll">
+<meta property="article:tag" content="infra">
+<meta property="article:tag" content="指北">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://img.duanyll.com/img/23658d65.png">
+  
+  
+  
+  <meta name="keywords" content="指北,infra">
+
+  <!-- feed -->
+  
+    <link rel="alternate" href="/atom.xml" title="duanyll" type="application/atom+xml">
+  
+
+  <link rel="preload" href="/fonts/red-hat-display/red-hat-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+  
+    <link rel="stylesheet" href="/css/main.css?v=6f1d8b7a">
+  
+
+  
+    <link rel="shortcut icon" href="https://cdn.duanyll.com/favicon.ico">
+  
+
+  
+
+  
+
+
+  
+
+  
+    <script>
+      var darkmodeSettings = localStorage.getItem('darkmode') || 'auto';
+      var enableDarkmode = darkmodeSettings == 'true' 
+        || (darkmodeSettings == 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      if (enableDarkmode) {
+        document.documentElement.classList.add('global-darkmode');
+      }
+      window.currentTheme = enableDarkmode ? 'dark' : 'light';
+      // 侧栏的明暗开关按这个属性显示对应的图标
+      document.documentElement.dataset.darkmode = darkmodeSettings;
+    </script>
+  
+</head>
+
+<body class="accent-scope" style="--accent-h:280.5">
+  <script>
+    // 侧栏搜索框下面的彩线（css/_layouts/widgets/search.styl）。要赶在侧栏画出来之前跑：
+    // 把上一页彩线的状态写成这一页过渡的起点，再按时钟定流动的相位，翻页前后就接得上。
+    // 会话存储里记的是色相，空串表示彩虹。
+    (function () {
+      var root = document.documentElement.style;
+      var hue = document.body.style.getPropertyValue('--accent-h').trim();
+      root.setProperty('--line-delay', -(Date.now() % 10000) + 'ms'); // 周期和样式表里的 $line-period 一致
+      try {
+        var prev = sessionStorage.getItem('line') || '';
+        if (prev !== '') {
+          root.setProperty('--line-from-t', 1);
+          // 两页都有强调色时，起点取离这一页色相近的那个角度，转的时候走近路
+          root.setProperty('--line-from-h', hue === '' ? prev : Math.round(+hue + ((prev - hue) % 360 + 540) % 360 - 180));
+        }
+        sessionStorage.setItem('line', hue);
+        // 从往返缓存里回来的页面不会重新跑这段脚本，显示出来时再记一遍
+        addEventListener('pageshow', function () { sessionStorage.setItem('line', hue); });
+      } catch (e) {}
+    })();
+  </script>
+  <div class='wash' aria-hidden='true'></div>
+  
+
+
+  <div class='l_body' id='start'>
+    <aside class='l_left' layout='post'>
+    
+
+  
+
+<header class="header"><div class="logo-wrap"><a class="avatar" href="/about/"><div class="bg" style="opacity:0;background-image:url(https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.4/avatar/round/rainbow64@3x.webp);"></div><img no-lazy class="avatar" src="https://cdn.duanyll.com/android-chrome-192x192.png"></a><a class="title" href="/"><div class="main" ff="title">duanyll</div><div class="sub normal cap">qwq</div><div class="sub hover cap" style="opacity:0"> QWQ</div></a></div>
+
+<nav class="menu dis-select" style="--n:3;--i:0"><span class="pill" aria-hidden="true"></span><a class="nav-item active" href="/">文章</a><a class="nav-item" href="/wiki/">Wiki</a><a class="nav-item" href="/about/">关于</a></nav>
+</header>
+
+
+<div class="widgets">
+<widget class="widget-wrapper search"><div class="widget-body"><div class="search-wrapper" id="search"><form class="search-form"><input type="text" class="search-input" id="search-input" data-filter="/" placeholder="文章搜索"><svg class="ico search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg></form><div id="search-result"></div><div class="search-no-result">没有找到内容！</div></div></div></widget>
+
+
+<widget class="widget-wrapper toc single" id="data-toc"><div class="widget-header cap dis-select"><span class="name">深度学习场景现代内核 NFS 踩坑实战</span></div><div class="widget-body fs14"><div class="doc-tree active"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%83%8C%E6%99%AF"><span class="toc-text">背景</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#setup"><span class="toc-text">Setup</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%A6%82%E4%BD%95%E5%8F%91%E7%8E%B0-nfs-%E5%9D%8F%E4%BA%86"><span class="toc-text">如何发现 NFS 坏了</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#hdd-zfs-%E6%B1%A0%E7%9A%84%E6%80%A7%E8%83%BD"><span class="toc-text">HDD ZFS 池的性能</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#hdd-%E5%88%B0%E5%BA%95%E6%9C%89%E5%A4%9A%E6%85%A2"><span class="toc-text">HDD 到底有多慢</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BD%86%E8%A6%81%E6%98%AF%E6%9B%B4%E6%85%A2%E6%81%90%E6%80%95%E6%98%AF%E5%9D%8F%E4%BA%86"><span class="toc-text">但要是更慢恐怕是坏了</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%A2%8E%E7%89%87%E6%96%87%E4%BB%B6%E5%92%8C-metadata-%E5%8D%B1%E6%9C%BA"><span class="toc-text">碎片文件和 Metadata 危机</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#hdd-%E4%B8%8A%E4%B8%8D%E5%80%BC%E5%BE%97%E7%94%A8-nfs-over-rdma"><span class="toc-text">HDD 上不值得用 NFS Over RDMA</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#l2arc-%E5%BE%88%E9%80%82%E5%90%88%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0"><span class="toc-text">L2ARC 很适合深度学习</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#oom-%E9%99%B7%E9%98%B1"><span class="toc-text">OOM 陷阱</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#oom-%E4%B9%8B%E5%90%8E%E4%BC%9A%E5%8F%91%E7%94%9F%E4%BB%80%E4%B9%88"><span class="toc-text">OOM 之后会发生什么</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%B7%B3%E8%BF%87%E6%AD%A3%E5%B8%B8%E9%87%8D%E5%90%AF"><span class="toc-text">跳过正常重启</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%98%B2%E6%AD%A2-oom"><span class="toc-text">防止 OOM</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%9C%9F%E6%AD%A3%E7%9A%84%E5%86%85%E6%A0%B8-nfs-%E5%9D%91"><span class="toc-text">真正的内核 NFS 坑</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%97%A0%E6%95%88%E7%9A%84%E6%94%B9%E5%8A%A8"><span class="toc-text">无效的改动</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#seq_misordered-%E6%B4%BB%E9%94%81"><span class="toc-text">SEQ_MISORDERED 活锁</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%93%AA%E4%BA%9B%E5%86%85%E6%A0%B8%E5%8F%97%E5%BD%B1%E5%93%8D"><span class="toc-text">哪些内核受影响</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%A7%84%E9%81%BF%E8%A1%A5%E4%B8%81"><span class="toc-text">规避补丁</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BB%93%E8%AE%BA"><span class="toc-text">结论</span></a></li></ol></div></div></widget>
+
+
+
+
+</div>
+<footer class="footer dis-select"><div class="social-wrap"><a class="social" title="GitHub" href="https://github.com/duanyll" target="_blank" rel="external nofollow noopener noreferrer" aria-label="GitHub"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a><a class="social" title="留言板" href="/about/#comments" rel="noopener noreferrer" aria-label="留言板"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg></a><a class="social" title="RSS" href="/atom.xml" rel="noopener noreferrer" aria-label="RSS"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg></a><a class="social" title="开往" href="https://www.travellings.cn/go.html" target="_blank" rel="external nofollow noopener noreferrer" aria-label="开往"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.1V7a4 4 0 0 0 8 0V3.1"/><path d="m9 15-1-1"/><path d="m15 15 1-1"/><path d="M9 19c-2.8 0-5-2.2-5-5v-4a8 8 0 0 1 16 0v4c0 2.8-2.2 5-5 5Z"/><path d="m8 19-2 3"/><path d="m16 19 2 3"/></svg></a><a class="social" title="切换明暗" href="javascript:darkmode.next()" rel="noopener noreferrer" aria-label="切换明暗"><svg class="ico dm-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v2"/><path d="M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715"/><path d="M16 12a4 4 0 0 0-4-4"/><path d="m19 5-1.256 1.256"/><path d="M20 12h2"/></svg><svg class="ico dm-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg><svg class="ico dm-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></a></div></footer>
+
+    </aside>
+    <div class='l_main'>
+      
+
+      
+        
+
+
+<div class="bread-nav fs12"><div class="left"><div id="breadcrumb"><a class="cap breadcrumb" href="/">主页</a><span class="sep"></span><a class="cap breadcrumb" href="/">文章</a><span class="sep"></span><a class="cap breadcrumb-link" href="/categories/%E6%8A%80%E6%9C%AF/">技术</a></div></div></div>
+
+<article class='md-text content post'>
+
+<header class="article-header"><div class="article-hero" style="--accent-h:280.5;--cover:radial-gradient(ellipse 79.6% 63.8% at 50.9% 24.1% in oklab,oklch(0.741 0.125 280.5) 0%,oklch(0.741 0.125 280.5/0) 100%),radial-gradient(ellipse 81.5% 77.8% at 61.1% 5.6% in oklab,oklch(0.761 0.147 314.3) 0%,oklch(0.761 0.147 314.3/0) 100%),radial-gradient(ellipse 75.5% 51.4% at 75% 49.1% in oklab,oklch(0.807 0.123 253.5) 0%,oklch(0.807 0.123 253.5/0) 100%),radial-gradient(ellipse 63.6% 61.2% at 42.8% 81.7% in oklab,oklch(0.763 0.129 6.4) 0%,oklch(0.763 0.129 6.4/0) 100%),radial-gradient(ellipse 72.6% 62.7% at 15.2% 69.9% in oklab,oklch(0.757 0.116 294) 0%,oklch(0.757 0.116 294/0) 100%),linear-gradient(202.7deg in oklab,oklch(0.852 0.135 314.3),oklch(0.782 0.15 280.5) 38%,oklch(0.824 0.09 6.4) 62%,oklch(0.852 0.135 314.3)),linear-gradient(oklch(.94 .03 280.5),oklch(.94 .03 280.5));--cover-dark:radial-gradient(ellipse 79.6% 63.8% at 50.9% 24.1% in oklab,oklch(0.342 0.109 280.5) 0%,oklch(0.342 0.109 280.5/0) 100%),radial-gradient(ellipse 81.5% 77.8% at 61.1% 5.6% in oklab,oklch(0.373 0.128 314.3) 0%,oklch(0.373 0.128 314.3/0) 100%),radial-gradient(ellipse 75.5% 51.4% at 75% 49.1% in oklab,oklch(0.446 0.106 253.5) 0%,oklch(0.446 0.106 253.5/0) 100%),radial-gradient(ellipse 63.6% 61.2% at 42.8% 81.7% in oklab,oklch(0.377 0.112 6.4) 0%,oklch(0.377 0.112 6.4/0) 100%),radial-gradient(ellipse 72.6% 62.7% at 15.2% 69.9% in oklab,oklch(0.366 0.101 294) 0%,oklch(0.366 0.101 294/0) 100%),linear-gradient(202.7deg in oklab,oklch(0.516 0.117 314.3),oklch(0.406 0.13 280.5) 38%,oklch(0.472 0.078 6.4) 62%,oklch(0.516 0.117 314.3)),linear-gradient(oklch(.22 .04 280.5),oklch(.22 .04 280.5));view-transition-name:cover-mwh0r9"><div class="hero-glow cover-art"></div><div class="cover-art"><div class="cover-icons tiles"><span class="cover-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 16h.01m-7.798-4.423a2 2 0 0 0-.212.896V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5.527a2 2 0 0 0-.212-.896L18.55 5.11A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11zm19.734.436H2.054M6 16h.01"/></svg></span><span class="cover-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="6" height="6" x="16" y="16" rx="1"/><rect width="6" height="6" x="2" y="16" rx="1"/><rect width="6" height="6" x="9" y="2" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3m-7-4V8"/></g></svg></span><span class="cover-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 20v-9m2-4a4 4 0 0 1 4 4v3a6 6 0 0 1-12 0v-3a4 4 0 0 1 4-4zm.12-3.12L16 2"/><path d="M21 21a4 4 0 0 0-3.81-4M21 5a4 4 0 0 1-3.55 3.97M22 13h-4M3 21a4 4 0 0 1 3.81-4M3 5a4 4 0 0 0 3.55 3.97M6 13H2M8 2l1.88 1.88M9 7.13V6a3 3 0 1 1 6 0v1.13"/></g></svg></span></div></div></div><div class="article-meta"><span title="发布于"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg><time datetime="2026-12-01T00:00:00.000Z">2026-12-01</time></span><span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>约 31 分钟</span></div><h1 class="article-title"><span>深度学习场景现代内核 NFS 踩坑实战</span></h1>
+<div class="article-tags"><a class="tag" href="/tags/%E6%8C%87%E5%8C%97/">指北</a><a class="tag" href="/tags/infra/">infra</a></div>
+</header>
+
+
+<h2 id="背景">背景</h2>
+<p>NFS 可能是 Linux 中部署起来最简单的网络文件系统了。字面上来说，只需要随便找一些 Debian 作为服务端</p>
+<div class="sourceCode" id="cb1" data-lang="bash"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">apt</span> install nfs-kernel-server</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">zfs</span> set sharenfs=on tank</span></code></pre></div>
+<p>然后在客户端的 <code>/etc/fstab</code> 里加一行</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode default"><code class="sourceCode default"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>192.168.1.100:/tank /mnt/nfs nfs defaults 0 0</span></code></pre></div>
+<p>这就足以让共享文件系统工作起来了，多台机器读写一个挂载点上的文件，就像同一台机器上的不同进程访问同一个目录一样，所有 POSIX 语义都能工作，无论是 <code>open</code>、<code>read</code>、<code>write</code>，还是 <code>flock</code>、<code>fcntl</code>、<code>mmap</code>，各种程序在共享文件系统上跑起来都像是在本地磁盘上跑一样，内核里的客户端和服务端帮我们处理好各种缓存一致性和锁的问题。如果还想让事情变得更美好一些，只需要加上一些调优性能的参数</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode default"><code class="sourceCode default"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>192.168.1.100:/tank /mnt/nfs nfs vers=4.2,nconnect=4,rsize=1048576,wsize=1048576,hard,timeo=600,retrans=2,noatime,nodiratime,_netdev</span></code></pre></div>
+<p>共享文件系统的大厦就此建成，后续的运维只需要修修补补，但天边还有一些乌云：用户开始报告训练任务卡住了，怎么按 <code>Ctrl+C</code> 都杀不掉，甚至在一些目录下，连简单的 <code>git</code> 和 <code>ls</code> 都卡住没有输出…… 于是你运行 <code>reboot</code> 重启系统，却等了半个小时还没等到机器能 SSH 连回来，只好打发一个新人去机房按电源按钮。你以为这是偶发的网络问题，结果这种事情每隔两三天都发生一次，甚至有时候一天两次。完全预期不到需要在内核里挖这么深才能解决问题。</p>
+<h2 id="setup">Setup</h2>
+<p>深度学习实验室的 GPU 集群总是会需要共享文件系统的。用户永远只会自发地把数据复制到能直接挂载的地方，他们会把从网上下载的数据集复制很多份，直到把每一台机器的本地硬盘都塞满为止，而对于真正宝贵的代码和 checkpoint，他们却只会在本地硬盘上保存一份，并在某台计算节点下线两个月后才想起来问 “我的 checkpoint 还在吗？”。文档里的 Guideline 是不足以抵抗人和 Agent 对方便的追求的，用户总是会从可以被直接挂载的地方存取所有类型的数据。因此必须为用户提供一个足够好的默认值，让用户在多数情况下不需要主动为了读取性能而去复制数据集，也不需要手动备份关键数据来防丢失。共享文件系统是解决存储难题的呼之欲出的方案。对于我们十几台计算节点和两三台文件服务器来说，NFS 是最容易部署，不 Overkill 的共享文件系统。ZFS 是全面而靠谱的单机存储池方案。于是我们选择了 ZFS + NFS 作为共享文件系统的基础设施。</p>
+<p>我们拆走了计算节点上的大容量本地硬盘，只保留系统盘，主要数据存储都放在文件服务器的 ZFS 池里，硬件配置如下：</p>
+<figure>
+<img src="https://img.duanyll.com/img/23658d65.png" loading="lazy" alt="R4300 G3 走线" />
+<figcaption aria-hidden="true">R4300 G3 走线</figcaption>
+</figure>
+<figure>
+<img src="https://img.duanyll.com/img/d5066dff.png" loading="lazy" alt="R4300 G3 走线" />
+<figcaption aria-hidden="true">R4300 G3 走线</figcaption>
+</figure>
+<ul>
+<li>HDD 存储服务器（node36）：非常便宜的 H3C R4300 G3 准系统。4U 空间提供 36 个 3.5” 硬盘位，其中 6 个盘位支持 NVMe。LGA 4189 平台对文件服务器绰绰有余，甚至还有机会玩玩一代傲腾内存。盘位可以规划成后置 4 个 2.5’’ SATA 盘位装两个 SATA 固态硬盘配 ZFS mirror 做系统盘，前置 3 个 NVMe 作为 3-way mirror ZFS special vdev，3 个 NVMe 做 L2ARC，剩下的 30 个 3.5’’ 盘位装机械硬盘做三组 8-10 块盘的 raidz2 vdev，留两块盘做 hot spare。这个方案在冗余方面字面上是非常靠谱，容量也不错的，用 16T 盘可提供总共约 300TB 的可用空间。不过 H3C R4300 G3 是有一些坑的（不靠谱的商家）：
+<ul>
+<li>双 HBA 直通卡配置的背板固件问题。这台机器支持使用两张 HBA 直通卡来获得更大的带宽，但双直通卡配置下背板的 SAS Expander 需要不同的固件版本才能正常工作（H3C 官网可以下载），商家可能会给你装错固件，后果是开机 POST 可能卡在某一张直通卡的 92 代码上。其实实际用起来似乎不需要双卡，所以我还是把第二张直通卡退货了。</li>
+<li>NVMe 盘位的 8654 线缆接线顺序问题。6 个 NVMe 盘位需要 3 条 8654-8i 线，但按照手册，不能按照背板上丝印 1 2 3 号接口接主板的 1 2 3 接口，而是需要交换 1 和 2 的顺序。我手头这台机器商家是按照丝印顺序接的，导致前 4 个 NVMe 盘位不识别。后来我把线缆换了顺序，前 3 个盘位才识别出来。<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></li>
+</ul></li>
+</ul>
+<figure>
+<img src="https://img.duanyll.com/img/40527601.png" loading="lazy" alt="这怎么分得清哪条线接哪个盘位" />
+<figcaption aria-hidden="true">这怎么分得清哪条线接哪个盘位</figcaption>
+</figure>
+<ul>
+<li>NVMe 存储服务器（node23）：用一块散装 H12SSL-i 主板搭配拓普龙 2U 24 U.2 机箱和 PCIe 拆分卡搓出来的。但我不建议大家搞这一套，现在这一套在成本上比起 Dell R7525 24 NVMe 准系统优势不大，但搞起来很麻烦。
+<ul>
+<li>注意 PCIe 拆分卡需要有时钟分配芯片，有的拆分卡没有时钟分配或者只分了两路，那样就只能认一个盘或者两个盘。还需要注意 8654 的直通和交叉线序对拆分卡和背板是否配套。</li>
+<li>H12SSL-i 单路 EPYC 能拆分出足够的 PCIe 4.0 x4 通道给 24 块 NVMe。把 4 个 PCIe 4.0 x16 和 2 个 PCIe 4.0 x8 都用上以后，还有主板自带的一个 8654-8i 接口和 2 个 M.2 接口刚好够用，剩一条 PCIe 4.0 x16 接口可以用来插网卡。</li>
+<li>然而，手搓的背板方案几乎没法在 OS 里标识清楚哪个物理盘位对应哪个逻辑盘位，背板的定位灯肯定是没法用的，以后有盘坏了要换的时候就有大牢要坐了。所以还是推荐 R7525。</li>
+</ul></li>
+</ul>
+<figure>
+<img src="https://img.duanyll.com/img/3139f3f4.png" loading="lazy" alt="只有最上面的线能认" />
+<figcaption aria-hidden="true">只有最上面的线能认</figcaption>
+</figure>
+<ul>
+<li>100G 网络：100G 垃圾的边际效用目前处于一个相当甜点的位置。10G/40G 的东西比千兆明显贵不少，而 25G/100G 却不比 10G/40G 贵太多，而且 100G 的 SN2700 实际上比 25G 的 SN2410 更便宜。200G 以上就有一个明显的价格阶梯，用不起了。更关键的是 25G/100G 这一代无论是 Connect-X 4 还是 Connect-X 5 都能用上 mlx5 新驱动了，和 10G/40G 的 mlx4 驱动相比要拟人太多，有积极的支持。
+<ul>
+<li>请参阅 <a href="/2025/11/26/HPE-cx555a/">HPE CX555A 固件</a> 和 <a href="/2026/1/19/NFS-Over-RDMA/#交换机配置">SN2700 RoCE 配置</a>。</li>
+<li>咸鱼上买 100G 的 AOC 光纤线似乎水分很大，我从不同商家买了 22 根线只有 14 根能用，CX5 似乎只能认蓝绿色的 Finisar 的 AOC 线，其他几种线都不行，能读出模块的信息但就是不能 Link Up，然而上网查找并没有听说 CX5 有挑模块的名声。也会有的线存在物理损坏，比如四个通道有一个通道的光衰特别明显导致无法 Link Up。相比之下咸鱼上 100 块钱一个的白牌全新 CWDM4 LC 模块就要靠谱的多，两个模块加 LC 线的成本并不比挑出一根能用的 AOC 线贵多少。</li>
+<li>如果使用 OCP 3.0 网卡，请特别注意咸鱼上 CX556M 的生产日期和成色，我在一个店家买了 3 块 2020 年 12 月生产的 CX556M，有两块看起来就伊拉克成色，上机后都有 PCIe 缺通道的问题，一块卡降到 x8，另一个降到 x2。换成别的店家买的卡才能稳定工作。</li>
+</ul></li>
+</ul>
+<p>我选择给文件服务器安装 Proxmox VE 而不是 TrueNAS Scale，主要是因为我不喜欢 TrueNAS 那种 “我们概不支持 CLI 管理，请使用 Web UI” 的态度，反正它们都是自带 Web UI，ZFS 和虚拟化的 Debian，Proxmox VE 还有很棒的集群功能。然后我选择在 PVE 的内核上直接运行 ZFS 和 <code>nfs-kernel-server</code>，我起初只是觉得 nfsd 是内核态的实现，应该足够靠谱而不必要付出性能代价去隔离它们，但正是这个选择才让我们发现了 NFS 在现代内核下的各种坑。在最近一年的 NFS 实践中我们发现很多类型的问题，有些问题是硬件和成本导致的，有些问题则真的是新版本内核引入的麻烦，下面分类讨论一下。</p>
+<h2 id="如何发现-nfs-坏了">如何发现 NFS 坏了</h2>
+<blockquote>
+<p>要修好 NFS 首先要能发现 NFS 坏了。</p>
+</blockquote>
+<p>NFSv4 实际上非常复杂，非常的 Stateful，它在客户端和服务端上有多重缓存和状态机机制，可以造成许多有迷惑性的假象。用户观察到的现象可能是训练卡住了，或者只是很慢，GPU 利用率时高时低；有时 <code>git</code> 和 <code>ls</code> 会卡住，在一些客户端的特定路径上会反复出问题，而用其他计算节点或者其他路径就看似正常。NFS 在元数据和文件内容的读写方向上都有缓存，有时会遇到能写不能读…… 卡住的程序有时用 <code>ctrl+c</code> 可以杀掉，有时会带着整个终端没有响应，用户会以为是 SSH 连不上的网络问题。就算工作目录不在 NFS 上，一些程序会根据环境变量读 NFS 上的配置文件，也会因为 NFS 的问题而卡住，而用户会以为是程序本身的问题。总之，文件系统是一切的基础，如果系统里有 NFS，那么总是应该怀疑 NFS 是否出了问题。</p>
+<p>最简单的应该记住的命令是</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode default"><code class="sourceCode default"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>sudo dmesg -T</span></code></pre></div>
+<p>在客户端和服务端上都看看。大多数 NFS 的问题都会在内核日志里留下痕迹，要么是 NFS 客户端直接报错，要么是留下 hung task 的堆栈信息。除了 dmesg 之外，还有许多其他的信息来源（见下文的「更多排查手段」）。</p>
+<p>NFS 的「卡住」分为两种，它们的成因和处理方法完全不同，因此首先需要加以区分：</p>
+<ul>
+<li>客户端日志中出现 <code>nfs: server X not responding, still trying</code>，过一段时间之后又出现 <code>nfs: server X OK</code>。这说明服务端处理得太慢，请求迟迟得不到回复，等到服务端恢复之后问题就会自行消失，需要排查的是服务端。</li>
+<li>进程卡在 D 状态，<code>kill -9</code> 也无法杀死，日志中只有 hung task 的记录，始终没有出现 not responding。这说明传输层一切正常，请求卡在了客户端内部，并且不会自行恢复，属于客户端会话的故障，后文讨论内核问题的一节针对的就是这种情况。</li>
+</ul>
+<p>服务端处理缓慢时，最直接的指标是 I/O 压力，可以通过 <code>cat /proc/pressure/io</code> 或者 PVE 面板上的 IO delay 查看。在严重的情况下，IO PSI 会在 60 到 86 之间持续一天以上，在此期间所有客户端都会报告 not responding。进一步使用 <code>zpool iostat -vl 5</code> 和 <code>zpool status -s</code> 查看每块盘的 IOPS、延迟和慢 I/O 计数，就能够找到拖慢整个存储池的硬盘，下一节将详细讨论这一问题。</p>
+<p>查阅日志时需要注意，<code>journalctl -k</code> 默认只显示本次开机以来的记录，如果机器重启过，就需要使用 <code>journalctl _TRANSPORT=kernel</code> 才能查到之前几次开机的内核日志，否则很容易遗漏大部分的记录。</p>
+<details class="fold"><summary>
+更多排查手段
+</summary><div class="fold-body">
+<p>dmesg 中看不到的卡死：</p>
+<ul>
+<li>hung task 检测会有意跳过可以被 kill 的等待，<code>kernel/hung_task.c</code> 中的注释写道 <code>skip the TASK_KILLABLE tasks -- these can be killed</code>，而 NFS 中的许多等待恰好属于这一类（<code>rpc_wait_bit_killable</code>），因此使用 TCP 传输的 NFS 挂死有时在 dmesg 中不会留下任何记录。</li>
+<li>每次开机最多只报告 10 条 hung task（<code>kernel.hung_task_warnings</code>），因此挂死持续几个小时之后，后续受影响的进程不会再出现在日志中。</li>
+<li>所以更可靠的方法是直接查找 D 状态的进程：<code>ps -eo pid,stat,wchan:32,cmd | awk '$2 ~ /D/'</code>，再通过 <code>cat /proc/&lt;pid&gt;/stack</code> 检查调用栈中是否有 nfs、sunrpc 的帧。需要注意的是，被 GPU 驱动锁死的进程同样处于 D 状态，<code>kill -9</code> 也同样无效，但它们与 NFS 无关。</li>
+<li><code>echo w &gt; /proc/sysrq-trigger</code> 会把所有 D 状态任务的调用栈一次性写入内核日志。</li>
+</ul>
+<p>客户端：</p>
+<ul>
+<li><code>/sys/kernel/debug/sunrpc/rpc_clnt/*/tasks</code>（需要挂载 debugfs）列出了卡在客户端内部的 RPC，会话卡死时常见的状态是 <code>q:ForeChannel Slot table</code>（等待 slot）和 <code>q:delayq</code>（收到 SEQ_MISORDERED 之后每 15 秒重试一次）。</li>
+<li><code>/proc/self/mountstats</code> 包含每个挂载的 RPC 计数、重传次数和 backlog，其中 <code>xprt:</code> 一行显示的是实际使用的传输方式。</li>
+<li>相关的 tracepoint 包括 <code>nfs4:nfs4_sequence_done</code>、<code>sunrpc:rpc_task_end</code> 和 <code>sunrpc:xprt_transmit</code>，可以使用 <code>trace-cmd record -e nfs4:nfs4_sequence_done</code> 这样的命令记录，后文中的 SEQ_MISORDERED 就是通过这种方式发现的。</li>
+</ul>
+<p>服务端：</p>
+<ul>
+<li><code>/proc/fs/nfsd/clients/*/info</code> 中记录了每个客户端的地址、session 和 slot 数量。</li>
+<li>使用 <code>for p in $(pgrep -x nfsd); do cat /proc/$p/stack; done</code> 查看 nfsd 线程的状态，如果它们都卡在 <code>zio_wait</code>、<code>cv_wait</code> 上，说明 nfsd 正在等待磁盘。线程数可以在 <code>/proc/fs/nfsd/threads</code> 中查看。</li>
+</ul>
+<p>时间对照：</p>
+<ul>
+<li><code>dmesg -T</code> 显示的时间是根据开机时刻推算的，与 journald 的时间可能相差几秒到十几秒，因此跨机器对照时间时应当使用 journald 的时间戳。</li>
+<li>每秒一行的重试日志会使 journald 在轮转时丢弃同一时期的 hung task 记录。</li>
+</ul>
+</div></details>
+<p>我们整理了一份 <a href="/wiki/nfs-logs/overview/">NFS 日志图鉴</a>，收录了常见报错的原文和解释。其中许多条目虽然不包含 NFS 关键词，却同样与 NFS 共享文件系统的挂死和性能问题有关，所以只用 <code>grep</code> 搜索 NFS 关键词会遗漏不少有用的线索。</p>
+<h2 id="hdd-zfs-池的性能">HDD ZFS 池的性能</h2>
+<blockquote>
+<p>机械硬盘就是有那么慢。比 SSD 慢好几个数量级，这会造成显著的影响</p>
+</blockquote>
+<h3 id="hdd-到底有多慢">HDD 到底有多慢</h3>
+<p>机械硬盘读取一块随机位置的数据时，需要先把磁头移动到对应的磁道上（寻道，耗时 4 到 8 毫秒），再等待盘片转到对应的扇区。7200 转的硬盘旋转一圈需要 8.3 毫秒，平均需要等待半圈，也就是 4 毫秒左右，因此一次随机读取总共需要 8 到 12 毫秒，一块硬盘每秒只能完成 100 到 200 次随机读取，而顺序读取的速度则能够达到 250 MB/s 左右。相比之下，一块企业级 NVMe 固态硬盘每秒能够完成几十万次随机读取，两者相差三个数量级。</p>
+<p>组成 raidz2 之后，随机读取的性能也没有明显的改善。raidz 会把每个块切分开来，分散存储在这一组的所有数据盘上，读取时需要等每块盘都转到对应的位置才能把数据拼接起来，所以一组 raidz2 的随机读取 IOPS 大约只相当于一块硬盘。向一组 vdev 中增加硬盘只能提高容量和顺序带宽，要提高 IOPS 就只能增加 vdev 的组数。</p>
+<p>以三组 raidz2 组成的存储池为例，其随机读取能力大约为每秒 300 到 600 次，如果训练数据是 100 KB 左右的小图片，存储池能够提供的吞吐量只有 30 到 60 MB/s，冷读一遍包含一百万张图片的数据集需要半个小时到一个小时，而一台 8 卡的机器每秒就能消耗几千张图片。另一方面，100G 网卡每秒能够发送 12 GB 的数据，比存储池的随机读取能力高出两个数量级。</p>
+<h3 id="但要是更慢恐怕是坏了">但要是更慢恐怕是坏了</h3>
+<p>以上估算针对的是健康的硬盘，而即将损坏的硬盘还会更慢，并且这种性能下降往往相当隐蔽，主要有两种表现。</p>
+<p>第一种表现是长尾 I/O：绝大多数读写请求都能正常完成，但偶尔会有个别命令需要几十秒才能返回，内核日志中会出现 <code>cmd_age=48s</code> 这样的记录。由于硬盘本身并没有报告错误，ZFS 会一直等待它完成，而 raidz 的冗余只在 I/O 真正失败时才会发挥作用，所以一块不报错、只是变慢的硬盘会拖慢所在的整组 vdev，进而阻塞等待磁盘的 nfsd 线程，最终使客户端上的进程陷入 D 状态。用顺序读取一个大文件的方式测试这种硬盘，结果往往一切正常，因为读取的扇区不一定涉及损坏的区域；要找出这样的硬盘，需要比较同一组 vdev 中各块硬盘的延迟（<code>zpool iostat -vl</code> 或 <code>iostat -x</code> 中的 <code>r_await</code>），故障硬盘的延迟会比同组的其他硬盘高出几个数量级。</p>
+<p>第二种表现是坏块：如果 <code>smartctl -a</code> 中的 <code>Current_Pending_Sector</code> 和 <code>Offline_Uncorrectable</code> 不为 0，说明硬盘上已经存在无法读取的扇区，应当及时更换。</p>
+<p>存在故障硬盘时，其他问题都无法有效地排查。故障硬盘拖慢服务端之后，客户端上会出现大量的 RDMA 报错，很容易误导排查的方向，而这些报错中的大部分都源于故障硬盘：将故障硬盘下线之后，所在服务器上的 RDMA 报错从两百多条降到了个位数。出现故障的是一组由 8 块 HC530 14T 组成的 raidz2，几个月内陆续损坏了 5 块。</p>
+<p>我确信这一批 HC530 14T 存在批次性的问题（尽管一些 AI 说它检索不到相关的规模性故障报告）。</p>
+<!--
+
+我们现在硬盘的主力是希捷银河 Exos 16T，早一点的 X18 用了三年多了没啥毛病，后面的 X20，X24 看着也不错，淘宝上有一些全新东南亚渠道货提供五年店保，价格相当美丽。注意到货读取 SMART 检查一下成色，有问题非全新的可以联系商家换货。
+
+-->
+<h3 id="碎片文件和-metadata-危机">碎片文件和 Metadata 危机</h3>
+<figure>
+<img src="https://img.duanyll.com/img/dc66a9dc.webp" loading="lazy" alt="allenai/objaverse-xl 不要在机械硬盘上解压这个数据集！" />
+<figcaption aria-hidden="true">allenai/objaverse-xl 不要在机械硬盘上解压这个数据集！</figcaption>
+</figure>
+<p>一个典型的反例是由 8 块 16T 硬盘组成单组 raidz2 的存储池：所有用户的数据都通过 all squash 映射到同一个 uid，存放在同一个 ZFS 数据集中，最终写入了 1.8 亿个对象，其中两份解压后的 objaverse-xl 就占了一半，此外还有好几份 ImageNet 的副本。这个存储池的空间利用率一度超过 90%，甚至因为写满而报告 ENOSPC，而 ZFS 这种写时复制的文件系统在接近写满时写入性能会急剧下降，单个 I/O 需要等待很长的时间。由于没有划分数据集，要统计每个用户占用的空间和文件数量，就只能遍历整个存储池，一次 <code>du</code> 需要运行一个星期，scrub 则需要运行两个星期。</p>
+<p>这样的存储池无法原地修复，只能购买新的硬盘重建，重建时应当采用以下的设计：</p>
+<ol type="1">
+<li>使用 3 块 NVMe 组成三路镜像作为 special vdev，将元数据和小块都存放在 NVMe 上，这样遍历目录和统计用量都不再需要访问机械硬盘。</li>
+<li>为每个用户创建一个 ZFS 数据集，并分别设置 <code>quota</code> 和 <code>userobjquota</code>，这样每个用户的用量和文件数随时可以查询，NFS 也会把每个数据集的配额透传给客户端，用户自己就能够看到。</li>
+<li>停用 all squash，使各计算节点通过 LDAP 获得统一的 uid/gid；迁移期间可以为每个用户的数据集单独设置 all squash，映射到该用户自己的 uid/gid，迁移完成之后再关闭。</li>
+<li>启用 block cloning。</li>
+</ol>
+<p>block cloning 对深度学习场景尤其有用。coreutils 9 以后的 <code>cp</code> 默认调用 <code>copy_file_range</code>，NFSv4.2 客户端会把它转换为服务端上的一次 COPY 操作，数据不需要经过网络传输；如果服务端的 ZFS 启用了 block cloning，这次 COPY 又会进一步转换为 block clone，不占用额外的空间，并且在同一个存储池的不同数据集之间同样适用，几十 GB 的 checkpoint 只需要几秒钟就能复制完成。</p>
+<h3 id="hdd-上不值得用-nfs-over-rdma">HDD 上不值得用 NFS Over RDMA</h3>
+<p>HDD 和 100G 网络这么慢实在是不能让 RDMA 大人尽兴了。这个存储性能其实 TCP 也能够用，能避免一些 RDMA 独有的麻烦。</p>
+<p>两者之间确实存在性能差距。下表是同一台客户端在 <code>nconnect=4</code> 的条件下读取同一台全 NVMe 服务器的测试结果：</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>RDMA</th>
+<th>TCP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单流冷读</td>
+<td>1.31 GB/s</td>
+<td>1.18 GB/s</td>
+</tr>
+<tr>
+<td>8 路 O_DIRECT 读</td>
+<td>12.0 GB/s</td>
+<td>10.35 GB/s</td>
+</tr>
+<tr>
+<td>打满时占用的 CPU</td>
+<td>6.1 核</td>
+<td>11.4 核</td>
+</tr>
+<tr>
+<td>冷启动 import 一套 Python 环境（31 个包）</td>
+<td>22.5 s</td>
+<td>29.6 s</td>
+</tr>
+</tbody>
+</table>
+<p>RDMA 能够达到 100G 线速的 96%，而 TCP 只能达到 83%，并且在满载时还需要多占用 5 个 CPU 核心，在小文件密集的 import 场景中也会慢 30%，即使把 TCP 的 nconnect 增加到 16 也没有改善。然而对于 HDD 存储池来说，这些差距并没有实际意义，因为 node36 在最繁忙时的出站流量也只有几百 MB/s，距离 10 GB/s 还差一个数量级以上，瓶颈完全在硬盘上。</p>
+<p>此外，RDMA 还有一些独有的问题。客户端通过 RDMA 读取数据时，需要先注册一块用于接收数据的内存区域（MR），并把它的 key 发送给服务端，由服务端直接使用 RDMA WRITE 将数据写入这块内存。如果等待回复的进程在此期间被 kill，客户端就会注销这块内存，而服务端的回复只要晚到几毫秒，就会写向一个已经失效的 key，导致两端同时报错：服务端报告 <code>WC error: 10</code>（remote access error），客户端报告 <code>local protection error (0x3a 0x0 0x93)</code>，随后连接断开并重建。网卡固件的 trace 完整地记录过这一过程的一个实例：一个 Codex 子代理在整个 /home 中使用 <code>find</code> 查找 <code>SKILL.md</code>，34 秒没有结果就杀死了进程，两端在同一秒开始报错。单独一次这样的错误影响不大，因为连接重建之后请求会被重新发送，但 agent 会频繁地重复这种操作，使连接和 session 始终处于扰动之中。</p>
+<p>agent 产生的文件系统负载变化得很快。2026 年上半年的模型倾向于在 /home 和数据盘上大范围地运行 <code>find</code>、<code>rg</code>，并在等待时间过长时杀死进程，在一次挂死的现场中，64 个 D 状态任务的大部分都是正在排查这一问题的 Claude Code 本身；较新的模型和 harness 已经很少出现这种行为。早期版本的 Codex 还存在一个 bug，会把自己的 SQLite 数据库放在 home 目录中大量读写，在 home 位于 NFS 上时同样会带来很大的负载。</p>
+<p>在 TCP 和 RDMA 之间切换或者对比两者的性能时，需要注意 NFS 客户端会合并连接到同一台服务器的挂载。NFSv4.1 客户端使用一个整机统一的身份（client owner）向服务端注册，服务端对同一个身份返回同一个 client ID，因此在建立新的挂载时，如果客户端发现已经存在一个连接到同一台服务器、client ID 也相同的 nfs_client，就会直接复用它，连同其 session 和传输一起。内核源码中的注释对此的说明如下：</p>
+<blockquote>
+<p>session trunking is just a special subcase of client id trunking. In either case, we want to fall back to using the existing nfs_client.</p>
+</blockquote>
+<p>这一判断只比较服务器和 client ID，与传输协议无关，所以只要这台机器上还存在一个到这台服务器的 RDMA 挂载，之后挂载的 <code>proto=tcp</code> 实际使用的仍然是 RDMA，反之亦然。此时挂载参数中指定的协议不会生效，日志中也没有任何提示，例如一个 docker 容器挂载的 RDMA 卷就会使整台机器上的 TCP 挂载都改用 RDMA，测得的「TCP 性能」自然与 RDMA 完全相同。要确认实际使用的传输方式，可以查看 <code>/proc/self/mountstats</code> 中的 <code>xprt:</code> 一行，或者观察网卡的计数器，因为 RoCE 的流量不经过内核网络栈，不会计入网卡普通的收发字节数。</p>
+<p>新内核上的 NFS over RDMA 还有没有 TCP 没有的问题就懒得管了，用 TCP 了事。</p>
+<h3 id="l2arc-很适合深度学习">L2ARC 很适合深度学习</h3>
+<p>深度学习的数据大多是 WORM（Write Once, Read Many）的：数据集在下载和解压之后几乎不再改动，此后每个 epoch、每个作业都要把它从头到尾读取一遍。数据库的访问模式则与此相反，它以小块的随机读写为主，数据不断被改写，热点也一直在变化，缓存中的块很快就会失效，而且数据库自身通常还有一层缓存。对于 WORM 的数据，读缓存几乎不会失效，缓存的效果只取决于工作集能否放得下，而几个 TB 的工作集虽然放不进内存，却完全能够放进几块 NVMe。ZFS 的 L2ARC 正是为此设计的：内存缓存（ARC）中即将被淘汰的块会被写入 L2ARC 设备，之后再次读取时就直接从 NVMe 读取，不再需要访问机械硬盘。</p>
+<p>node36 的 HDD 池配置了两块 3.2T 的 P4610 作为 L2ARC，效果非常明显。下图是 node36 的 PVE 监控数据，每个点代表 6 小时的平均值，横轴为出站流量，纵轴为 IO delay：</p>
+<p><img src="https://img.duanyll.com/img/4cd9b14e.png" loading="lazy" /></p>
+<p>添加 L2ARC 之前，出站流量一旦超过 100 MB/s，IO delay 就很容易升高到 30% 到 40%；添加之后，即使流量达到 500 MB/s，IO delay 也基本保持在 5% 以下。在出站流量超过 100 MB/s 的时段中，IO delay 的平均值从 16.5% 降低到 1.6%，而平均出站流量从 69 MB/s 提高到了 198 MB/s。</p>
+<p>从总量上看，这台服务器在开机后的 24 天内，网卡一共发送了 424 TB 的数据，其中 268 TB 是从 L2ARC 读取的，真正落到机械硬盘上的业务读取只有 70 TB 左右，L2ARC 的命中率在三分之二左右。以 DL3DV 数据集为例，它由一万多个 40 到 120 MB 的 zip 文件组成，总计 0.83 TB，一个作业在 44 小时内读取了 15.5 TB，大约每 2.4 小时就读完一遍，而这样的数据集完全能够放进 L2ARC。</p>
+<h2 id="oom-陷阱">OOM 陷阱</h2>
+<blockquote>
+<p>OOM 并非只是 “杀掉内存占用过多的进程” 那么听起来无害。其实几乎是一种 Undefined Behavior 了，内核可不能保证每次都能完好地恢复回来。</p>
+</blockquote>
+<h3 id="oom-之后会发生什么">OOM 之后会发生什么</h3>
+<p>首先，触发 OOM 的进程和被杀死的进程往往不是同一个。内核在某个进程申请内存失败时才会启动 OOM killer，再按照内存占用选择一个进程杀死，因此日志中标记为 <code>invoked oom-killer</code> 的只是恰好在此时申请内存的进程，通常是 containerd、sshd 或者监控的 exporter，而被杀死的才是真正占用大量内存的 python 进程。当 sshd 申请不到内存时，用户看到的现象就是 SSH 无法连接。</p>
+<p>其次，swap 会使情况变得更糟，因为只要每一轮回收还能换出几页，内核就不会判定 OOM。在一个作业的 cgroup 被共享内存塞满、swap 又没有限制的实例中，内核扫描了 227 亿个页，只回收了其中的 650 万个，拖延了半个小时才触发 OOM。在此期间，Slurm 需要为新的作业步创建 cgroup，<code>cgroup_mkdir</code> 持有全机唯一的 <code>cgroup_mutex</code> 陷入了这个 cgroup 的内存回收，15 分钟之后才失败返回，而这 15 分钟内整台机器的 cgroup 操作都在排队等待，导致 systemd 卡住、slurmd 超时，节点最终被 drain。</p>
+<p>最后，NFS 客户端上的 OOM 尤其危险，从源码来看，至少存在以下几条导致挂死的路径：</p>
+<ol type="1">
+<li>回收内存需要先写回脏页，而 NFS 的脏页需要写回服务端，写回过程中发送 RPC、占用 session 的 slot，以及在会话出现问题时启动恢复线程，都需要分配内存，因此内存越紧张，写回就越慢，内存也就越难以释放。上游修复了其中由 <code>nfs_release_folio()</code> 引起的死锁（<code>cce0be6eb497</code>，“NFS: Fix a deadlock involving nfs_release_folio()”），其余的环节仍然存在。</li>
+<li>等待回写的进程处于 D 状态，SIGKILL 无法唤醒它，所以 OOM killer 即使选中了这样的进程，也无法释放内存，这样的进程可能在 D 状态停留长达 9 个小时。</li>
+<li>NFS 客户端的恢复线程是由发现错误的进程通过 <code>kthread_run</code> 启动的，如果这个进程恰好已经收到了 SIGKILL（来自 OOM killer、<code>scancel</code> 或者 agent 杀死进程），<code>kthread_run</code> 就会直接返回 <code>-EINTR</code>，并在日志中留下一行 <code>nfs4_schedule_state_manager: kthread_run: -4</code>，这一轮恢复随之作废，挂载可能从此卡住。</li>
+<li>挂载一旦卡住，通常就只能通过 Reset 恢复。</li>
+</ol>
+<h3 id="跳过正常重启">跳过正常重启</h3>
+<p>在 NFS 挂死的机器上，<code>reboot</code> 通常无法完成重启：systemd 在关机时需要卸载 NFS，卸载之前需要执行 sync，而 sync 会卡在挂死的 NFS 上，D 状态的进程又无法被杀死，所以关机流程会一直停留在 <code>Waiting for process: ...</code>，即使等待半个小时也无法完成。此时应当跳过正常的关机流程：</p>
+<div class="sourceCode" id="cb5" data-lang="bash"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 先把所有 D 态任务的栈打进内核日志，留个现场</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> w <span class="op">&gt;</span> /proc/sysrq-trigger</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co"># 只 sync 本地文件系统，裸 sync 会卡在 NFS 上</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="ex">findmnt</span> <span class="at">-rn</span> <span class="at">-t</span> ext4,xfs,vfat,zfs <span class="at">-o</span> TARGET <span class="kw">|</span> <span class="cf">while</span> <span class="bu">read</span> <span class="va">m</span><span class="kw">;</span> <span class="cf">do</span> <span class="fu">sync</span> <span class="at">-f</span> <span class="st">&quot;</span><span class="va">$m</span><span class="st">&quot;</span><span class="kw">;</span> <span class="cf">done</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="co"># 立即重启，不卸载也不 sync</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> b <span class="op">&gt;</span> /proc/sysrq-trigger</span></code></pre></div>
+<p>root 用户写入 <code>/proc/sysrq-trigger</code> 不受 <code>kernel.sysrq</code> 的限制，这一设置只约束通过键盘和串口触发的 sysrq。网上常见的 REISUB 序列中的 S 会对所有文件系统执行 sync，因此在 NFS 挂死时同样无法使用。</p>
+<p>如果用户的 home 目录位于 NFS 上，普通用户通过 SSH 登录时会因为读取 home 目录而卡住，而 root 的 home 目录位于本地磁盘上，所以 root 通常仍然能够登录。</p>
+<p>如果 root 也无法登录，就需要借助 BMC。BMC 是服务器主板上一台独立的小型计算机，拥有自己的网口和 IP 地址，在主机死机时仍然能够正常工作，通过它可以远程开关机和复位、在网页中查看主机的屏幕、挂载 ISO 安装系统，以及查看传感器和硬件事件日志。Supermicro 称之为 IPMI，H3C 称之为 HDM，Dell 称之为 iDRAC，HPE 称之为 iLO，它们都属于同一类设备。借助 BMC，管理员不需要前往机房连接显示器或者按下电源键，在命令行中可以使用 <code>ipmitool</code> 进行操作：</p>
+<div class="sourceCode" id="cb6" data-lang="bash"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ipmitool</span> <span class="at">-I</span> lanplus <span class="at">-H</span> <span class="op">&lt;</span>bmc-ip<span class="op">&gt;</span> -U <span class="op">&lt;</span>user<span class="op">&gt;</span> -f <span class="op">&lt;</span>密码文件<span class="op">&gt;</span> chassis power status</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="ex">ipmitool</span> <span class="at">-I</span> lanplus <span class="at">-H</span> <span class="op">&lt;</span>bmc-ip<span class="op">&gt;</span> -U <span class="op">&lt;</span>user<span class="op">&gt;</span> -f <span class="op">&lt;</span>密码文件<span class="op">&gt;</span> chassis power reset   <span class="co"># 硬复位</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="ex">ipmitool</span> <span class="at">-I</span> lanplus <span class="at">-H</span> <span class="op">&lt;</span>bmc-ip<span class="op">&gt;</span> -U <span class="op">&lt;</span>user<span class="op">&gt;</span> -f <span class="op">&lt;</span>密码文件<span class="op">&gt;</span> sol activate          <span class="co"># 串口控制台</span></span></code></pre></div>
+<p>SOL（Serial over LAN）是由 BMC 转发的串口控制台。要在串口上看到 BIOS 阶段的输出，需要在 BIOS 设置中打开串口重定向；要看到内核日志和 panic，则需要在内核参数中加上 <code>console=ttyS0,115200</code>（具体是 ttyS0 还是 ttyS1，取决于 BMC 将哪个串口桥接到了 SOL）。在 SOL 中输入 <code>~B</code> 发送 break，再按下一个字母就能触发对应的 sysrq，不过这种方式受到 <code>kernel.sysrq</code> 的限制，Debian 和 Ubuntu 的默认值都允许重启（<code>b</code>），但不允许打印任务栈（<code>w</code>）。</p>
+<p>BMC 的用户名不一定是 ADMIN 或 root，即使是同一批机器也可能各不相同，可以在主机上通过 <code>ipmitool user list 1</code> 在带内查询。BMC 的网口应当接入隔离的管理网络。</p>
+<p>对于 Slurm 节点，机器重新启动之后还需要执行 <code>scontrol update nodename=&lt;node&gt; state=resume</code> 恢复节点的状态。</p>
+<h3 id="防止-oom">防止 OOM</h3>
+<p>以下措施能够把 OOM 的影响限制在单个作业之内：</p>
+<ul>
+<li>在 Slurm 中将内存作为可分配的资源，并在 <code>cgroup.conf</code> 中设置 <code>ConstrainRAMSpace=yes</code>。这样作业在超出自己申请的内存时只会在自己的 cgroup 内触发 OOM，Slurm 节点上也就不再出现全局的 OOM。</li>
+<li>不为作业分配 swap（<code>ConstrainSwapSpace=yes</code>、<code>AllowedSwapSpace=0</code>），因为 swap 只会推迟 OOM 的发生，而在推迟的这段时间内整台机器都会受到影响。</li>
+<li>按照 GPU 的数量按比例分配主机内存，避免单卡作业占用整台机器的内存。</li>
+<li>在 PVE 这种同时运行虚拟机、ZFS 和 nfsd 的宿主机上，所有虚拟机的固定内存、<code>zfs_arc_min</code> 以及宿主机自身的峰值用量之和必须小于物理内存，并且应当关闭 balloon。使用直通设备的虚拟机，其内存是整块锁定的，在宿主机看来，一整台虚拟机就相当于一个无法回收内存的「进程」。</li>
+<li>及时清理 <code>/dev/shm</code>。<code>/dev/shm</code> 是基于内存的文件系统，NCCL、PyTorch 等库写入其中的共享内存段在进程被杀死时不会被自动清理，而作业的 cgroup 被删除之后，这部分内存的记账会转移到没有上限的位置，Slurm 无法感知，后续的作业就会遇到难以查明原因的 OOM，因此需要在作业结束之后清理它遗留的临时文件。</li>
+<li>让容器感知真实的内存上限。在 Slurm + enroot 的环境中，容器内的 <code>free</code> 和 psutil 报告的是宿主机的内存，Ray、JVM 等程序按照这一数值规划内存，就会超出 cgroup 的上限，因此需要让容器内能够看到作业真正的 <code>memory.max</code>。</li>
+</ul>
+<h2 id="真正的内核-nfs-坑">真正的内核 NFS 坑</h2>
+<p>以上讨论的问题都源于硬件、存储池的设计和内存管理等外部因素，而 NFS 本身同样存在缺陷：即使排除了所有这些外部因素，客户端仍然会每隔十几个小时到几天陷入一次挂死，其原因在于新版本内核中的 nfsd。</p>
+<h3 id="无效的改动">无效的改动</h3>
+<p>下表中的改动各有一定的依据，但都无法消除这类挂死：</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>改动</th>
+<th>依据</th>
+<th>改动后再次挂死的间隔</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>客户端的 rpcrdma 从 DOCA OFED 的 DKMS 版本换回内核自带的驱动</td>
+<td>换完跑一次冷读，正常</td>
+<td>4 天</td>
+</tr>
+<tr>
+<td>网卡固件从 16.35.4030 升到 16.35.8002</td>
+<td>release note 里修了 “Stuck CQs”，压测 12 小时没有报错</td>
+<td>1 天</td>
+</tr>
+<tr>
+<td>内核参数 <code>iommu=pt</code></td>
+<td>dmesg 里有 <code>AMD-Vi: Completion-Wait loop timed out</code></td>
+<td>35 小时</td>
+</tr>
+<tr>
+<td>nfsd 关闭 splice read</td>
+<td>网上有 ZFS ARC 和 splice 冲突的 issue</td>
+<td>3 天</td>
+</tr>
+<tr>
+<td>服务端关闭 delegation（<code>fs.leases-enable=0</code>）</td>
+<td>抓到大量 DELEGRETURN</td>
+<td>5 天</td>
+</tr>
+<tr>
+<td>全部改走 TCP</td>
+<td>避开 RDMA 的 MR 竞争</td>
+<td>照样挂</td>
+</tr>
+</tbody>
+</table>
+<p>这类挂死本身的间隔就在十几个小时到四五天之间，因此验证一项修复需要观察显著长于这一间隔的时间，而上表中每一项改动的验证时间都短于这一间隔。</p>
+<h3 id="seq_misordered-活锁">SEQ_MISORDERED 活锁</h3>
+<p>这类挂死的典型现场是训练作业在保存 checkpoint 时卡住，并且在关闭委派、使用 TCP 传输的条件下同样会发生。此时客户端的 tracepoint 中会反复出现如下记录：</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode default"><code class="sourceCode default"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>nfs4_sequence_done: error=-10063 (SEQ_MISORDERED) session=0x39186e25 slot_nr=10 seq_nr=1 highest_slotid=0 target_highest_slotid=0</span></code></pre></div>
+<p>客户端每隔 15 秒重发一次同一个 WRITE 请求，而服务端每次都返回 <code>NFS4ERR_SEQ_MISORDERED</code>；在服务端一侧可以看到，这个 session 虽然拥有 64 个 slot，其 target 却已经被压低到了 1。</p>
+<p>NFSv4.1 使用 session 保证每个请求只被执行一次。每个 session 中有若干个 slot，每个 slot 在同一时间只能承载一个正在传输的请求，请求中携带这个 slot 上递增的序号（seq_nr），而服务端为每个 slot 记录上一次的序号和回复：如果收到相同的序号，说明这是一次重传，服务端就重放缓存的回复；如果收到的序号既不等于上一个序号，也不等于下一个序号，服务端就返回 SEQ_MISORDERED。因此 slot 的数量决定了一个客户端最多能够同时发出多少个请求。</p>
+<p>这一问题源于服务端从 6.14 开始引入的动态 slot 机制：</p>
+<ol type="1">
+<li>nfsd 为 session 的 slot 表注册了一个 shrinker，在内存回收时调低每个 session 的 target slot 数，并通过 SEQUENCE 的回复通知客户端。</li>
+<li>客户端收到更小的 target 之后，会释放高位的 slot。</li>
+<li>此后遇到突发的写入（例如保存 checkpoint）时，客户端会重新启用高位的 slot，序号从 1 开始，而服务端既没有重置这个 slot，也没有将其标记为可以重新开始，于是认为序号错误，返回 SEQ_MISORDERED。</li>
+<li>客户端处理这一错误的代码（<code>nfs41_sequence_process</code>）在这种情况下只会等待 15 秒之后重试，而不会重建 session，于是陷入无限循环。</li>
+<li>WRITE 请求永远无法完成，<code>close()</code> 卡在 <code>nfs_wb_all</code> 中，进程进入 D 状态。此时服务端本身是健康的，出现故障的只有这一个 session，其他客户端完全不受影响，日志中也没有 not responding 的记录。</li>
+</ol>
+<p>触发 shrinker 的条件比缺少内存宽泛得多：PVE 内核中的 ZFS 在扩充 slab 时会尝试申请 order-10（4 MB）的连续物理页，一旦申请失败就会唤醒 kswapd，而 kswapd 每次被唤醒都会依次调用所有已注册的 shrinker，因此即使服务端仍有 62G 的空闲内存，shrinker 也会以每秒数百次的频率被调用。</p>
+<p>这种会话活锁不需要重启就能够恢复：在服务端的 <code>/proc/fs/nfsd/clients/*/info</code> 中按照地址找到对应的客户端，然后执行：</p>
+<div class="sourceCode" id="cb8" data-lang="bash"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> expire <span class="op">&gt;</span> /proc/fs/nfsd/clients/<span class="op">&lt;</span>id<span class="op">&gt;</span>/ctl</span></code></pre></div>
+<p>服务端会丢弃这个客户端的全部状态，客户端随即重建 session，几秒钟之内就能恢复正常。这一方法只适用于会话活锁；对于服务端 I/O 饱和造成的停顿，nfsd 线程本身卡在读盘上，expire 只会额外增加一轮恢复的负载。</p>
+<h3 id="哪些内核受影响">哪些内核受影响</h3>
+<p>本文标题中的「现代内核」，指的是 6.14 及以后版本的服务端内核。动态 slot（按需增长、在内存紧张时缩减）是在 6.14 中合入的，在此之前，slot 的数量在建立 session 时就已经确定。客户端的版本则与此无关，因为客户端处理 <code>SEQ_MISORDERED</code> 的代码直到 7.3 都没有变化，升级客户端无法解决这一问题。</p>
+<ul>
+<li>PVE 9 的内核（6.14、6.17、7.0）都受到影响。</li>
+<li>Debian 13 自带的 6.12 不受影响。</li>
+<li>RHEL 10 使用 6.12 内核，但 10.2 将这一特性 backport 了进去，因此同样受到影响。</li>
+<li>TrueNAS 对内核中的 nfsd 几乎没有改动，与上游只相差一行，因此是否受影响只取决于内核版本：TrueNAS 25.10 使用 6.12，不受影响，而 TrueNAS 26 改用了 6.18，同样受到影响。</li>
+</ul>
+<p>就这一问题而言，旧版本的内核反而比新版本更加安全：一台运行 5.15 内核并启用了 NFSv4 的 TrueNAS SCALE 服务器在三年间从未出现过这类挂死。</p>
+<p>另一个相关的新特性是 6.6 开始 nfsd 会发放写委派（write delegation）。归还委派时会在 <code>close()</code> 中触发回写，放大了恢复路径上的扰动，但关闭委派之后挂死仍然会发生，因此写委派的作用是放大扰动，挂死的根源在于动态 slot。</p>
+<p>最简单的规避方法是退回 NFSv3，因为 v3 没有 session 机制，这一问题也就无从发生。然而 NFSv3 无法使用前文所述的 server side copy，所以我们仍然选择使用 NFSv4.2。</p>
+<h3 id="规避补丁">规避补丁</h3>
+<p>本文采用的规避措施（workaround）是完全关闭动态 slot，恢复 6.14 以前的行为，也就是让 slot 的数量固定为建立 session 时协商的值。所有改动都位于 <code>fs/nfsd/nfs4state.c</code> 中，下面的 diff 基于 7.0，也可以直接应用于 6.14 到 6.18：</p>
+<div class="sourceCode" id="cb9" data-lang="diff"><pre class="sourceCode diff"><code class="sourceCode diff"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">diff --git a/fs/nfsd/nfs4state.c b/fs/nfsd/nfs4state.c</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="dt">--- a/fs/nfsd/nfs4state.c</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="dt">+++ b/fs/nfsd/nfs4state.c</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="dt">@@ -1995,28 +1995,13 @@ free_session_slots(struct nfsd4_session *ses, int from)</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a> static int</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a> reduce_session_slots(struct nfsd4_session *ses, int dec)</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a> {</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="st">-   struct nfsd_net *nn = net_generic(ses-&gt;se_client-&gt;net,</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="st">-                     nfsd_net_id);</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="st">-   int ret = 0;</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a><span class="st">-</span></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a><span class="st">-   if (ses-&gt;se_target_maxslots &lt;= 1)</span></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a><span class="st">-       return ret;</span></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a><span class="st">-   if (!spin_trylock(&amp;nn-&gt;client_lock))</span></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a><span class="st">-       return ret;</span></span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a><span class="st">-   ret = min(dec, ses-&gt;se_target_maxslots-1);</span></span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a><span class="st">-   ses-&gt;se_target_maxslots -= ret;</span></span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a><span class="st">-   atomic_sub(ret, &amp;nfsd_total_target_slots);</span></span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a><span class="st">-   ses-&gt;se_slot_gen += 1;</span></span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a><span class="st">-   if (ses-&gt;se_slot_gen == 0) {</span></span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a><span class="st">-       int i;</span></span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a><span class="st">-       ses-&gt;se_slot_gen = 1;</span></span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a><span class="st">-       for (i = 0; i &lt; ses-&gt;se_fchannel.maxreqs; i++) {</span></span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a><span class="st">-           struct nfsd4_slot *slot = xa_load(&amp;ses-&gt;se_slots, i);</span></span>
+<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a><span class="st">-           slot-&gt;sl_generation = 0;</span></span>
+<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a><span class="st">-       }</span></span>
+<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a><span class="st">-   }</span></span>
+<span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a><span class="st">-   spin_unlock(&amp;nn-&gt;client_lock);</span></span>
+<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a><span class="st">-   return ret;</span></span>
+<span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a><span class="va">+   /*</span></span>
+<span id="cb9-31"><a href="#cb9-31" aria-hidden="true" tabindex="-1"></a><span class="va">+    * Never shrink a live session&#39;s slot table. The client drops the</span></span>
+<span id="cb9-32"><a href="#cb9-32" aria-hidden="true" tabindex="-1"></a><span class="va">+    * high slots when told to, and when it reuses one later with</span></span>
+<span id="cb9-33"><a href="#cb9-33" aria-hidden="true" tabindex="-1"></a><span class="va">+    * seq_nr 1 the server answers SEQ_MISORDERED, which the client</span></span>
+<span id="cb9-34"><a href="#cb9-34" aria-hidden="true" tabindex="-1"></a><span class="va">+    * retries forever.</span></span>
+<span id="cb9-35"><a href="#cb9-35" aria-hidden="true" tabindex="-1"></a><span class="va">+    */</span></span>
+<span id="cb9-36"><a href="#cb9-36" aria-hidden="true" tabindex="-1"></a><span class="va">+   return 0;</span></span>
+<span id="cb9-37"><a href="#cb9-37" aria-hidden="true" tabindex="-1"></a> }</span>
+<span id="cb9-38"><a href="#cb9-38" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb9-39"><a href="#cb9-39" aria-hidden="true" tabindex="-1"></a> static struct nfsd4_slot *nfsd4_alloc_slot(struct nfsd4_channel_attrs *fattrs,</span>
+<span id="cb9-40"><a href="#cb9-40" aria-hidden="true" tabindex="-1"></a><span class="dt">@@ -2197,9 +2182,8 @@ static void free_session(struct nfsd4_session *ses)</span></span>
+<span id="cb9-41"><a href="#cb9-41" aria-hidden="true" tabindex="-1"></a> static unsigned long</span>
+<span id="cb9-42"><a href="#cb9-42" aria-hidden="true" tabindex="-1"></a> nfsd_slot_count(struct shrinker *s, struct shrink_control *sc)</span>
+<span id="cb9-43"><a href="#cb9-43" aria-hidden="true" tabindex="-1"></a> {</span>
+<span id="cb9-44"><a href="#cb9-44" aria-hidden="true" tabindex="-1"></a><span class="st">-   unsigned long cnt = atomic_read(&amp;nfsd_total_target_slots);</span></span>
+<span id="cb9-45"><a href="#cb9-45" aria-hidden="true" tabindex="-1"></a><span class="st">-</span></span>
+<span id="cb9-46"><a href="#cb9-46" aria-hidden="true" tabindex="-1"></a><span class="st">-   return cnt ? cnt : SHRINK_EMPTY;</span></span>
+<span id="cb9-47"><a href="#cb9-47" aria-hidden="true" tabindex="-1"></a><span class="va">+   /* Nothing to reclaim: slot tables never shrink. */</span></span>
+<span id="cb9-48"><a href="#cb9-48" aria-hidden="true" tabindex="-1"></a><span class="va">+   return SHRINK_EMPTY;</span></span>
+<span id="cb9-49"><a href="#cb9-49" aria-hidden="true" tabindex="-1"></a> }</span>
+<span id="cb9-50"><a href="#cb9-50" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb9-51"><a href="#cb9-51" aria-hidden="true" tabindex="-1"></a> static unsigned long</span>
+<span id="cb9-52"><a href="#cb9-52" aria-hidden="true" tabindex="-1"></a><span class="dt">@@ -4492,7 +4476,12 @@ nfsd4_sequence(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,</span></span>
+<span id="cb9-53"><a href="#cb9-53" aria-hidden="true" tabindex="-1"></a>     * fairly quick growth without grossly over-shooting what</span>
+<span id="cb9-54"><a href="#cb9-54" aria-hidden="true" tabindex="-1"></a>     * the client might use.</span>
+<span id="cb9-55"><a href="#cb9-55" aria-hidden="true" tabindex="-1"></a>     */</span>
+<span id="cb9-56"><a href="#cb9-56" aria-hidden="true" tabindex="-1"></a><span class="st">-   if (seq-&gt;slotid == session-&gt;se_fchannel.maxreqs - 1 &amp;&amp;</span></span>
+<span id="cb9-57"><a href="#cb9-57" aria-hidden="true" tabindex="-1"></a><span class="va">+   /*</span></span>
+<span id="cb9-58"><a href="#cb9-58" aria-hidden="true" tabindex="-1"></a><span class="va">+    * Never grow either. With shrinking disabled, growth would only</span></span>
+<span id="cb9-59"><a href="#cb9-59" aria-hidden="true" tabindex="-1"></a><span class="va">+    * ratchet up. Keep the slot table at the size negotiated in</span></span>
+<span id="cb9-60"><a href="#cb9-60" aria-hidden="true" tabindex="-1"></a><span class="va">+    * CREATE_SESSION, as before 6.14.</span></span>
+<span id="cb9-61"><a href="#cb9-61" aria-hidden="true" tabindex="-1"></a><span class="va">+    */</span></span>
+<span id="cb9-62"><a href="#cb9-62" aria-hidden="true" tabindex="-1"></a><span class="va">+   if (0 &amp;&amp; seq-&gt;slotid == session-&gt;se_fchannel.maxreqs - 1 &amp;&amp;</span></span>
+<span id="cb9-63"><a href="#cb9-63" aria-hidden="true" tabindex="-1"></a>        session-&gt;se_target_maxslots &gt;= session-&gt;se_fchannel.maxreqs &amp;&amp;</span>
+<span id="cb9-64"><a href="#cb9-64" aria-hidden="true" tabindex="-1"></a>        session-&gt;se_fchannel.maxreqs &lt; NFSD_MAX_SLOTS_PER_SESSION) {</span>
+<span id="cb9-65"><a href="#cb9-65" aria-hidden="true" tabindex="-1"></a>        int s = session-&gt;se_fchannel.maxreqs;</span></code></pre></div>
+<p>补丁一共修改了三处：</p>
+<ul>
+<li><code>reduce_session_slots</code> 是 shrinker 调低 session target 的函数，修改后直接返回 0，不再缩减任何 slot。</li>
+<li><code>nfsd_slot_count</code> 是 shrinker 的计数回调，返回 <code>SHRINK_EMPTY</code> 相当于告诉内存回收机制这里没有可以回收的对象，此后它就不会再调用扫描函数。</li>
+<li>在 <code>nfsd4_sequence</code> 中，客户端一旦用到编号最高的 slot，服务端就会再多分配 20%。关闭缩减之后，增长就变成了只增不减，所以补丁把这个条件也改为恒假，使 slot 表固定在 CREATE_SESSION 协商出的大小。</li>
+</ul>
+<p>此外，补丁还包含了上游的修复 <code>2987838317501</code>：nfsd 在重放缓存的回复时不应当改动不属于它的 slot，否则并发的重放可能会重复释放内存，导致 panic。这一修复已经标记了 Cc stable，会随后续的稳定版内核发布。</p>
+<p>将这一补丁打包成 DKMS 模块安装在两台服务端上之后，这类挂死没有再出现过。读者可以让 AI 参照这一改法，为自己的内核打包相应的 DKMS 模块。</p>
+<p>在上游，缩减 slot 时释放仍在使用的 slot 所导致的 use-after-free 已经得到修复（<code>f5d22e372f4a</code>），但服务端缩减 slot 所造成的序号不一致仍然存在，客户端在遇到持续的 SEQ_MISORDERED 时也仍然没有恢复的路径。只要 shrinker 仍然被频繁调用，stock nfsd 就会不断地缩减 slot，因此静态 slot 仍然是必要的。</p>
+<h2 id="结论">结论</h2>
+<p>这么麻烦，还应该用 NFS 吗？额，那不然用 Ceph 吗？这位更是重量级。三副本至少要三台机器，还要跑 MON 和 MGR，用 CephFS 还得加 MDS。每个 OSD 默认要占 4 GiB 内存，光 node36 那 18 块盘就要 72 GiB，而我们一共只有两三台文件服务器。Lustre 和 GlusterFS 都是古董，PCL 曾经被 Lustre 狠狠坑了一把。BeeGFS、JuiceFS、RustFS 要么只是胶水，要么 license 不友好。总之其实没得选，对十几台节点的规模，ZFS + NFS 仍然是最省事的方案。</p>
+<p>应该跟进新内核吗？本文的两个问题都来自服务端的新特性，写委派是 6.6 引入的，动态 slot 是 6.14 引入的，而运行 5.15 内核的 TrueNAS 两者都没有，三年间从未出现过这类问题；另一方面，<a href="/2026/1/19/NFS-Over-RDMA/">1 月的文章</a>中把 Ubuntu 22.04 客户端的内核从 5.15 升级到 6.8，正是为了获得大量 NFS 相关的修复。因此客户端应当跟进较新的内核，而服务端在使用 6.14 及以后的内核时，需要关闭动态 slot，并对 nfsd 新引入的特性保持谨慎。</p>
+<p>好在现在有 AI 的帮助。本文涉及的排查中，大部分命令由 Claude Code 和 Codex 执行，排查记录也由它们撰写，累计三十多万字。比对上游和各个发行版的内核源码、通过 tracepoint 和网卡固件的 trace 记录现场、打包 DKMS 模块，这些以往需要花费大量时间的工作，现在都能够按需完成。自己动手，丰衣足食。</p>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>出于未知原因没法让第四个 NVMe 盘位正常工作。插在这个盘位上的盘可以被 Linux 识别，但它会产生诡异的 IOMMU DMAR 错误，在 DMA 的内存被释放后控制器仍在 DMA 读写原有的内存地址，导致大量的 DMAR 错误，甚至会非法读写内存导致随机的内存损坏和 Oops，ZFS 会把错误计数算到同一个 VMD 域的其他盘上。Skylake 的 VMD 域下所有盘共享一个 IOMMU Group，所以得不到 IOMMU 的保护。问题没有解决，我放弃了这个盘位只用两块 L2ARC。<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+
+
+<div class="article-footer"><section class="copyright-card" style="--marks:3"><div class="cc-title">深度学习场景现代内核 NFS 踩坑实战</div><button type="button" class="cc-url" data-copy="https://duanyll.com/2026/12/1/NFS-Saga/" data-toast="复制成功" title="复制链接">https://duanyll.com/2026/12/1/NFS-Saga/</button><dl class="cc-meta"><div><dt>作者</dt><dd>duanyll</dd></div><div><dt>发布于</dt><dd><time datetime="2026-12-01T00:00:00.000Z">2026-12-01</time></dd></div><div><dt>许可协议</dt><dd><a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="license noopener" title="本文采用 署名-相同方式共享 4.0 国际 许可协议，转载请注明出处。">CC BY-SA 4.0</a></dd></div><div><dt>AI 参与写作</dt><dd><span>Claude Opus 5.5</span></dd></div></dl><div class="cc-actions dis-select"><button type="button" class="cc-btn" title="微信扫码" aria-label="微信扫码" data-qr><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></svg></button><a class="cc-btn" title="分享到微博" aria-label="分享到微博" href="https://service.weibo.com/share/share.php?url=https%3A%2F%2Fduanyll.com%2F2026%2F12%2F1%2FNFS-Saga%2F&title=%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E5%9C%BA%E6%99%AF%E7%8E%B0%E4%BB%A3%E5%86%85%E6%A0%B8%20NFS%20%E8%B8%A9%E5%9D%91%E5%AE%9E%E6%88%98%20-%20duanyll" target="_blank" rel="external nofollow noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10.098 20.323c-3.977.391-7.414-1.406-7.672-4.02-.259-2.609 2.759-5.047 6.74-5.441 3.979-.394 7.413 1.404 7.671 4.018.259 2.6-2.759 5.049-6.737 5.439l-.002.004zM9.05 17.219c-.384.616-1.208.884-1.829.602-.612-.279-.793-.991-.406-1.593.379-.595 1.176-.861 1.793-.601.622.263.82.972.442 1.592zm1.27-1.627c-.141.237-.449.353-.689.253-.236-.09-.313-.361-.177-.586.138-.227.436-.346.672-.24.239.09.315.36.18.601l.014-.028zm.176-2.719c-1.893-.493-4.033.45-4.857 2.118-.836 1.704-.026 3.591 1.886 4.21 1.983.64 4.318-.341 5.132-2.179.8-1.793-.201-3.642-2.161-4.149zm7.563-1.224c-.346-.105-.57-.18-.405-.615.375-.977.42-1.804 0-2.404-.781-1.112-2.915-1.053-5.364-.03 0 0-.766.331-.571-.271.376-1.217.315-2.224-.27-2.809-1.338-1.337-4.869.045-7.888 3.08C1.309 10.87 0 13.273 0 15.348c0 3.981 5.099 6.395 10.086 6.395 6.536 0 10.888-3.801 10.888-6.82 0-1.822-1.547-2.854-2.915-3.284v.01zm1.908-5.092c-.766-.856-1.908-1.187-2.96-.962-.436.09-.706.511-.616.932.09.42.511.691.932.602.511-.105 1.067.044 1.442.465.376.421.466.977.316 1.473-.136.406.089.856.51.992.405.119.857-.105.992-.512.33-1.021.12-2.178-.646-3.035l.03.045zm2.418-2.195c-1.576-1.757-3.905-2.419-6.054-1.968-.496.104-.812.587-.706 1.081.104.496.586.813 1.082.707 1.532-.331 3.185.15 4.296 1.383 1.112 1.246 1.429 2.943.947 4.416-.165.48.106 1.007.586 1.157.479.165.991-.104 1.157-.586.675-2.088.241-4.478-1.338-6.235l.03.045z"/></svg></a><a class="cc-btn" title="邮件分享" aria-label="邮件分享" href="mailto:?subject=%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E5%9C%BA%E6%99%AF%E7%8E%B0%E4%BB%A3%E5%86%85%E6%A0%B8%20NFS%20%E8%B8%A9%E5%9D%91%E5%AE%9E%E6%88%98%20-%20duanyll&amp;body=https%3A%2F%2Fduanyll.com%2F2026%2F12%2F1%2FNFS-Saga%2F"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg></a><button type="button" class="cc-btn" title="复制链接" aria-label="复制链接" data-copy="https://duanyll.com/2026/12/1/NFS-Saga/" data-toast="复制成功"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13"/><path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11"/><path d="m9 15 6-6"/></svg></button><button type="button" class="cc-btn" title="打印" aria-label="打印" onclick="window.print()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg></button><a class="cc-btn" title="查看源码" aria-label="查看源码" href="https://github.com/duanyll/duanyll.com-hexo/blob/master/source/_posts/tech/2026-12-1-NFS-Saga.md" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg></a><a class="cc-star" href="https://github.com/duanyll/duanyll.com-hexo" target="_blank" rel="noopener" title="喜欢这个网站？在 GitHub 上给它一个 Star 吧！"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z"/></svg><span>Star</span><span class="count"></span></a></div><div class="cc-qr" hidden><img alt="" data-src="https://api.qrserver.com/v1/create-qr-code/?size=256x256&amp;data=https%3A%2F%2Fduanyll.com%2F2026%2F12%2F1%2FNFS-Saga%2F"></div><div class="cc-mark cc-circles"><svg class="ico" viewBox="5.5 -3.5 64 64" fill="currentColor" aria-hidden="true"><path d="M37.441-3.5c8.951,0,16.572,3.125,22.857,9.372c3.008,3.009,5.295,6.448,6.857,10.314 c1.561,3.867,2.344,7.971,2.344,12.314c0,4.381-0.773,8.486-2.314,12.313c-1.543,3.828-3.82,7.21-6.828,10.143 c-3.123,3.085-6.666,5.448-10.629,7.086c-3.961,1.638-8.057,2.457-12.285,2.457s-8.276-0.808-12.143-2.429 c-3.866-1.618-7.333-3.961-10.4-7.027c-3.067-3.066-5.4-6.524-7-10.372S5.5,32.767,5.5,28.5c0-4.229,0.809-8.295,2.428-12.2 c1.619-3.905,3.972-7.4,7.057-10.486C21.08-0.394,28.565-3.5,37.441-3.5z M37.557,2.272c-7.314,0-13.467,2.553-18.458,7.657 c-2.515,2.553-4.448,5.419-5.8,8.6c-1.354,3.181-2.029,6.505-2.029,9.972c0,3.429,0.675,6.734,2.029,9.913 c1.353,3.183,3.285,6.021,5.8,8.516c2.514,2.496,5.351,4.399,8.515,5.715c3.161,1.314,6.476,1.971,9.943,1.971 c3.428,0,6.75-0.665,9.973-1.999c3.219-1.335,6.121-3.257,8.713-5.771c4.99-4.876,7.484-10.99,7.484-18.344 c0-3.543-0.648-6.895-1.943-10.057c-1.293-3.162-3.18-5.98-5.654-8.458C50.984,4.844,44.795,2.272,37.557,2.272z M37.156,23.187 l-4.287,2.229c-0.458-0.951-1.019-1.619-1.685-2c-0.667-0.38-1.286-0.571-1.858-0.571c-2.856,0-4.286,1.885-4.286,5.657 c0,1.714,0.362,3.084,1.085,4.113c0.724,1.029,1.791,1.544,3.201,1.544c1.867,0,3.181-0.915,3.944-2.743l3.942,2 c-0.838,1.563-2,2.791-3.486,3.686c-1.484,0.896-3.123,1.343-4.914,1.343c-2.857,0-5.163-0.875-6.915-2.629 c-1.752-1.752-2.628-4.19-2.628-7.313c0-3.048,0.886-5.466,2.657-7.257c1.771-1.79,4.009-2.686,6.715-2.686 C32.604,18.558,35.441,20.101,37.156,23.187z M55.613,23.187l-4.229,2.229c-0.457-0.951-1.02-1.619-1.686-2 c-0.668-0.38-1.307-0.571-1.914-0.571c-2.857,0-4.287,1.885-4.287,5.657c0,1.714,0.363,3.084,1.086,4.113 c0.723,1.029,1.789,1.544,3.201,1.544c1.865,0,3.18-0.915,3.941-2.743l4,2c-0.875,1.563-2.057,2.791-3.541,3.686 c-1.486,0.896-3.105,1.343-4.857,1.343c-2.896,0-5.209-0.875-6.941-2.629c-1.736-1.752-2.602-4.19-2.602-7.313 c0-3.048,0.885-5.466,2.658-7.257c1.77-1.79,4.008-2.686,6.713-2.686C51.117,18.558,53.938,20.101,55.613,23.187z"/></svg><svg class="ico" viewBox="5.5 -3.5 64 64" fill="currentColor" aria-hidden="true"><path d="M37.443-3.5c8.988,0,16.57,3.085,22.742,9.257C66.393,11.967,69.5,19.548,69.5,28.5c0,8.991-3.049,16.476-9.145,22.456 C53.879,57.319,46.242,60.5,37.443,60.5c-8.649,0-16.153-3.144-22.514-9.43C8.644,44.784,5.5,37.262,5.5,28.5 c0-8.761,3.144-16.342,9.429-22.742C21.101-0.415,28.604-3.5,37.443-3.5z M37.557,2.272c-7.276,0-13.428,2.553-18.457,7.657 c-5.22,5.334-7.829,11.525-7.829,18.572c0,7.086,2.59,13.22,7.77,18.398c5.181,5.182,11.352,7.771,18.514,7.771 c7.123,0,13.334-2.607,18.629-7.828c5.029-4.838,7.543-10.952,7.543-18.343c0-7.276-2.553-13.465-7.656-18.571 C50.967,4.824,44.795,2.272,37.557,2.272z M46.129,20.557v13.085h-3.656v15.542h-9.944V33.643h-3.656V20.557 c0-0.572,0.2-1.057,0.599-1.457c0.401-0.399,0.887-0.6,1.457-0.6h13.144c0.533,0,1.01,0.2,1.428,0.6 C45.918,19.5,46.129,19.986,46.129,20.557z M33.042,12.329c0-3.008,1.485-4.514,4.458-4.514s4.457,1.504,4.457,4.514 c0,2.971-1.486,4.457-4.457,4.457S33.042,15.3,33.042,12.329z"/></svg><svg class="ico" viewBox="5.5 -3.5 64 64" fill="currentColor" aria-hidden="true"><path d="M37.443-3.5c8.951,0,16.531,3.105,22.742,9.315C66.393,11.987,69.5,19.548,69.5,28.5c0,8.954-3.049,16.457-9.145,22.514 C53.918,57.338,46.279,60.5,37.443,60.5c-8.649,0-16.153-3.143-22.514-9.429C8.644,44.786,5.5,37.264,5.5,28.501 c0-8.723,3.144-16.285,9.429-22.685C21.138-0.395,28.643-3.5,37.443-3.5z M37.557,2.272c-7.276,0-13.428,2.572-18.457,7.715 c-5.22,5.296-7.829,11.467-7.829,18.513c0,7.125,2.59,13.257,7.77,18.4c5.181,5.182,11.352,7.771,18.514,7.771 c7.123,0,13.334-2.609,18.629-7.828c5.029-4.876,7.543-10.99,7.543-18.343c0-7.313-2.553-13.485-7.656-18.513 C51.004,4.842,44.832,2.272,37.557,2.272z M23.271,23.985c0.609-3.924,2.189-6.962,4.742-9.114 c2.552-2.152,5.656-3.228,9.314-3.228c5.027,0,9.029,1.62,12,4.856c2.971,3.238,4.457,7.391,4.457,12.457 c0,4.915-1.543,9-4.627,12.256c-3.088,3.256-7.086,4.886-12.002,4.886c-3.619,0-6.743-1.085-9.371-3.257 c-2.629-2.172-4.209-5.257-4.743-9.257H31.1c0.19,3.886,2.533,5.829,7.029,5.829c2.246,0,4.057-0.972,5.428-2.914 c1.373-1.942,2.059-4.534,2.059-7.771c0-3.391-0.629-5.971-1.885-7.743c-1.258-1.771-3.066-2.657-5.43-2.657 c-4.268,0-6.667,1.885-7.2,5.656h2.343l-6.342,6.343l-6.343-6.343L23.271,23.985L23.271,23.985z"/></svg></div></section></div>
+
+</article>
+
+<div class="related-wrap reveal" id="read-next"><section class="body"><a class="item has-arrow accent-scope" id="prev" href="/2026/12/2/Make-AD102-Great-Again/" style="--accent-h:226;--cover:radial-gradient(ellipse 72.5% 73.3% at 74.8% 93.5% in oklab,oklch(0.801 0.131 226) 0%,oklch(0.801 0.131 226/0) 100%),radial-gradient(ellipse 76.9% 69.8% at 61.4% 30.1% in oklab,oklch(0.85 0.117 244.9) 0%,oklch(0.85 0.117 244.9/0) 100%),radial-gradient(ellipse 76% 71.8% at 31.6% 3.4% in oklab,oklch(0.842 0.141 210.9) 0%,oklch(0.842 0.141 210.9/0) 100%),radial-gradient(ellipse 84.4% 69% at 90.7% 67.2% in oklab,oklch(0.749 0.116 141.7) 0%,oklch(0.749 0.116 141.7/0) 100%),radial-gradient(ellipse 66.9% 52.7% at 41.7% 8.1% in oklab,oklch(0.828 0.134 233.5) 0%,oklch(0.828 0.134 233.5/0) 100%),conic-gradient(from 335.9deg at 30.1% 119% in oklab,oklch(0.866 0.12 244.9/0),oklch(0.866 0.12 244.9/.9) 12%,oklch(0.768 0.15 210.9/.7) 22%,oklch(0.866 0.12 244.9/0) 34%,oklch(0.768 0.15 210.9/.8) 48%,oklch(0.866 0.12 244.9/0) 60%),linear-gradient(oklch(.94 .03 226),oklch(.94 .03 226));--cover-dark:radial-gradient(ellipse 72.5% 73.3% at 74.8% 93.5% in oklab,oklch(0.436 0.114 226) 0%,oklch(0.436 0.114 226/0) 100%),radial-gradient(ellipse 76.9% 69.8% at 61.4% 30.1% in oklab,oklch(0.514 0.102 244.9) 0%,oklch(0.514 0.102 244.9/0) 100%),radial-gradient(ellipse 76% 71.8% at 31.6% 3.4% in oklab,oklch(0.5 0.122 210.9) 0%,oklch(0.5 0.122 210.9/0) 100%),radial-gradient(ellipse 84.4% 69% at 90.7% 67.2% in oklab,oklch(0.346 0.101 141.7) 0%,oklch(0.346 0.101 141.7/0) 100%),radial-gradient(ellipse 66.9% 52.7% at 41.7% 8.1% in oklab,oklch(0.478 0.116 233.5) 0%,oklch(0.478 0.116 233.5/0) 100%),conic-gradient(from 335.9deg at 30.1% 119% in oklab,oklch(0.538 0.104 244.9/0),oklch(0.538 0.104 244.9/.9) 12%,oklch(0.384 0.13 210.9/.7) 22%,oklch(0.538 0.104 244.9/0) 34%,oklch(0.384 0.13 210.9/.8) 48%,oklch(0.538 0.104 244.9/0) 60%),linear-gradient(oklch(.22 .04 226),oklch(.22 .04 226))"><div class="card-cover" style="view-transition-name:cover-m59ops"><div class="cover-art"><div class="cover-icons tiles"><span class="cover-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8.948 8.798v-1.43a7 7 0 0 1 .424-.018c3.922-.124 6.493 3.374 6.493 3.374s-2.774 3.851-5.75 3.851a3.7 3.7 0 0 1-1.158-.185v-4.346c1.528.185 1.837.857 2.747 2.385l2.04-1.714s-1.492-1.952-4-1.952a6 6 0 0 0-.796.035m0-4.735v2.138l.424-.027c5.45-.185 9.01 4.47 9.01 4.47s-4.08 4.964-8.33 4.964a6.5 6.5 0 0 1-1.095-.097v1.325c.3.035.61.062.91.062c3.957 0 6.82-2.023 9.593-4.408c.459.371 2.34 1.263 2.73 1.652c-2.633 2.208-8.772 3.984-12.253 3.984c-.335 0-.653-.018-.971-.053v1.864H24V4.063zm0 10.326v1.131c-3.657-.654-4.673-4.46-4.673-4.46s1.758-1.944 4.673-2.262v1.237H8.94c-1.528-.186-2.73 1.245-2.73 1.245s.68 2.412 2.739 3.11M2.456 10.9s2.164-3.197 6.5-3.533V6.201C4.153 6.59 0 10.653 0 10.653s2.35 6.802 8.948 7.42v-1.237c-4.84-.6-6.492-5.936-6.492-5.936"/></svg></span><span class="cover-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M2 17h18a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H2m0 16V3m5 14v3a1 1 0 0 0 1 1h5a1 1 0 0 0 1-1v-3"/><circle cx="16" cy="11" r="2"/><circle cx="8" cy="11" r="2"/></g></svg></span><span class="cover-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="16" r="1"/><rect width="18" height="12" x="3" y="10" rx="2"/><path d="M7 10V7a5 5 0 0 1 9.33-2.5"/></g></svg></span></div></div></div><span class="note"><svg class="arrow back" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>较新文章</span><span class="title">Make AD102 Great Again - 终极 4090 炼丹指南</span></a><a class="item has-arrow accent-scope" id="next" href="/2026/7/13/4090-48G-P2P/" style="--accent-h:49.9;--cover:radial-gradient(ellipse 49.8% 88.5% at 89.2% 78.5% in oklab,oklch(0.862 0.143 49.9) 0%,oklch(0.862 0.143 49.9/0) 100%),radial-gradient(ellipse 52.7% 41.7% at 13.7% 78.8% in oklab,oklch(0.833 0.144 94.9) 0%,oklch(0.833 0.144 94.9/0) 100%),radial-gradient(ellipse 59.2% 68.1% at 48.2% 15.3% in oklab,oklch(0.813 0.131 13.9) 0%,oklch(0.813 0.131 13.9/0) 100%),radial-gradient(ellipse 80.8% 54.7% at 33.9% 83.9% in oklab,oklch(0.868 0.117 332.3) 0%,oklch(0.868 0.117 332.3/0) 100%),radial-gradient(ellipse 57.1% 86.1% at 57.4% 5.3% in oklab,oklch(0.882 0.126 67.9) 0%,oklch(0.882 0.126 67.9/0) 100%),linear-gradient(oklch(.94 .03 49.9),oklch(.94 .03 49.9));--cover-dark:radial-gradient(ellipse 49.8% 88.5% at 89.2% 78.5% in oklab,oklch(0.532 0.124 49.9) 0%,oklch(0.532 0.124 49.9/0) 100%),radial-gradient(ellipse 52.7% 41.7% at 13.7% 78.8% in oklab,oklch(0.389 0.124 94.9) 0%,oklch(0.389 0.124 94.9/0) 100%),radial-gradient(ellipse 59.2% 68.1% at 48.2% 15.3% in oklab,oklch(0.455 0.114 13.9) 0%,oklch(0.455 0.114 13.9/0) 100%),radial-gradient(ellipse 80.8% 54.7% at 33.9% 83.9% in oklab,oklch(0.542 0.101 332.3) 0%,oklch(0.542 0.101 332.3/0) 100%),radial-gradient(ellipse 57.1% 86.1% at 57.4% 5.3% in oklab,oklch(0.531 0.11 67.9) 0%,oklch(0.531 0.11 67.9/0) 100%),linear-gradient(oklch(.22 .04 49.9),oklch(.22 .04 49.9))"><div class="card-cover" style="view-transition-name:cover-hsjyaa"><div class="cover-art"><div class="cover-icons bleed"><span class="cover-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M2 17h18a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H2m0 16V3m5 14v3a1 1 0 0 0 1 1h5a1 1 0 0 0 1-1v-3"/><circle cx="16" cy="11" r="2"/><circle cx="8" cy="11" r="2"/></g></svg></span><span class="cover-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 3L4 7l4 4M4 7h16m-4 14l4-4l-4-4m4 4H4"/></svg></span><span class="cover-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 12v-2m0 8v-2m4-4v-2m0 8v-2M2 11h1.5M20 18v-2m.5-5H22M4 18v-2m4-4v-2m0 8v-2"/><rect width="20" height="10" x="2" y="6" rx="2"/></g></svg></span></div></div></div><span class="note">较早文章<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span><span class="title">给 48G 魔改 4090 解锁 PCIe P2P：动态 BAR1 映射的实现</span></a></section></div>
+
+
+<div class="related-wrap reveal" id="related-posts">
+    <section class='header'>
+      <div class='title cap'>您可能感兴趣的文章</div>
+    </section>
+    <section class='body'>
+    <div class="related-posts"><a class="item" href="/2025/11/26/HPE-cx555a/" title="HPE cx555a 100G 网卡刷入以太网固件指北"><span class="title">HPE cx555a 100G 网卡刷入以太网固件指北</span></a><a class="item" href="/2026/1/19/NFS-Over-RDMA/" title="Mellanox Connect-X 5 网卡 SN2700 交换机 NFS Over RDMA (RoCEv2) 配置指北"><span class="title">Mellanox Connect-X 5 网卡 SN2700 交换机 NFS Over RDMA (RoCEv2) 配置指北</span></a><a class="item" href="/2023/7/12/Python-CMake/" title="使用 CMake 构建 PyTorch 和 Numpy C++ 拓展"><span class="title">使用 CMake 构建 PyTorch 和 Numpy C++ 拓展</span><span class="excerpt">使用 CMake 构建 PyTorch 和 Numpy C++ 拓展能适应更复杂的项目并使用灵活的编译选项. 然而, 许多互联网上的教程中的方法已经不能在较新版本的 PyTorch 和 CMake 使用. 本文介绍了几种作者在近期测试...</span></a><a class="item" href="/2024/10/5/HT813-FreePBX/" title="Grandstream HT813 双模语音网关 FreePBX 配置指北"><span class="title">Grandstream HT813 双模语音网关 FreePBX 配置指北</span></a><a class="item" href="/2018/11/28/Jekyll-Search/" title="为你的Jekyll博客添加搜索文章功能"><span class="title">为你的Jekyll博客添加搜索文章功能</span><span class="excerpt">众所周知，Github上的Jekyll上实现自定义插件很困难，因此即使有Jekyll的搜索插件，也只能手写js代码。静态网站实现搜索原理是这样的，通过HTTP请求获取posts.json，然后本地解析里面内容实现搜索。</span></a></div></section></div>
+
+
+
+  <div class='related-wrap md-text reveal' id="comments">
+    <section class='header cmt-title cap'>
+      快来参与讨论吧
+    </section>
+    <section class='body cmt-body utterances'>
+      
+
+<!-- <svg class="loading" style="vertical-align: middle;fill: currentColor;overflow: hidden;" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2709"><path d="M832 512c0-176-144-320-320-320V128c211.2 0 384 172.8 384 384h-64zM192 512c0 176 144 320 320 320v64C300.8 896 128 723.2 128 512h64z" p-id="2710"></path></svg> -->
+
+<div id="utterances" repo="duanyll/duanyll.com-comment" issue-term="pathname" theme="switch" label="Comment" enabled="true" issue_term="pathname"></div>
+
+    </section>
+  </div>
+
+
+
+      
+      
+<footer class="page-footer reveal fs12"><hr><div class="sitemap"><div class="sitemap-group"><span class="fs14">博客</span><a href="/">近期</a><a href="/categories">分类</a><a href="/tags">标签</a><a href="/archives">归档</a></div><div class="sitemap-group"><span class="fs14">项目</span><a target="_blank" rel="noopener" href="https://github.com/duanyll">开源库</a><a href="/wiki/">文档</a><a target="_blank" rel="noopener" href="https://github.com/duanyll/scoop-bucket">Scoop Bucket</a></div><div class="sitemap-group"><span class="fs14">社交</span><a href="/about/#comments">留言板</a><a target="_blank" rel="noopener" href="https://netunion.org">NetUnion</a><a target="_blank" rel="noopener" href="https://www.travellings.cn/go.html">开往</a></div><div class="sitemap-group"><span class="fs14">更多</span><a href="/about">关于本站</a><a target="_blank" rel="noopener" href="https://github.com/duanyll/duanyll.com-hexo">GitHub 源码</a><a target="_blank" rel="noopener" href="https://duanyll.cloudflareaccess.com">Dashboard</a></div></div><div class="text"><p>本站主题受到 <a target="_blank" rel="noopener" href="https://github.com/xaoxuu/hexo-theme-stellar">Stellar</a> 和 <a target="_blank" rel="noopener" href="https://github.com/cworld1/astro-theme-pure">Pure</a> 的启发。 所有文章除特别声明外，均采用 <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> 许可协议，转载请注明出处。</p>
+</div></footer>
+
+      <div class='float-panel mobile-only blur' style='display:none'>
+  <button type='button' class='sidebar-toggle mobile' onclick='sidebar.toggle()'>
+    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+  </button>
+</div>
+
+    </div>
+  </div>
+  <div class='scripts'>
+    <script type="text/javascript">
+  const stellar = {
+    // 懒加载 css https://github.com/filamentgroup/loadCSS
+    loadCSS: (href, before, media, attributes) => {
+      var doc = window.document;
+      var ss = doc.createElement("link");
+      var ref;
+      if (before) {
+        ref = before;
+      } else {
+        var refs = (doc.body || doc.getElementsByTagName("head")[0]).childNodes;
+        ref = refs[refs.length - 1];
+      }
+      var sheets = doc.styleSheets;
+      if (attributes) {
+        for (var attributeName in attributes) {
+          if (attributes.hasOwnProperty(attributeName)) {
+            ss.setAttribute(attributeName, attributes[attributeName]);
+          }
+        }
+      }
+      ss.rel = "stylesheet";
+      ss.href = href;
+      ss.media = "only x";
+      function ready(cb) {
+        if (doc.body) {
+          return cb();
+        }
+        setTimeout(function () {
+          ready(cb);
+        });
+      }
+      ready(function () {
+        ref.parentNode.insertBefore(ss, before ? ref : ref.nextSibling);
+      });
+      var onloadcssdefined = function (cb) {
+        var resolvedHref = ss.href;
+        var i = sheets.length;
+        while (i--) {
+          if (sheets[i].href === resolvedHref) {
+            return cb();
+          }
+        }
+        setTimeout(function () {
+          onloadcssdefined(cb);
+        });
+      };
+      function loadCB() {
+        if (ss.addEventListener) {
+          ss.removeEventListener("load", loadCB);
+        }
+        ss.media = media || "all";
+      }
+      if (ss.addEventListener) {
+        ss.addEventListener("load", loadCB);
+      }
+      ss.onloadcssdefined = onloadcssdefined;
+      onloadcssdefined(loadCB);
+      return ss;
+    },
+
+    // 从 butterfly 和 volantis 获得灵感
+    loadScript: (src, opt) => new Promise((resolve, reject) => {
+      var script = document.createElement('script');
+      if (src.startsWith('/')){
+        // 主题自己的脚本带上版本号，见 scripts/helpers/asset_version.js
+        src = stellar.config.root + src.substring(1) + '?v=' + stellar.assetVersion;
+      }
+      script.src = src;
+      if (opt) {
+        for (let key of Object.keys(opt)) {
+          script[key] = opt[key]
+        }
+      } else {
+        // 默认异步，如果需要同步，第二个参数传入 {} 即可
+        script.async = true
+      }
+      script.onerror = reject
+      script.onload = script.onreadystatechange = function() {
+        const loadState = this.readyState
+        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+        script.onload = script.onreadystatechange = null
+        resolve()
+      }
+      document.head.appendChild(script)
+    }),
+
+    // https://github.com/jerryc127/hexo-theme-butterfly
+    jQuery: (fn) => {
+      if (typeof jQuery === 'undefined') {
+        stellar.loadScript(stellar.plugins.jQuery).then(fn)
+      } else {
+        fn()
+      }
+    }
+  };
+  stellar.version = '1.21.0';
+  stellar.assetVersion = '6f1d8b7a';
+  stellar.github = 'https://github.com/xaoxuu/hexo-theme-stellar/tree/1.21.0';
+  stellar.config = {
+    date_suffix: {
+      just: '刚刚',
+      min: '分钟前',
+      hour: '小时前',
+      day: '天前',
+      month: '个月前',
+    },
+    root : '/',
+    ghapi: 'https://api.github.com',
+  };
+
+  // required plugins (only load if needs)
+  stellar.plugins = {
+    jQuery: 'https://gcore.jsdelivr.net/npm/jquery@3.6.2/dist/jquery.min.js'
+  };
+
+  if ('local_search') {
+    stellar.search = {};
+    stellar.search.service = 'local_search';
+    if (stellar.search.service == 'local_search') {
+      let service_obj = Object.assign({}, {"field":"all","path":"/search.json","content":true,"sort":"-date"});
+      stellar.search[stellar.search.service] = service_obj;
+    }
+  }
+
+  // stellar js
+  stellar.plugins.stellar = Object.assign({"sites":"/js/plugins/sites.js","friends":"/js/plugins/friends.js","ghinfo":"/js/plugins/ghinfo.js","timeline":"/js/plugins/timeline.js","linkcard":"/js/plugins/linkcard.js","fcircle":"/js/plugins/fcircle.js","weibo":"/js/plugins/weibo.js","memos":"/js/plugins/memos.js"});
+
+  stellar.plugins.marked = Object.assign("https://cdn.bootcdn.net/ajax/libs/marked/4.0.18/marked.min.js");
+  // optional plugins
+  if ('false' == 'true') {
+    stellar.plugins.lazyload = Object.assign({"enable":false,"js":"https://gcore.jsdelivr.net/npm/vanilla-lazyload@17.8.3/dist/lazyload.min.js","transition":"blur"});
+  }
+  if ('' == 'true') {
+    stellar.plugins.scrollreveal = Object.assign({"enable":null,"js":"https://gcore.jsdelivr.net/npm/scrollreveal@4.0.9/dist/scrollreveal.min.js","distance":"8px","duration":500,"interval":100,"scale":1});
+  }
+  if ('true' == 'true') {
+    stellar.plugins.preload = Object.assign({"enable":true,"service":"flying_pages","instant_page":"https://gcore.jsdelivr.net/gh/volantis-x/cdn-volantis@4.1.2/js/instant_page.js","flying_pages":"https://gcore.jsdelivr.net/gh/gijo-varghese/flying-pages@2.1.2/flying-pages.min.js"});
+  }
+  if ('true' == 'true') {
+    stellar.plugins.fancybox = Object.assign({"enable":true,"js":"https://gcore.jsdelivr.net/npm/@fancyapps/ui@4.0/dist/fancybox.umd.js","css":"https://gcore.jsdelivr.net/npm/@fancyapps/ui@4.0/dist/fancybox.css","selector":".md-text.content img:not(.article-footer img)"});
+  }
+  if ('false' == 'true') {
+    stellar.plugins.heti = Object.assign({"enable":false,"css":"https://unpkg.com/heti@0.9.2/umd/heti.min.css","js":"https://unpkg.com/heti@0.9.2/umd/heti-addon.min.js"});
+  }
+  if ('true' == 'true') {
+    stellar.plugins.copycode = Object.assign({"enable":true,"js":"/js/plugins/copycode.js","default_text":"Copy","success_text":"Copied"});
+  }
+  if ('true' == 'true') {
+    stellar.plugins.plot = Object.assign({"enable":true,"js":"/js/plugins/plot.js","plotly":"https://gcore.jsdelivr.net/npm/plotly.js-dist-min@4.1.1/plotly.min.js"});
+  }
+</script>
+
+<!-- required -->
+
+  <script src="/js/main.js?v=6f1d8b7a" async></script>
+
+
+<!-- optional -->
+
+  <script>
+  function loadUtterances() {
+    const els = document.querySelectorAll("#comments #utterances");
+    if (els.length === 0) return;
+    els.forEach((el, i) => {
+      try {
+        el.innerHTML = '';
+      } catch (error) {
+        console.error(error);
+      }
+      var script = document.createElement('script');
+      script.src = 'https://utteranc.es/client.js';
+      script.async = true;
+      for (let key of Object.keys(el.attributes)) {
+        let attr = el.attributes[key];
+        if (['class', 'id'].includes(attr.name) === false) {
+          var name = attr.name;
+          var value = attr.value;
+          if (name == 'theme' && value == 'switch') {
+            value = window.currentTheme == 'dark' ? 'github-dark' : 'github-light';
+          }
+          script.setAttribute(name, value);
+        }
+      }
+      el.appendChild(script);
+    });
+  }
+  window.addEventListener('DOMContentLoaded', (event) => {
+      loadUtterances();
+  });
+</script>
+
+
+
+
+<!-- inject -->
+
+
+  </div>
+</body>
+</html>

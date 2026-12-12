@@ -1,0 +1,551 @@
+
+<!DOCTYPE html>
+<html lang='zh-CN'>
+
+<head>
+  <meta name="generator" content="Hexo 8.1.2">
+  <meta name="hexo-theme" content="https://github.com/xaoxuu/hexo-theme-stellar/tree/1.21.0">
+  <meta charset="utf-8">
+  
+
+  <meta http-equiv='x-dns-prefetch-control' content='on' />
+  <link rel='dns-prefetch' href='https://gcore.jsdelivr.net'>
+  <link rel="preconnect" href="https://gcore.jsdelivr.net" crossorigin>
+  <link rel='dns-prefetch' href='//unpkg.com'>
+
+  <meta name="renderer" content="webkit">
+  <meta name="force-rendering" content="webkit">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+  <meta name="HandheldFriendly" content="True" >
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="theme-color" content="#f8f8f8">
+
+  
+  
+  <title>CF832D Misha, Grisha and Underground - duanyll</title>
+
+  
+    <meta name="description" content="https:&#x2F;&#x2F;www.luogu.org&#x2F;problemnew&#x2F;show&#x2F;CF832Dhttps:&#x2F;&#x2F;www.luogu.org&#x2F;problemnew&#x2F;show&#x2F;CF832D 简单LCA求距离，令a为汇合点，那么答案就是(dis(a,b) + dis(a,c) - dis(b,c)) &#x2F; 2 + 1，dis用lca求出，枚举a就好。 当然也可以一一讨论abc的位置关系，不过容易出错。 #incl">
+<meta property="og:type" content="article">
+<meta property="og:title" content="CF832D Misha, Grisha and Underground">
+<meta property="og:url" content="https://duanyll.com/2019/3/15/Codeforces-832D/">
+<meta property="og:site_name" content="duanyll">
+<meta property="og:description" content="https:&#x2F;&#x2F;www.luogu.org&#x2F;problemnew&#x2F;show&#x2F;CF832Dhttps:&#x2F;&#x2F;www.luogu.org&#x2F;problemnew&#x2F;show&#x2F;CF832D 简单LCA求距离，令a为汇合点，那么答案就是(dis(a,b) + dis(a,c) - dis(b,c)) &#x2F; 2 + 1，dis用lca求出，枚举a就好。 当然也可以一一讨论abc的位置关系，不过容易出错。 #incl">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2019-03-15T00:00:00.000Z">
+<meta property="article:modified_time" content="2019-03-15T00:00:00.000Z">
+<meta property="article:author" content="duanyll">
+<meta property="article:tag" content="lca">
+<meta property="article:tag" content="oi">
+<meta property="article:tag" content="题解">
+<meta name="twitter:card" content="summary">
+  
+  
+  
+  <meta name="keywords" content="题解,oi,lca">
+
+  <!-- feed -->
+  
+    <link rel="alternate" href="/atom.xml" title="duanyll" type="application/atom+xml">
+  
+
+  <link rel="preload" href="/fonts/red-hat-display/red-hat-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+  
+    <link rel="stylesheet" href="/css/main.css?v=6f1d8b7a">
+  
+
+  
+    <link rel="shortcut icon" href="https://cdn.duanyll.com/favicon.ico">
+  
+
+  
+
+  
+
+
+  
+
+  
+    <script>
+      var darkmodeSettings = localStorage.getItem('darkmode') || 'auto';
+      var enableDarkmode = darkmodeSettings == 'true' 
+        || (darkmodeSettings == 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      if (enableDarkmode) {
+        document.documentElement.classList.add('global-darkmode');
+      }
+      window.currentTheme = enableDarkmode ? 'dark' : 'light';
+      // 侧栏的明暗开关按这个属性显示对应的图标
+      document.documentElement.dataset.darkmode = darkmodeSettings;
+    </script>
+  
+</head>
+
+<body class="accent-scope" style="--accent-h:57">
+  <script>
+    // 侧栏搜索框下面的彩线（css/_layouts/widgets/search.styl）。要赶在侧栏画出来之前跑：
+    // 把上一页彩线的状态写成这一页过渡的起点，再按时钟定流动的相位，翻页前后就接得上。
+    // 会话存储里记的是色相，空串表示彩虹。
+    (function () {
+      var root = document.documentElement.style;
+      var hue = document.body.style.getPropertyValue('--accent-h').trim();
+      root.setProperty('--line-delay', -(Date.now() % 10000) + 'ms'); // 周期和样式表里的 $line-period 一致
+      try {
+        var prev = sessionStorage.getItem('line') || '';
+        if (prev !== '') {
+          root.setProperty('--line-from-t', 1);
+          // 两页都有强调色时，起点取离这一页色相近的那个角度，转的时候走近路
+          root.setProperty('--line-from-h', hue === '' ? prev : Math.round(+hue + ((prev - hue) % 360 + 540) % 360 - 180));
+        }
+        sessionStorage.setItem('line', hue);
+        // 从往返缓存里回来的页面不会重新跑这段脚本，显示出来时再记一遍
+        addEventListener('pageshow', function () { sessionStorage.setItem('line', hue); });
+      } catch (e) {}
+    })();
+  </script>
+  <div class='wash' aria-hidden='true'></div>
+  
+
+
+  <div class='l_body' id='start'>
+    <aside class='l_left' layout='post'>
+    
+
+  
+
+<header class="header"><div class="logo-wrap"><a class="avatar" href="/about/"><div class="bg" style="opacity:0;background-image:url(https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.4/avatar/round/rainbow64@3x.webp);"></div><img no-lazy class="avatar" src="https://cdn.duanyll.com/android-chrome-192x192.png"></a><a class="title" href="/"><div class="main" ff="title">duanyll</div><div class="sub normal cap">qwq</div><div class="sub hover cap" style="opacity:0"> QWQ</div></a></div>
+
+<nav class="menu dis-select" style="--n:3;--i:0"><span class="pill" aria-hidden="true"></span><a class="nav-item active" href="/">文章</a><a class="nav-item" href="/wiki/">Wiki</a><a class="nav-item" href="/about/">关于</a></nav>
+</header>
+
+
+<div class="widgets">
+<widget class="widget-wrapper search"><div class="widget-body"><div class="search-wrapper" id="search"><form class="search-form"><input type="text" class="search-input" id="search-input" data-filter="/" placeholder="文章搜索"><svg class="ico search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg></form><div id="search-result"></div><div class="search-no-result">没有找到内容！</div></div></div></widget>
+
+
+
+<widget class="widget-wrapper recent"><div class="widget-header cap dis-select"><span class="name">最近更新</span></div><div class="widget-body related-posts fs14"><a class="item title" href="/2026/12/2/Make-AD102-Great-Again/"><span class="title">Make AD102 Great Again - 终极 4090 炼丹指南</span></a><a class="item title" href="/2026/12/1/NFS-Saga/"><span class="title">深度学习场景现代内核 NFS 踩坑实战</span></a><a class="item title" href="/2026/7/13/4090-48G-P2P/"><span class="title">给 48G 魔改 4090 解锁 PCIe P2P：动态 BAR1 映射的实现</span></a><a class="item title" href="/2026/1/19/NFS-Over-RDMA/"><span class="title">Mellanox Connect-X 5 网卡 SN2700 交换机 NFS Over RDMA (RoCEv2) 配置指北</span></a><a class="item title" href="/2025/11/26/HPE-cx555a/"><span class="title">HPE cx555a 100G 网卡刷入以太网固件指北</span></a></div></widget>
+
+
+
+
+
+</div>
+<footer class="footer dis-select"><div class="social-wrap"><a class="social" title="GitHub" href="https://github.com/duanyll" target="_blank" rel="external nofollow noopener noreferrer" aria-label="GitHub"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a><a class="social" title="留言板" href="/about/#comments" rel="noopener noreferrer" aria-label="留言板"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg></a><a class="social" title="RSS" href="/atom.xml" rel="noopener noreferrer" aria-label="RSS"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg></a><a class="social" title="开往" href="https://www.travellings.cn/go.html" target="_blank" rel="external nofollow noopener noreferrer" aria-label="开往"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.1V7a4 4 0 0 0 8 0V3.1"/><path d="m9 15-1-1"/><path d="m15 15 1-1"/><path d="M9 19c-2.8 0-5-2.2-5-5v-4a8 8 0 0 1 16 0v4c0 2.8-2.2 5-5 5Z"/><path d="m8 19-2 3"/><path d="m16 19 2 3"/></svg></a><a class="social" title="切换明暗" href="javascript:darkmode.next()" rel="noopener noreferrer" aria-label="切换明暗"><svg class="ico dm-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v2"/><path d="M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715"/><path d="M16 12a4 4 0 0 0-4-4"/><path d="m19 5-1.256 1.256"/><path d="M20 12h2"/></svg><svg class="ico dm-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg><svg class="ico dm-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></a></div></footer>
+
+    </aside>
+    <div class='l_main'>
+      
+
+      
+        
+
+
+<div class="bread-nav fs12"><div class="left"><div id="breadcrumb"><a class="cap breadcrumb" href="/">主页</a><span class="sep"></span><a class="cap breadcrumb" href="/">文章</a><span class="sep"></span><a class="cap breadcrumb-link" href="/categories/OI/">OI</a></div></div></div>
+
+<article class='md-text content post'>
+
+<header class="article-header"><div class="article-hero" style="--accent-h:57;--cover:radial-gradient(ellipse 55.7% 48.4% at 83.1% 51.2% in oklab,oklch(0.781 0.142 57) 0%,oklch(0.781 0.142 57/0) 100%),radial-gradient(ellipse 67.2% 68.4% at 17.7% 32.9% in oklab,oklch(0.899 0.116 100.8) 0%,oklch(0.899 0.116 100.8/0) 100%),radial-gradient(ellipse 88.4% 56.1% at 41.3% 28.4% in oklab,oklch(0.748 0.128 22) 0%,oklch(0.748 0.128 22/0) 100%),radial-gradient(ellipse 50.8% 47.1% at 16.8% 74.3% in oklab,oklch(0.818 0.095 120.8) 0%,oklch(0.818 0.095 120.8/0) 100%),radial-gradient(ellipse 52.4% 42.8% at 23.5% 65.6% in oklab,oklch(0.826 0.121 74.5) 0%,oklch(0.826 0.121 74.5/0) 100%),linear-gradient(285.6deg in oklab,oklch(0.852 0.135 100.8),oklch(0.782 0.15 57) 38%,oklch(0.824 0.09 120.8) 62%,oklch(0.852 0.135 100.8)),linear-gradient(oklch(.94 .03 57),oklch(.94 .03 57));--cover-dark:radial-gradient(ellipse 55.7% 48.4% at 83.1% 51.2% in oklab,oklch(0.399 0.123 57) 0%,oklch(0.399 0.123 57/0) 100%),radial-gradient(ellipse 67.2% 68.4% at 17.7% 32.9% in oklab,oklch(0.483 0.101 100.8) 0%,oklch(0.483 0.101 100.8/0) 100%),radial-gradient(ellipse 88.4% 56.1% at 41.3% 28.4% in oklab,oklch(0.353 0.111 22) 0%,oklch(0.353 0.111 22/0) 100%),radial-gradient(ellipse 50.8% 47.1% at 16.8% 74.3% in oklab,oklch(0.403 0.082 120.8) 0%,oklch(0.403 0.082 120.8/0) 100%),radial-gradient(ellipse 52.4% 42.8% at 23.5% 65.6% in oklab,oklch(0.427 0.105 74.5) 0%,oklch(0.427 0.105 74.5/0) 100%),linear-gradient(285.6deg in oklab,oklch(0.516 0.117 100.8),oklch(0.406 0.13 57) 38%,oklch(0.472 0.078 120.8) 62%,oklch(0.516 0.117 100.8)),linear-gradient(oklch(.22 .04 57),oklch(.22 .04 57));view-transition-name:cover-1b9j4z7"><div class="hero-glow cover-art"></div><div class="cover-art"></div></div><div class="article-meta"><span title="发布于"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg><time datetime="2019-03-15T00:00:00.000Z">2019-03-15</time></span><span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>约 1 分钟</span></div><h1 class="article-title"><span>CF832D Misha, Grisha and Underground</span></h1>
+<div class="article-tags"><a class="tag" href="/tags/%E9%A2%98%E8%A7%A3/">题解</a><a class="tag" href="/tags/oi/">oi</a><a class="tag" href="/tags/lca/">lca</a></div>
+</header>
+
+
+<a target="_blank" rel="noopener" href="https://www.luogu.org/problemnew/show/CF832D" class="link-card" data-autofill="title"><span class="card-site"><span class="card-icon"></span><span class="card-url">https://www.luogu.org/problemnew/show/CF832D</span></span><span class="card-title">https://www.luogu.org/problemnew/show/CF832D</span><span class="card-desc"></span></a>
+<p>简单LCA求距离，令a为汇合点，那么答案就是<code>(dis(a,b) + dis(a,c) - dis(b,c)) / 2 + 1</code>，dis用lca求出，枚举a就好。</p>
+<p>当然也可以一一讨论abc的位置关系，不过容易出错。</p>
+<div class="sourceCode" id="cb1" data-lang="cpp"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;algorithm&gt;</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;cstdio&gt;</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;cstring&gt;</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;iostream&gt;</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;vector&gt;</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="kw">using</span> <span class="kw">namespace</span> std<span class="op">;</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">int</span> MAXN <span class="op">=</span> <span class="dv">100010</span><span class="op">;</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">int</span> INF <span class="op">=</span> <span class="bn">0x3f3f3f3f</span><span class="op">;</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> LFS <span class="op">{</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>   <span class="kw">public</span><span class="op">:</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    LFS<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>        memset<span class="op">(</span>head<span class="op">,</span> <span class="op">-</span><span class="dv">1</span><span class="op">,</span> <span class="kw">sizeof</span> head<span class="op">);</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>        ecnt <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>        n <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    LFS<span class="op">(</span><span class="dt">int</span> N<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>        memset<span class="op">(</span>head<span class="op">,</span> <span class="op">-</span><span class="dv">1</span><span class="op">,</span> <span class="kw">sizeof</span> head<span class="op">);</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>        ecnt <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>        n <span class="op">=</span> N<span class="op">;</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>    <span class="dt">void</span> adde<span class="op">(</span><span class="dt">int</span> from<span class="op">,</span> <span class="dt">int</span> to<span class="op">,</span> <span class="dt">int</span> w<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>        e<span class="op">[</span>ecnt<span class="op">].</span>to <span class="op">=</span> to<span class="op">;</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>        e<span class="op">[</span>ecnt<span class="op">].</span>w <span class="op">=</span> w<span class="op">;</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>        e<span class="op">[</span>ecnt<span class="op">].</span>next <span class="op">=</span> head<span class="op">[</span>from<span class="op">];</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>        head<span class="op">[</span>from<span class="op">]</span> <span class="op">=</span> ecnt<span class="op">++;</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>    <span class="dt">void</span> addde<span class="op">(</span><span class="dt">int</span> a<span class="op">,</span> <span class="dt">int</span> b<span class="op">,</span> <span class="dt">int</span> w<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>        adde<span class="op">(</span>a<span class="op">,</span> b<span class="op">,</span> w<span class="op">);</span></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>        adde<span class="op">(</span>b<span class="op">,</span> a<span class="op">,</span> w<span class="op">);</span></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>   <span class="kw">protected</span><span class="op">:</span></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>    <span class="kw">struct</span> Edge <span class="op">{</span></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>        <span class="dt">int</span> to<span class="op">,</span> next<span class="op">,</span> w<span class="op">;</span></span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span> e<span class="op">[</span>MAXN <span class="op">*</span> <span class="dv">2</span><span class="op">];</span></span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> head<span class="op">[</span>MAXN<span class="op">];</span></span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> ecnt<span class="op">;</span></span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> n<span class="op">;</span></span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>   <span class="kw">private</span><span class="op">:</span></span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>    <span class="kw">virtual</span> <span class="dt">void</span> dfs<span class="op">(</span><span class="dt">int</span> u<span class="op">,</span> <span class="dt">int</span> fa<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> head<span class="op">[</span>u<span class="op">];</span> i <span class="op">!=</span> <span class="op">-</span><span class="dv">1</span><span class="op">;</span> i <span class="op">=</span> e<span class="op">[</span>i<span class="op">].</span>next<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>            <span class="dt">int</span> v <span class="op">=</span> e<span class="op">[</span>i<span class="op">].</span>to<span class="op">;</span></span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> <span class="op">(</span>v <span class="op">!=</span> fa<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>                dfs<span class="op">(</span>v<span class="op">,</span> u<span class="op">);</span></span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>            <span class="op">}</span></span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a><span class="op">};</span></span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> LCA <span class="op">:</span> <span class="kw">public</span> LFS<span class="op">{</span></span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>   <span class="kw">public</span><span class="op">:</span></span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> dep<span class="op">[</span>MAXN<span class="op">];</span></span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>    LCA<span class="op">(</span><span class="dt">int</span> n<span class="op">)</span> <span class="op">:</span> LFS<span class="op">(</span>n<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>        memset<span class="op">(</span>dep<span class="op">,</span> <span class="op">-</span><span class="dv">1</span><span class="op">,</span> <span class="kw">sizeof</span> dep<span class="op">);</span></span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>    <span class="dt">void</span> pre<span class="op">(</span><span class="dt">int</span> rt <span class="op">=</span> <span class="dv">1</span><span class="op">)</span> <span class="op">{</span> dfs<span class="op">(</span>rt<span class="op">,</span> <span class="dv">1</span><span class="op">,</span> <span class="dv">0</span><span class="op">);</span> <span class="op">}</span></span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> querylca<span class="op">(</span><span class="dt">int</span> a<span class="op">,</span> <span class="dt">int</span> b<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(</span>dep<span class="op">[</span>a<span class="op">]</span> <span class="op">&gt;</span> dep<span class="op">[</span>b<span class="op">])</span> swap<span class="op">(</span>a<span class="op">,</span> b<span class="op">);</span></span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a>        <span class="dt">int</span> h <span class="op">=</span> dep<span class="op">[</span>b<span class="op">]</span> <span class="op">-</span> dep<span class="op">[</span>a<span class="op">];</span></span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">20</span><span class="op">;</span> i <span class="op">&gt;=</span> <span class="dv">0</span><span class="op">;</span> i<span class="op">--)</span> <span class="op">{</span></span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span><span class="op">(</span>h <span class="op">&amp;</span> <span class="op">(</span><span class="dv">1</span> <span class="op">&lt;&lt;</span> i<span class="op">))</span> <span class="op">{</span></span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a>                b <span class="op">=</span> f<span class="op">[</span>b<span class="op">][</span>i<span class="op">];</span></span>
+<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a>            <span class="op">}</span></span>
+<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(</span>a <span class="op">==</span> b<span class="op">)</span> <span class="cf">return</span> a<span class="op">;</span></span>
+<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">20</span><span class="op">;</span> i <span class="op">&gt;=</span> <span class="dv">0</span><span class="op">;</span> i<span class="op">--)</span> <span class="op">{</span></span>
+<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> <span class="op">(</span>f<span class="op">[</span>a<span class="op">][</span>i<span class="op">]</span> <span class="op">==</span> f<span class="op">[</span>b<span class="op">][</span>i<span class="op">])</span> <span class="cf">continue</span><span class="op">;</span></span>
+<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a>            a <span class="op">=</span> f<span class="op">[</span>a<span class="op">][</span>i<span class="op">];</span></span>
+<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a>            b <span class="op">=</span> f<span class="op">[</span>b<span class="op">][</span>i<span class="op">];</span></span>
+<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> f<span class="op">[</span>a<span class="op">][</span><span class="dv">0</span><span class="op">];</span></span>
+<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-77"><a href="#cb1-77" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> querydis<span class="op">(</span><span class="dt">int</span> a<span class="op">,</span><span class="dt">int</span> b<span class="op">){</span></span>
+<span id="cb1-78"><a href="#cb1-78" aria-hidden="true" tabindex="-1"></a>        <span class="dt">int</span> lca <span class="op">=</span> querylca<span class="op">(</span>a<span class="op">,</span>b<span class="op">);</span></span>
+<span id="cb1-79"><a href="#cb1-79" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> dep<span class="op">[</span>a<span class="op">]</span> <span class="op">+</span> dep<span class="op">[</span>b<span class="op">]</span> <span class="op">-</span> dep<span class="op">[</span>lca<span class="op">]*</span><span class="dv">2</span><span class="op">;</span></span>
+<span id="cb1-80"><a href="#cb1-80" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb1-81"><a href="#cb1-81" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-82"><a href="#cb1-82" aria-hidden="true" tabindex="-1"></a>   <span class="kw">protected</span><span class="op">:</span></span>
+<span id="cb1-83"><a href="#cb1-83" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> f<span class="op">[</span>MAXN<span class="op">][</span><span class="dv">22</span><span class="op">];</span></span>
+<span id="cb1-84"><a href="#cb1-84" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-85"><a href="#cb1-85" aria-hidden="true" tabindex="-1"></a>   <span class="kw">private</span><span class="op">:</span></span>
+<span id="cb1-86"><a href="#cb1-86" aria-hidden="true" tabindex="-1"></a>    <span class="dt">void</span> dfs<span class="op">(</span><span class="dt">int</span> u<span class="op">,</span> <span class="dt">int</span> d<span class="op">,</span> <span class="dt">int</span> fa<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-87"><a href="#cb1-87" aria-hidden="true" tabindex="-1"></a>        dep<span class="op">[</span>u<span class="op">]</span> <span class="op">=</span> d<span class="op">;</span></span>
+<span id="cb1-88"><a href="#cb1-88" aria-hidden="true" tabindex="-1"></a>        f<span class="op">[</span>u<span class="op">][</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> fa<span class="op">;</span></span>
+<span id="cb1-89"><a href="#cb1-89" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> i <span class="op">&lt;</span> <span class="dv">21</span><span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb1-90"><a href="#cb1-90" aria-hidden="true" tabindex="-1"></a>            f<span class="op">[</span>u<span class="op">][</span>i<span class="op">]</span> <span class="op">=</span> f<span class="op">[</span>f<span class="op">[</span>u<span class="op">][</span>i <span class="op">-</span> <span class="dv">1</span><span class="op">]][</span>i <span class="op">-</span> <span class="dv">1</span><span class="op">];</span></span>
+<span id="cb1-91"><a href="#cb1-91" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb1-92"><a href="#cb1-92" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> head<span class="op">[</span>u<span class="op">];</span> i <span class="op">!=</span> <span class="op">-</span><span class="dv">1</span><span class="op">;</span> i <span class="op">=</span> e<span class="op">[</span>i<span class="op">].</span>next<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-93"><a href="#cb1-93" aria-hidden="true" tabindex="-1"></a>            <span class="dt">int</span> v <span class="op">=</span> e<span class="op">[</span>i<span class="op">].</span>to<span class="op">;</span></span>
+<span id="cb1-94"><a href="#cb1-94" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> <span class="op">(</span>dep<span class="op">[</span>v<span class="op">]</span> <span class="op">==</span> <span class="op">-</span><span class="dv">1</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-95"><a href="#cb1-95" aria-hidden="true" tabindex="-1"></a>                dfs<span class="op">(</span>v<span class="op">,</span> d <span class="op">+</span> <span class="dv">1</span><span class="op">,</span> u<span class="op">);</span></span>
+<span id="cb1-96"><a href="#cb1-96" aria-hidden="true" tabindex="-1"></a>            <span class="op">}</span></span>
+<span id="cb1-97"><a href="#cb1-97" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb1-98"><a href="#cb1-98" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb1-99"><a href="#cb1-99" aria-hidden="true" tabindex="-1"></a><span class="op">};</span></span>
+<span id="cb1-100"><a href="#cb1-100" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-101"><a href="#cb1-101" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;cctype&gt;</span></span>
+<span id="cb1-102"><a href="#cb1-102" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;cstdio&gt;</span></span>
+<span id="cb1-103"><a href="#cb1-103" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-104"><a href="#cb1-104" aria-hidden="true" tabindex="-1"></a><span class="kw">inline</span> <span class="dt">int</span> read<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb1-105"><a href="#cb1-105" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> X <span class="op">=</span> <span class="dv">0</span><span class="op">,</span> w <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb1-106"><a href="#cb1-106" aria-hidden="true" tabindex="-1"></a>    <span class="dt">char</span> ch <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb1-107"><a href="#cb1-107" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> <span class="op">(!</span>isdigit<span class="op">(</span>ch<span class="op">))</span> <span class="op">{</span></span>
+<span id="cb1-108"><a href="#cb1-108" aria-hidden="true" tabindex="-1"></a>        w <span class="op">|=</span> ch <span class="op">==</span> <span class="ch">&#39;-&#39;</span><span class="op">;</span></span>
+<span id="cb1-109"><a href="#cb1-109" aria-hidden="true" tabindex="-1"></a>        ch <span class="op">=</span> getchar<span class="op">();</span></span>
+<span id="cb1-110"><a href="#cb1-110" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb1-111"><a href="#cb1-111" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> <span class="op">(</span>isdigit<span class="op">(</span>ch<span class="op">))</span> <span class="op">{</span></span>
+<span id="cb1-112"><a href="#cb1-112" aria-hidden="true" tabindex="-1"></a>        X <span class="op">=</span> <span class="op">(</span>X <span class="op">&lt;&lt;</span> <span class="dv">3</span><span class="op">)</span> <span class="op">+</span> <span class="op">(</span>X <span class="op">&lt;&lt;</span> <span class="dv">1</span><span class="op">)</span> <span class="op">+</span> <span class="op">(</span>ch <span class="op">^</span> <span class="dv">48</span><span class="op">);</span></span>
+<span id="cb1-113"><a href="#cb1-113" aria-hidden="true" tabindex="-1"></a>        ch <span class="op">=</span> getchar<span class="op">();</span></span>
+<span id="cb1-114"><a href="#cb1-114" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb1-115"><a href="#cb1-115" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> w <span class="op">?</span> <span class="op">-</span>X <span class="op">:</span> X<span class="op">;</span></span>
+<span id="cb1-116"><a href="#cb1-116" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb1-117"><a href="#cb1-117" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-118"><a href="#cb1-118" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> solve<span class="op">(</span>LCA<span class="op">*</span> tree<span class="op">,</span><span class="dt">int</span> a<span class="op">,</span><span class="dt">int</span> b<span class="op">,</span><span class="dt">int</span> c<span class="op">){</span></span>
+<span id="cb1-119"><a href="#cb1-119" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> disab <span class="op">=</span> tree<span class="op">-&gt;</span>querydis<span class="op">(</span>a<span class="op">,</span>b<span class="op">);</span></span>
+<span id="cb1-120"><a href="#cb1-120" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> disac <span class="op">=</span> tree<span class="op">-&gt;</span>querydis<span class="op">(</span>a<span class="op">,</span>c<span class="op">);</span></span>
+<span id="cb1-121"><a href="#cb1-121" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> disbc <span class="op">=</span> tree<span class="op">-&gt;</span>querydis<span class="op">(</span>b<span class="op">,</span>c<span class="op">);</span></span>
+<span id="cb1-122"><a href="#cb1-122" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="op">(</span>disab <span class="op">+</span> disac <span class="op">-</span> disbc<span class="op">)</span> <span class="op">/</span> <span class="dv">2</span> <span class="op">+</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb1-123"><a href="#cb1-123" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb1-124"><a href="#cb1-124" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-125"><a href="#cb1-125" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> main<span class="op">(){</span></span>
+<span id="cb1-126"><a href="#cb1-126" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> n<span class="op">,</span>q<span class="op">;</span></span>
+<span id="cb1-127"><a href="#cb1-127" aria-hidden="true" tabindex="-1"></a>    cin <span class="op">&gt;&gt;</span> n <span class="op">&gt;&gt;</span> q<span class="op">;</span></span>
+<span id="cb1-128"><a href="#cb1-128" aria-hidden="true" tabindex="-1"></a>    LCA<span class="op">*</span> tree <span class="op">=</span> <span class="kw">new</span> LCA<span class="op">(</span>n<span class="op">);</span></span>
+<span id="cb1-129"><a href="#cb1-129" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span><span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">2</span><span class="op">;</span>i<span class="op">&lt;=</span>n<span class="op">;</span>i<span class="op">++){</span></span>
+<span id="cb1-130"><a href="#cb1-130" aria-hidden="true" tabindex="-1"></a>        <span class="dt">int</span> a<span class="op">;</span></span>
+<span id="cb1-131"><a href="#cb1-131" aria-hidden="true" tabindex="-1"></a>        cin <span class="op">&gt;&gt;</span> a<span class="op">;</span></span>
+<span id="cb1-132"><a href="#cb1-132" aria-hidden="true" tabindex="-1"></a>        tree<span class="op">-&gt;</span>addde<span class="op">(</span>i<span class="op">,</span>a<span class="op">,</span><span class="dv">1</span><span class="op">);</span></span>
+<span id="cb1-133"><a href="#cb1-133" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb1-134"><a href="#cb1-134" aria-hidden="true" tabindex="-1"></a>    tree<span class="op">-&gt;</span>pre<span class="op">();</span></span>
+<span id="cb1-135"><a href="#cb1-135" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span><span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">1</span><span class="op">;</span>i<span class="op">&lt;=</span>q<span class="op">;</span>i<span class="op">++){</span></span>
+<span id="cb1-136"><a href="#cb1-136" aria-hidden="true" tabindex="-1"></a>        <span class="dt">int</span> a<span class="op">,</span>b<span class="op">,</span>c<span class="op">;</span></span>
+<span id="cb1-137"><a href="#cb1-137" aria-hidden="true" tabindex="-1"></a>        cin <span class="op">&gt;&gt;</span> a <span class="op">&gt;&gt;</span> b <span class="op">&gt;&gt;</span> c<span class="op">;</span></span>
+<span id="cb1-138"><a href="#cb1-138" aria-hidden="true" tabindex="-1"></a>        <span class="dt">int</span> ans <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb1-139"><a href="#cb1-139" aria-hidden="true" tabindex="-1"></a>        ans <span class="op">=</span> max<span class="op">(</span>solve<span class="op">(</span>tree<span class="op">,</span>a<span class="op">,</span>b<span class="op">,</span>c<span class="op">),</span>max<span class="op">(</span>solve<span class="op">(</span>tree<span class="op">,</span>b<span class="op">,</span>a<span class="op">,</span>c<span class="op">),</span>solve<span class="op">(</span>tree<span class="op">,</span>c<span class="op">,</span>a<span class="op">,</span>b<span class="op">)));</span></span>
+<span id="cb1-140"><a href="#cb1-140" aria-hidden="true" tabindex="-1"></a>        cout <span class="op">&lt;&lt;</span> ans <span class="op">&lt;&lt;</span> endl<span class="op">;</span></span>
+<span id="cb1-141"><a href="#cb1-141" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb1-142"><a href="#cb1-142" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+
+
+
+<div class="article-footer"><section class="copyright-card" style="--marks:3"><div class="cc-title">CF832D Misha, Grisha and Underground</div><button type="button" class="cc-url" data-copy="https://duanyll.com/2019/3/15/Codeforces-832D/" data-toast="复制成功" title="复制链接">https://duanyll.com/2019/3/15/Codeforces-832D/</button><dl class="cc-meta"><div><dt>作者</dt><dd>duanyll</dd></div><div><dt>发布于</dt><dd><time datetime="2019-03-15T00:00:00.000Z">2019-03-15</time></dd></div><div><dt>许可协议</dt><dd><a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="license noopener" title="本文采用 署名-相同方式共享 4.0 国际 许可协议，转载请注明出处。">CC BY-SA 4.0</a></dd></div></dl><div class="cc-actions dis-select"><button type="button" class="cc-btn" title="微信扫码" aria-label="微信扫码" data-qr><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></svg></button><a class="cc-btn" title="分享到微博" aria-label="分享到微博" href="https://service.weibo.com/share/share.php?url=https%3A%2F%2Fduanyll.com%2F2019%2F3%2F15%2FCodeforces-832D%2F&title=CF832D%20Misha%2C%20Grisha%20and%20Underground%20-%20duanyll" target="_blank" rel="external nofollow noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10.098 20.323c-3.977.391-7.414-1.406-7.672-4.02-.259-2.609 2.759-5.047 6.74-5.441 3.979-.394 7.413 1.404 7.671 4.018.259 2.6-2.759 5.049-6.737 5.439l-.002.004zM9.05 17.219c-.384.616-1.208.884-1.829.602-.612-.279-.793-.991-.406-1.593.379-.595 1.176-.861 1.793-.601.622.263.82.972.442 1.592zm1.27-1.627c-.141.237-.449.353-.689.253-.236-.09-.313-.361-.177-.586.138-.227.436-.346.672-.24.239.09.315.36.18.601l.014-.028zm.176-2.719c-1.893-.493-4.033.45-4.857 2.118-.836 1.704-.026 3.591 1.886 4.21 1.983.64 4.318-.341 5.132-2.179.8-1.793-.201-3.642-2.161-4.149zm7.563-1.224c-.346-.105-.57-.18-.405-.615.375-.977.42-1.804 0-2.404-.781-1.112-2.915-1.053-5.364-.03 0 0-.766.331-.571-.271.376-1.217.315-2.224-.27-2.809-1.338-1.337-4.869.045-7.888 3.08C1.309 10.87 0 13.273 0 15.348c0 3.981 5.099 6.395 10.086 6.395 6.536 0 10.888-3.801 10.888-6.82 0-1.822-1.547-2.854-2.915-3.284v.01zm1.908-5.092c-.766-.856-1.908-1.187-2.96-.962-.436.09-.706.511-.616.932.09.42.511.691.932.602.511-.105 1.067.044 1.442.465.376.421.466.977.316 1.473-.136.406.089.856.51.992.405.119.857-.105.992-.512.33-1.021.12-2.178-.646-3.035l.03.045zm2.418-2.195c-1.576-1.757-3.905-2.419-6.054-1.968-.496.104-.812.587-.706 1.081.104.496.586.813 1.082.707 1.532-.331 3.185.15 4.296 1.383 1.112 1.246 1.429 2.943.947 4.416-.165.48.106 1.007.586 1.157.479.165.991-.104 1.157-.586.675-2.088.241-4.478-1.338-6.235l.03.045z"/></svg></a><a class="cc-btn" title="邮件分享" aria-label="邮件分享" href="mailto:?subject=CF832D%20Misha%2C%20Grisha%20and%20Underground%20-%20duanyll&amp;body=https%3A%2F%2Fduanyll.com%2F2019%2F3%2F15%2FCodeforces-832D%2F"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg></a><button type="button" class="cc-btn" title="复制链接" aria-label="复制链接" data-copy="https://duanyll.com/2019/3/15/Codeforces-832D/" data-toast="复制成功"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13"/><path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11"/><path d="m9 15 6-6"/></svg></button><button type="button" class="cc-btn" title="打印" aria-label="打印" onclick="window.print()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg></button><a class="cc-btn" title="查看源码" aria-label="查看源码" href="https://github.com/duanyll/duanyll.com-hexo/blob/master/source/_posts/oi/2019-3-15-Codeforces-832D.md" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg></a><a class="cc-star" href="https://github.com/duanyll/duanyll.com-hexo" target="_blank" rel="noopener" title="喜欢这个网站？在 GitHub 上给它一个 Star 吧！"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z"/></svg><span>Star</span><span class="count"></span></a></div><div class="cc-qr" hidden><img alt="" data-src="https://api.qrserver.com/v1/create-qr-code/?size=256x256&amp;data=https%3A%2F%2Fduanyll.com%2F2019%2F3%2F15%2FCodeforces-832D%2F"></div><div class="cc-mark cc-circles"><svg class="ico" viewBox="5.5 -3.5 64 64" fill="currentColor" aria-hidden="true"><path d="M37.441-3.5c8.951,0,16.572,3.125,22.857,9.372c3.008,3.009,5.295,6.448,6.857,10.314 c1.561,3.867,2.344,7.971,2.344,12.314c0,4.381-0.773,8.486-2.314,12.313c-1.543,3.828-3.82,7.21-6.828,10.143 c-3.123,3.085-6.666,5.448-10.629,7.086c-3.961,1.638-8.057,2.457-12.285,2.457s-8.276-0.808-12.143-2.429 c-3.866-1.618-7.333-3.961-10.4-7.027c-3.067-3.066-5.4-6.524-7-10.372S5.5,32.767,5.5,28.5c0-4.229,0.809-8.295,2.428-12.2 c1.619-3.905,3.972-7.4,7.057-10.486C21.08-0.394,28.565-3.5,37.441-3.5z M37.557,2.272c-7.314,0-13.467,2.553-18.458,7.657 c-2.515,2.553-4.448,5.419-5.8,8.6c-1.354,3.181-2.029,6.505-2.029,9.972c0,3.429,0.675,6.734,2.029,9.913 c1.353,3.183,3.285,6.021,5.8,8.516c2.514,2.496,5.351,4.399,8.515,5.715c3.161,1.314,6.476,1.971,9.943,1.971 c3.428,0,6.75-0.665,9.973-1.999c3.219-1.335,6.121-3.257,8.713-5.771c4.99-4.876,7.484-10.99,7.484-18.344 c0-3.543-0.648-6.895-1.943-10.057c-1.293-3.162-3.18-5.98-5.654-8.458C50.984,4.844,44.795,2.272,37.557,2.272z M37.156,23.187 l-4.287,2.229c-0.458-0.951-1.019-1.619-1.685-2c-0.667-0.38-1.286-0.571-1.858-0.571c-2.856,0-4.286,1.885-4.286,5.657 c0,1.714,0.362,3.084,1.085,4.113c0.724,1.029,1.791,1.544,3.201,1.544c1.867,0,3.181-0.915,3.944-2.743l3.942,2 c-0.838,1.563-2,2.791-3.486,3.686c-1.484,0.896-3.123,1.343-4.914,1.343c-2.857,0-5.163-0.875-6.915-2.629 c-1.752-1.752-2.628-4.19-2.628-7.313c0-3.048,0.886-5.466,2.657-7.257c1.771-1.79,4.009-2.686,6.715-2.686 C32.604,18.558,35.441,20.101,37.156,23.187z M55.613,23.187l-4.229,2.229c-0.457-0.951-1.02-1.619-1.686-2 c-0.668-0.38-1.307-0.571-1.914-0.571c-2.857,0-4.287,1.885-4.287,5.657c0,1.714,0.363,3.084,1.086,4.113 c0.723,1.029,1.789,1.544,3.201,1.544c1.865,0,3.18-0.915,3.941-2.743l4,2c-0.875,1.563-2.057,2.791-3.541,3.686 c-1.486,0.896-3.105,1.343-4.857,1.343c-2.896,0-5.209-0.875-6.941-2.629c-1.736-1.752-2.602-4.19-2.602-7.313 c0-3.048,0.885-5.466,2.658-7.257c1.77-1.79,4.008-2.686,6.713-2.686C51.117,18.558,53.938,20.101,55.613,23.187z"/></svg><svg class="ico" viewBox="5.5 -3.5 64 64" fill="currentColor" aria-hidden="true"><path d="M37.443-3.5c8.988,0,16.57,3.085,22.742,9.257C66.393,11.967,69.5,19.548,69.5,28.5c0,8.991-3.049,16.476-9.145,22.456 C53.879,57.319,46.242,60.5,37.443,60.5c-8.649,0-16.153-3.144-22.514-9.43C8.644,44.784,5.5,37.262,5.5,28.5 c0-8.761,3.144-16.342,9.429-22.742C21.101-0.415,28.604-3.5,37.443-3.5z M37.557,2.272c-7.276,0-13.428,2.553-18.457,7.657 c-5.22,5.334-7.829,11.525-7.829,18.572c0,7.086,2.59,13.22,7.77,18.398c5.181,5.182,11.352,7.771,18.514,7.771 c7.123,0,13.334-2.607,18.629-7.828c5.029-4.838,7.543-10.952,7.543-18.343c0-7.276-2.553-13.465-7.656-18.571 C50.967,4.824,44.795,2.272,37.557,2.272z M46.129,20.557v13.085h-3.656v15.542h-9.944V33.643h-3.656V20.557 c0-0.572,0.2-1.057,0.599-1.457c0.401-0.399,0.887-0.6,1.457-0.6h13.144c0.533,0,1.01,0.2,1.428,0.6 C45.918,19.5,46.129,19.986,46.129,20.557z M33.042,12.329c0-3.008,1.485-4.514,4.458-4.514s4.457,1.504,4.457,4.514 c0,2.971-1.486,4.457-4.457,4.457S33.042,15.3,33.042,12.329z"/></svg><svg class="ico" viewBox="5.5 -3.5 64 64" fill="currentColor" aria-hidden="true"><path d="M37.443-3.5c8.951,0,16.531,3.105,22.742,9.315C66.393,11.987,69.5,19.548,69.5,28.5c0,8.954-3.049,16.457-9.145,22.514 C53.918,57.338,46.279,60.5,37.443,60.5c-8.649,0-16.153-3.143-22.514-9.429C8.644,44.786,5.5,37.264,5.5,28.501 c0-8.723,3.144-16.285,9.429-22.685C21.138-0.395,28.643-3.5,37.443-3.5z M37.557,2.272c-7.276,0-13.428,2.572-18.457,7.715 c-5.22,5.296-7.829,11.467-7.829,18.513c0,7.125,2.59,13.257,7.77,18.4c5.181,5.182,11.352,7.771,18.514,7.771 c7.123,0,13.334-2.609,18.629-7.828c5.029-4.876,7.543-10.99,7.543-18.343c0-7.313-2.553-13.485-7.656-18.513 C51.004,4.842,44.832,2.272,37.557,2.272z M23.271,23.985c0.609-3.924,2.189-6.962,4.742-9.114 c2.552-2.152,5.656-3.228,9.314-3.228c5.027,0,9.029,1.62,12,4.856c2.971,3.238,4.457,7.391,4.457,12.457 c0,4.915-1.543,9-4.627,12.256c-3.088,3.256-7.086,4.886-12.002,4.886c-3.619,0-6.743-1.085-9.371-3.257 c-2.629-2.172-4.209-5.257-4.743-9.257H31.1c0.19,3.886,2.533,5.829,7.029,5.829c2.246,0,4.057-0.972,5.428-2.914 c1.373-1.942,2.059-4.534,2.059-7.771c0-3.391-0.629-5.971-1.885-7.743c-1.258-1.771-3.066-2.657-5.43-2.657 c-4.268,0-6.667,1.885-7.2,5.656h2.343l-6.342,6.343l-6.343-6.343L23.271,23.985L23.271,23.985z"/></svg></div></section></div>
+
+</article>
+
+<div class="related-wrap reveal" id="read-next"><section class="body"><a class="item has-arrow accent-scope" id="prev" href="/2019/3/15/Codeforces-696A/" style="--accent-h:168.7;--cover:radial-gradient(ellipse 53.3% 86.2% at 40.7% 43.8% in oklab,oklch(0.834 0.121 168.7) 0%,oklch(0.834 0.121 168.7/0) 100%),radial-gradient(ellipse 65% 85.4% at 24.8% 40.9% in oklab,oklch(0.785 0.14 206.3) 0%,oklch(0.785 0.14 206.3/0) 100%),radial-gradient(ellipse 66.4% 80.8% at 82.2% 80.9% in oklab,oklch(0.783 0.136 138.6) 0%,oklch(0.783 0.136 138.6/0) 100%),radial-gradient(ellipse 71.4% 81.5% at 42.8% 60% in oklab,oklch(0.88 0.109 230.4) 0%,oklch(0.88 0.109 230.4/0) 100%),radial-gradient(ellipse 83.9% 65.5% at 90.3% 58.2% in oklab,oklch(0.753 0.125 183.7) 0%,oklch(0.753 0.125 183.7/0) 100%),linear-gradient(325.9deg in oklab,oklch(0.852 0.135 206.3),oklch(0.782 0.15 168.7) 38%,oklch(0.824 0.09 230.4) 62%,oklch(0.852 0.135 206.3)),linear-gradient(oklch(.94 .03 168.7),oklch(.94 .03 168.7));--cover-dark:radial-gradient(ellipse 53.3% 86.2% at 40.7% 43.8% in oklab,oklch(0.487 0.104 168.7) 0%,oklch(0.487 0.104 168.7/0) 100%),radial-gradient(ellipse 65% 85.4% at 24.8% 40.9% in oklab,oklch(0.411 0.121 206.3) 0%,oklch(0.411 0.121 206.3/0) 100%),radial-gradient(ellipse 66.4% 80.8% at 82.2% 80.9% in oklab,oklch(0.392 0.118 138.6) 0%,oklch(0.392 0.118 138.6/0) 100%),radial-gradient(ellipse 71.4% 81.5% at 42.8% 60% in oklab,oklch(0.56 0.095 230.4) 0%,oklch(0.56 0.095 230.4/0) 100%),radial-gradient(ellipse 83.9% 65.5% at 90.3% 58.2% in oklab,oklch(0.361 0.108 183.7) 0%,oklch(0.361 0.108 183.7/0) 100%),linear-gradient(325.9deg in oklab,oklch(0.516 0.117 206.3),oklch(0.406 0.13 168.7) 38%,oklch(0.472 0.078 230.4) 62%,oklch(0.516 0.117 206.3)),linear-gradient(oklch(.22 .04 168.7),oklch(.22 .04 168.7))"><div class="card-cover" style="view-transition-name:cover-19rzqge"><div class="cover-art"></div></div><span class="note"><svg class="arrow back" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>较新文章</span><span class="title">CF696A Lorenzo Von Matterhorn</span></a><a class="item has-arrow accent-scope" id="next" href="/2019/3/15/Codeforces-932D/" style="--accent-h:263.7;--cover:radial-gradient(ellipse 54.2% 75.7% at 26.5% 1.3% in oklab,oklch(0.814 0.141 263.7) 0%,oklch(0.814 0.141 263.7/0) 100%),radial-gradient(ellipse 87.1% 89.1% at 27.2% 31.6% in oklab,oklch(0.742 0.118 301.4) 0%,oklch(0.742 0.118 301.4/0) 100%),radial-gradient(ellipse 50.2% 50.4% at 10% 2.9% in oklab,oklch(0.827 0.137 233.6) 0%,oklch(0.827 0.137 233.6/0) 100%),radial-gradient(ellipse 54.2% 46.3% at 19.9% 40.8% in oklab,oklch(0.778 0.106 180.3) 0%,oklch(0.778 0.106 180.3/0) 100%),radial-gradient(ellipse 77.3% 58.1% at 77.6% 98.7% in oklab,oklch(0.758 0.116 278.8) 0%,oklch(0.758 0.116 278.8/0) 100%),linear-gradient(32deg in oklab,oklch(0.852 0.135 301.4),oklch(0.782 0.15 263.7) 38%,oklch(0.824 0.09 180.3) 62%,oklch(0.852 0.135 301.4)),linear-gradient(oklch(.94 .03 263.7),oklch(.94 .03 263.7));--cover-dark:radial-gradient(ellipse 54.2% 75.7% at 26.5% 1.3% in oklab,oklch(0.456 0.123 263.7) 0%,oklch(0.456 0.123 263.7/0) 100%),radial-gradient(ellipse 87.1% 89.1% at 27.2% 31.6% in oklab,oklch(0.343 0.102 301.4) 0%,oklch(0.343 0.102 301.4/0) 100%),radial-gradient(ellipse 50.2% 50.4% at 10% 2.9% in oklab,oklch(0.477 0.119 233.6) 0%,oklch(0.477 0.119 233.6/0) 100%),radial-gradient(ellipse 54.2% 46.3% at 19.9% 40.8% in oklab,oklch(0.4 0.092 180.3) 0%,oklch(0.4 0.092 180.3/0) 100%),radial-gradient(ellipse 77.3% 58.1% at 77.6% 98.7% in oklab,oklch(0.369 0.1 278.8) 0%,oklch(0.369 0.1 278.8/0) 100%),linear-gradient(32deg in oklab,oklch(0.516 0.117 301.4),oklch(0.406 0.13 263.7) 38%,oklch(0.472 0.078 180.3) 62%,oklch(0.516 0.117 301.4)),linear-gradient(oklch(.22 .04 263.7),oklch(.22 .04 263.7))"><div class="card-cover" style="view-transition-name:cover-rq8cmg"><div class="cover-art"></div></div><span class="note">较早文章<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span><span class="title">CF932D Tree</span></a></section></div>
+
+
+<div class="related-wrap reveal" id="related-posts">
+    <section class='header'>
+      <div class='title cap'>您可能感兴趣的文章</div>
+    </section>
+    <section class='body'>
+    <div class="related-posts"><a class="item" href="/2019/3/12/Luogu-P2783/" title="洛谷P2783 有机化学之神偶尔会做作弊（水黑题系列）"><span class="title">洛谷P2783 有机化学之神偶尔会做作弊（水黑题系列）</span></a><a class="item" href="/2019/3/12/Luogu-P4427/" title="洛谷P4427 [BJOI2018]求和"><span class="title">洛谷P4427 [BJOI2018]求和</span><span class="excerpt">https://www.luogu.org/problemnew/show/P4427https://www.luogu.org/problemnew/show/P4427
+
+好久都没有发过新文章了，水一点题解吧
+</span></a><a class="item" href="/2019/3/15/Codeforces-932D/" title="CF932D Tree"><span class="title">CF932D Tree</span></a><a class="item" href="/2019/1/30/Luogu-P1601/" title="如何用C#强行A掉洛谷高精模板(P1601)"><span class="title">如何用C#强行A掉洛谷高精模板(P1601)</span><span class="excerpt">https://www.luogu.org/problemnew/show/P1601https://www.luogu.org/problemnew/show/P1601
+众所周知,洛谷的C# Mono默认是没有引用System.N...</span></a><a class="item" href="/2018/10/18/Some-STL-Functions/" title="GCC/STL里面不那么常用又很有帮助的函数"><span class="title">GCC/STL里面不那么常用又很有帮助的函数</span><span class="excerpt">今天改以前的错题，发现了几个当初知道干嘛现在搞忘了的函数，能偷懒少写几行代码，再次做一个收集整理。</span></a></div></section></div>
+
+
+
+  <div class='related-wrap md-text reveal' id="comments">
+    <section class='header cmt-title cap'>
+      快来参与讨论吧
+    </section>
+    <section class='body cmt-body utterances'>
+      
+
+<!-- <svg class="loading" style="vertical-align: middle;fill: currentColor;overflow: hidden;" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2709"><path d="M832 512c0-176-144-320-320-320V128c211.2 0 384 172.8 384 384h-64zM192 512c0 176 144 320 320 320v64C300.8 896 128 723.2 128 512h64z" p-id="2710"></path></svg> -->
+
+<div id="utterances" repo="duanyll/duanyll.com-comment" issue-term="pathname" theme="switch" label="Comment" enabled="true" issue_term="pathname"></div>
+
+    </section>
+  </div>
+
+
+
+      
+      
+<footer class="page-footer reveal fs12"><hr><div class="sitemap"><div class="sitemap-group"><span class="fs14">博客</span><a href="/">近期</a><a href="/categories">分类</a><a href="/tags">标签</a><a href="/archives">归档</a></div><div class="sitemap-group"><span class="fs14">项目</span><a target="_blank" rel="noopener" href="https://github.com/duanyll">开源库</a><a href="/wiki/">文档</a><a target="_blank" rel="noopener" href="https://github.com/duanyll/scoop-bucket">Scoop Bucket</a></div><div class="sitemap-group"><span class="fs14">社交</span><a href="/about/#comments">留言板</a><a target="_blank" rel="noopener" href="https://netunion.org">NetUnion</a><a target="_blank" rel="noopener" href="https://www.travellings.cn/go.html">开往</a></div><div class="sitemap-group"><span class="fs14">更多</span><a href="/about">关于本站</a><a target="_blank" rel="noopener" href="https://github.com/duanyll/duanyll.com-hexo">GitHub 源码</a><a target="_blank" rel="noopener" href="https://duanyll.cloudflareaccess.com">Dashboard</a></div></div><div class="text"><p>本站主题受到 <a target="_blank" rel="noopener" href="https://github.com/xaoxuu/hexo-theme-stellar">Stellar</a> 和 <a target="_blank" rel="noopener" href="https://github.com/cworld1/astro-theme-pure">Pure</a> 的启发。 所有文章除特别声明外，均采用 <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> 许可协议，转载请注明出处。</p>
+</div></footer>
+
+      <div class='float-panel mobile-only blur' style='display:none'>
+  <button type='button' class='sidebar-toggle mobile' onclick='sidebar.toggle()'>
+    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+  </button>
+</div>
+
+    </div>
+  </div>
+  <div class='scripts'>
+    <script type="text/javascript">
+  const stellar = {
+    // 懒加载 css https://github.com/filamentgroup/loadCSS
+    loadCSS: (href, before, media, attributes) => {
+      var doc = window.document;
+      var ss = doc.createElement("link");
+      var ref;
+      if (before) {
+        ref = before;
+      } else {
+        var refs = (doc.body || doc.getElementsByTagName("head")[0]).childNodes;
+        ref = refs[refs.length - 1];
+      }
+      var sheets = doc.styleSheets;
+      if (attributes) {
+        for (var attributeName in attributes) {
+          if (attributes.hasOwnProperty(attributeName)) {
+            ss.setAttribute(attributeName, attributes[attributeName]);
+          }
+        }
+      }
+      ss.rel = "stylesheet";
+      ss.href = href;
+      ss.media = "only x";
+      function ready(cb) {
+        if (doc.body) {
+          return cb();
+        }
+        setTimeout(function () {
+          ready(cb);
+        });
+      }
+      ready(function () {
+        ref.parentNode.insertBefore(ss, before ? ref : ref.nextSibling);
+      });
+      var onloadcssdefined = function (cb) {
+        var resolvedHref = ss.href;
+        var i = sheets.length;
+        while (i--) {
+          if (sheets[i].href === resolvedHref) {
+            return cb();
+          }
+        }
+        setTimeout(function () {
+          onloadcssdefined(cb);
+        });
+      };
+      function loadCB() {
+        if (ss.addEventListener) {
+          ss.removeEventListener("load", loadCB);
+        }
+        ss.media = media || "all";
+      }
+      if (ss.addEventListener) {
+        ss.addEventListener("load", loadCB);
+      }
+      ss.onloadcssdefined = onloadcssdefined;
+      onloadcssdefined(loadCB);
+      return ss;
+    },
+
+    // 从 butterfly 和 volantis 获得灵感
+    loadScript: (src, opt) => new Promise((resolve, reject) => {
+      var script = document.createElement('script');
+      if (src.startsWith('/')){
+        // 主题自己的脚本带上版本号，见 scripts/helpers/asset_version.js
+        src = stellar.config.root + src.substring(1) + '?v=' + stellar.assetVersion;
+      }
+      script.src = src;
+      if (opt) {
+        for (let key of Object.keys(opt)) {
+          script[key] = opt[key]
+        }
+      } else {
+        // 默认异步，如果需要同步，第二个参数传入 {} 即可
+        script.async = true
+      }
+      script.onerror = reject
+      script.onload = script.onreadystatechange = function() {
+        const loadState = this.readyState
+        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+        script.onload = script.onreadystatechange = null
+        resolve()
+      }
+      document.head.appendChild(script)
+    }),
+
+    // https://github.com/jerryc127/hexo-theme-butterfly
+    jQuery: (fn) => {
+      if (typeof jQuery === 'undefined') {
+        stellar.loadScript(stellar.plugins.jQuery).then(fn)
+      } else {
+        fn()
+      }
+    }
+  };
+  stellar.version = '1.21.0';
+  stellar.assetVersion = '6f1d8b7a';
+  stellar.github = 'https://github.com/xaoxuu/hexo-theme-stellar/tree/1.21.0';
+  stellar.config = {
+    date_suffix: {
+      just: '刚刚',
+      min: '分钟前',
+      hour: '小时前',
+      day: '天前',
+      month: '个月前',
+    },
+    root : '/',
+    ghapi: 'https://api.github.com',
+  };
+
+  // required plugins (only load if needs)
+  stellar.plugins = {
+    jQuery: 'https://gcore.jsdelivr.net/npm/jquery@3.6.2/dist/jquery.min.js'
+  };
+
+  if ('local_search') {
+    stellar.search = {};
+    stellar.search.service = 'local_search';
+    if (stellar.search.service == 'local_search') {
+      let service_obj = Object.assign({}, {"field":"all","path":"/search.json","content":true,"sort":"-date"});
+      stellar.search[stellar.search.service] = service_obj;
+    }
+  }
+
+  // stellar js
+  stellar.plugins.stellar = Object.assign({"sites":"/js/plugins/sites.js","friends":"/js/plugins/friends.js","ghinfo":"/js/plugins/ghinfo.js","timeline":"/js/plugins/timeline.js","linkcard":"/js/plugins/linkcard.js","fcircle":"/js/plugins/fcircle.js","weibo":"/js/plugins/weibo.js","memos":"/js/plugins/memos.js"});
+
+  stellar.plugins.marked = Object.assign("https://cdn.bootcdn.net/ajax/libs/marked/4.0.18/marked.min.js");
+  // optional plugins
+  if ('false' == 'true') {
+    stellar.plugins.lazyload = Object.assign({"enable":false,"js":"https://gcore.jsdelivr.net/npm/vanilla-lazyload@17.8.3/dist/lazyload.min.js","transition":"blur"});
+  }
+  if ('' == 'true') {
+    stellar.plugins.scrollreveal = Object.assign({"enable":null,"js":"https://gcore.jsdelivr.net/npm/scrollreveal@4.0.9/dist/scrollreveal.min.js","distance":"8px","duration":500,"interval":100,"scale":1});
+  }
+  if ('true' == 'true') {
+    stellar.plugins.preload = Object.assign({"enable":true,"service":"flying_pages","instant_page":"https://gcore.jsdelivr.net/gh/volantis-x/cdn-volantis@4.1.2/js/instant_page.js","flying_pages":"https://gcore.jsdelivr.net/gh/gijo-varghese/flying-pages@2.1.2/flying-pages.min.js"});
+  }
+  if ('true' == 'true') {
+    stellar.plugins.fancybox = Object.assign({"enable":true,"js":"https://gcore.jsdelivr.net/npm/@fancyapps/ui@4.0/dist/fancybox.umd.js","css":"https://gcore.jsdelivr.net/npm/@fancyapps/ui@4.0/dist/fancybox.css","selector":".md-text.content img:not(.article-footer img)"});
+  }
+  if ('false' == 'true') {
+    stellar.plugins.heti = Object.assign({"enable":false,"css":"https://unpkg.com/heti@0.9.2/umd/heti.min.css","js":"https://unpkg.com/heti@0.9.2/umd/heti-addon.min.js"});
+  }
+  if ('true' == 'true') {
+    stellar.plugins.copycode = Object.assign({"enable":true,"js":"/js/plugins/copycode.js","default_text":"Copy","success_text":"Copied"});
+  }
+  if ('true' == 'true') {
+    stellar.plugins.plot = Object.assign({"enable":true,"js":"/js/plugins/plot.js","plotly":"https://gcore.jsdelivr.net/npm/plotly.js-dist-min@4.1.1/plotly.min.js"});
+  }
+</script>
+
+<!-- required -->
+
+  <script src="/js/main.js?v=6f1d8b7a" async></script>
+
+
+<!-- optional -->
+
+  <script>
+  function loadUtterances() {
+    const els = document.querySelectorAll("#comments #utterances");
+    if (els.length === 0) return;
+    els.forEach((el, i) => {
+      try {
+        el.innerHTML = '';
+      } catch (error) {
+        console.error(error);
+      }
+      var script = document.createElement('script');
+      script.src = 'https://utteranc.es/client.js';
+      script.async = true;
+      for (let key of Object.keys(el.attributes)) {
+        let attr = el.attributes[key];
+        if (['class', 'id'].includes(attr.name) === false) {
+          var name = attr.name;
+          var value = attr.value;
+          if (name == 'theme' && value == 'switch') {
+            value = window.currentTheme == 'dark' ? 'github-dark' : 'github-light';
+          }
+          script.setAttribute(name, value);
+        }
+      }
+      el.appendChild(script);
+    });
+  }
+  window.addEventListener('DOMContentLoaded', (event) => {
+      loadUtterances();
+  });
+</script>
+
+
+
+
+<!-- inject -->
+
+
+  </div>
+</body>
+</html>

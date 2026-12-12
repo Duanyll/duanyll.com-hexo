@@ -1,0 +1,558 @@
+
+<!DOCTYPE html>
+<html lang='zh-CN'>
+
+<head>
+  <meta name="generator" content="Hexo 8.1.2">
+  <meta name="hexo-theme" content="https://github.com/xaoxuu/hexo-theme-stellar/tree/1.21.0">
+  <meta charset="utf-8">
+  
+
+  <meta http-equiv='x-dns-prefetch-control' content='on' />
+  <link rel='dns-prefetch' href='https://gcore.jsdelivr.net'>
+  <link rel="preconnect" href="https://gcore.jsdelivr.net" crossorigin>
+  <link rel='dns-prefetch' href='//unpkg.com'>
+
+  <meta name="renderer" content="webkit">
+  <meta name="force-rendering" content="webkit">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+  <meta name="HandheldFriendly" content="True" >
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="theme-color" content="#f8f8f8">
+
+  
+  
+  <title>UESTC 上网指南：上网指南（中文） - duanyll</title>
+
+  
+    <meta name="description" content="简介 本文是电子科技大学清水河校区上网指南，主要介绍了校园网的接入方式、常见问题和解决方法。根据所在宿舍楼的不同，接入方式也有所不同。 教学楼 您可以通过无线网络或有线网络接入校园网。 无线网络  打开无线网络设置，连接 UESTC-WiFi 网络。 新设备首次连接校园网，需要打开浏览器，访问任意网站，会自动跳转到登录页面。或者手动访问 http:&#x2F;&#x2F;wifi.uestc.edu.cn。 输入您的">
+<meta property="og:type" content="website">
+<meta property="og:title" content="上网指南（中文）">
+<meta property="og:url" content="https://duanyll.com/wiki/uestc-internet/cn">
+<meta property="og:site_name" content="duanyll">
+<meta property="og:description" content="简介 本文是电子科技大学清水河校区上网指南，主要介绍了校园网的接入方式、常见问题和解决方法。根据所在宿舍楼的不同，接入方式也有所不同。 教学楼 您可以通过无线网络或有线网络接入校园网。 无线网络  打开无线网络设置，连接 UESTC-WiFi 网络。 新设备首次连接校园网，需要打开浏览器，访问任意网站，会自动跳转到登录页面。或者手动访问 http:&#x2F;&#x2F;wifi.uestc.edu.cn。 输入您的">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://img.duanyll.com/img/20240909194745.png">
+<meta property="og:image" content="https://img.duanyll.com/img/20240909194920.png">
+<meta property="og:image" content="https://img.duanyll.com/img/20240901161545.png">
+<meta property="og:image" content="https://img.duanyll.com/img/20240901162039.png">
+<meta property="og:image" content="https://img.duanyll.com/img/20240901162150.png">
+<meta property="og:image" content="https://img.duanyll.com/img/20240901163058.png">
+<meta property="og:image" content="https://img.duanyll.com/img/20240909193323.png">
+<meta property="og:image" content="https://img.duanyll.com/img/20240909193910.png">
+<meta property="og:image" content="https://img.duanyll.com/img/20240909194033.png">
+<meta property="og:image" content="https://img.duanyll.com/img/20241119002324.png">
+<meta property="og:image" content="https://img.duanyll.com/img/20241119002541.png">
+<meta property="og:image" content="https://img.duanyll.com/img/20240909193323.png">
+<meta property="og:image" content="https://img.duanyll.com/img/20240909193713.png">
+<meta property="og:image" content="https://img.duanyll.com/img/20240901155107.png">
+<meta property="article:published_time" content="2026-12-12T06:22:30.775Z">
+<meta property="article:modified_time" content="2026-12-12T06:22:30.775Z">
+<meta property="article:author" content="duanyll">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://img.duanyll.com/img/20240909194745.png">
+  
+  
+  
+  
+
+  <!-- feed -->
+  
+    <link rel="alternate" href="/atom.xml" title="duanyll" type="application/atom+xml">
+  
+
+  <link rel="preload" href="/fonts/red-hat-display/red-hat-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+  
+    <link rel="stylesheet" href="/css/main.css?v=6f1d8b7a">
+  
+
+  
+    <link rel="shortcut icon" href="https://cdn.duanyll.com/favicon.ico">
+  
+
+  
+
+  
+
+
+  
+
+  
+    <script>
+      var darkmodeSettings = localStorage.getItem('darkmode') || 'auto';
+      var enableDarkmode = darkmodeSettings == 'true' 
+        || (darkmodeSettings == 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      if (enableDarkmode) {
+        document.documentElement.classList.add('global-darkmode');
+      }
+      window.currentTheme = enableDarkmode ? 'dark' : 'light';
+      // 侧栏的明暗开关按这个属性显示对应的图标
+      document.documentElement.dataset.darkmode = darkmodeSettings;
+    </script>
+  
+</head>
+
+<body class="accent-scope" style="--accent-h:108.9">
+  <script>
+    // 侧栏搜索框下面的彩线（css/_layouts/widgets/search.styl）。要赶在侧栏画出来之前跑：
+    // 把上一页彩线的状态写成这一页过渡的起点，再按时钟定流动的相位，翻页前后就接得上。
+    // 会话存储里记的是色相，空串表示彩虹。
+    (function () {
+      var root = document.documentElement.style;
+      var hue = document.body.style.getPropertyValue('--accent-h').trim();
+      root.setProperty('--line-delay', -(Date.now() % 10000) + 'ms'); // 周期和样式表里的 $line-period 一致
+      try {
+        var prev = sessionStorage.getItem('line') || '';
+        if (prev !== '') {
+          root.setProperty('--line-from-t', 1);
+          // 两页都有强调色时，起点取离这一页色相近的那个角度，转的时候走近路
+          root.setProperty('--line-from-h', hue === '' ? prev : Math.round(+hue + ((prev - hue) % 360 + 540) % 360 - 180));
+        }
+        sessionStorage.setItem('line', hue);
+        // 从往返缓存里回来的页面不会重新跑这段脚本，显示出来时再记一遍
+        addEventListener('pageshow', function () { sessionStorage.setItem('line', hue); });
+      } catch (e) {}
+    })();
+  </script>
+  <div class='wash' aria-hidden='true'></div>
+  
+
+
+
+
+  <div class='l_body' id='start'>
+    <aside class='l_left' layout='wiki'>
+    
+
+  
+
+
+
+
+<div class="widgets"><widget class="widget-wrapper logo-wrap wiki"><div class="widget-body"><a class="wiki-home cap has-arrow" href="/"><svg class="arrow back" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>所有 Wiki</a><a class="title" href="/wiki/uestc-internet/cn"><div class="main" ff="title">UESTC 上网指南</div><div class="sub cap">by UESTC NetUnion</div></a></div></widget>
+<widget class="widget-wrapper search"><div class="widget-body"><div class="search-wrapper" id="search"><form class="search-form"><input type="text" class="search-input" id="search-input" data-filter="/wiki/uestc-internet/" placeholder="文章搜索"><svg class="ico search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg></form><div id="search-result"></div><div class="search-no-result">没有找到内容！</div></div></div></widget>
+
+
+
+
+<widget class="widget-wrapper toc multi" id="data-toc"><div class="widget-body fs14"><div class="doc-tree active"><a class="doc-tree-link active" href="/wiki/uestc-internet/cn#start"><span class="toc-text">上网指南（中文）</span></a><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%AE%80%E4%BB%8B"><span class="toc-text">简介</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%95%99%E5%AD%A6%E6%A5%BC"><span class="toc-text">教学楼</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%97%A0%E7%BA%BF%E7%BD%91%E7%BB%9C"><span class="toc-text">无线网络</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%9C%89%E7%BA%BF%E7%BD%91%E7%BB%9C"><span class="toc-text">有线网络</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AE%BF%E8%88%8D%E5%8C%BA"><span class="toc-text">宿舍区</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%9C%9F%E5%85%AC%E5%AF%93%E7%A7%BB%E5%8A%A8%E5%85%89%E7%BA%A4%E5%AE%BD%E5%B8%A6"><span class="toc-text">1-4 期公寓移动光纤宽带</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%9C%9F%E5%85%AC%E5%AF%93"><span class="toc-text">5-6 期公寓</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%BF%9E%E6%8E%A5%E8%B7%AF%E7%94%B1%E5%99%A8"><span class="toc-text">连接路由器</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E7%BB%91%E5%AE%9A%E8%BF%90%E8%90%A5%E5%95%86%E8%B4%A6%E5%8F%B7"><span class="toc-text">绑定运营商账号</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E7%99%BB%E5%BD%95%E6%A0%A1%E5%9B%AD%E7%BD%91"><span class="toc-text">登录校园网</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98"><span class="toc-text">常见问题</span></a></li></ol></div><div class="doc-tree"><a class="doc-tree-link" href="/wiki/uestc-internet/en"><span class="toc-text">Internet Guide (English)</span></a></div></div></widget>
+
+
+
+<widget class="widget-wrapper related"><div class="widget-header cap dis-select"><span class="name">更多「文档」</span></div><div class="widget-body related-posts"><a class="item wiki" href="/wiki/nfs-logs/overview"><span class="title">NFS 日志图鉴</span><span class="excerpt">GPU 集群上 NFS 客户端挂死时见过的内核日志，附原文和分析。</span></a></div></widget>
+</div>
+
+
+    </aside>
+    <div class='l_main'>
+      
+
+      
+        
+
+  
+  
+<div class="bread-nav fs12"><div class="left"><div id="breadcrumb"><a class="cap breadcrumb" id="home" href="/">主页</a><span class="sep"></span><a class="cap breadcrumb" id="menu" href="/wiki/">Wiki</a><span class="sep"></span><a class="cap breadcrumb" id="proj" href="/wiki/uestc-internet/cn">UESTC 上网指南</a></div><div id="post-meta">
+    <span>更新于&nbsp;<time datetime="2026-12-12T06:22:30.775Z">2026-12-12</time></span>
+    </div></div></div>
+
+  <article class='md-text content wiki'>
+  <h1 class="article-title"><span>上网指南（中文）</span></h1>
+  <h2 id="简介">简介</h2>
+<p>本文是电子科技大学清水河校区上网指南，主要介绍了校园网的接入方式、常见问题和解决方法。根据所在宿舍楼的不同，接入方式也有所不同。</p>
+<h2 id="教学楼">教学楼</h2>
+<p>您可以通过无线网络或有线网络接入校园网。</p>
+<h3 id="无线网络">无线网络</h3>
+<ol type="1">
+<li>打开无线网络设置，连接 <code>UESTC-WiFi</code> 网络。</li>
+<li>新设备首次连接校园网，需要打开浏览器，访问任意网站，会自动跳转到登录页面。或者手动访问 <a target="_blank" rel="noopener" href="http://wifi.uestc.edu.cn">http://wifi.uestc.edu.cn</a>。</li>
+<li>输入您的学号和统一身份认证密码，点击 “校园网登录”。</li>
+</ol>
+<h3 id="有线网络">有线网络</h3>
+<ol type="1">
+<li><p>使用网线连接墙面网口和电脑。</p></li>
+<li><p>打开浏览器，访问任意网站，会自动跳转到登录页面。或者手动访问 <a target="_blank" rel="noopener" href="http://aaa.uestc.edu.cn">http://aaa.uestc.edu.cn</a> 或 <a target="_blank" rel="noopener" href="http://10.253.0.237">http://10.253.0.237</a>。</p></li>
+<li><p>输入您的学号和统一身份认证密码，点击 “校园网登录”。</p>
+<p><img src="https://img.duanyll.com/img/20240909194745.png" loading="lazy" /></p></li>
+<li><p>当你看到你的 IP 地址时，就说明你已经成功登录校园网。</p>
+<p><img src="https://img.duanyll.com/img/20240909194920.png" loading="lazy" /></p></li>
+</ol>
+<h2 id="宿舍区">宿舍区</h2>
+<p>宿舍区的网络由运营商提供，接入方式有所不同。</p>
+<h3 id="期公寓移动光纤宽带">1-4 期公寓移动光纤宽带</h3>
+<p>1-4 期公寓的移动光纤宽带由中国移动提供，使用 PPPoE 拨号方式接入。简单来说，您需要把路由器的 WAN 口连接到光猫，配置为 PPPoE 拨号模式，并输入移动宽带账号和密码。您可以联系中国移动工作人员上门配置网络。</p>
+<blockquote>
+<p>频繁地变换设备接入网络可能导致账号被冻结，建议使用路由器拨号，而不是直接在电脑上拨号，如果您的账号被冻结，请联系中国移动客服解冻。</p>
+</blockquote>
+<h3 id="期公寓">5-6 期公寓</h3>
+<p>5-6 期公寓的移动宽带和电信宽带，使用学校提供的网页认证方式接入，需要将学校统一身份认证账号与宽带账号绑定。操作步骤如下：</p>
+<h4 id="连接路由器">连接路由器</h4>
+<p>你可以使用无线路由器接入网络，或者直接使用网线连接电脑和网口。使用无线路由器可以方便手机、平板等设备同时上网，如果使用网线连接电脑，则只能在电脑上使用校园网。</p>
+<blockquote>
+<p>简单来说，你需要把路由器的 WAN 口配置为 DHCP 模式。如果你不知道如何配置，下面是详细说明。</p>
+</blockquote>
+<ol type="1">
+<li><p>找到墙面上的网口：通常在课桌下方，可能被柜子挡住。<strong>除非完全够不到墙面网口，请勿打开门口弱电箱直接连接光猫上的网口，以免损坏光猫</strong>。弱电箱光猫上的光纤和电源线十分脆弱，容易损坏。如果您打开弱电箱发现光猫所有指示灯不亮，或 SFP 指示灯不亮或黄色常量，请拨打 <code>61831192</code> 报修。</p></li>
+<li><p>使用网线连接路由器的 WAN 口和墙面网口，或者直接连接电脑和墙面网口。一般来说 WAN 口就是最独特的那一个端口(一般在最边上)，有特殊的颜色或者标识，其他端口是 LAN 口。部分路由器不需要区分 WAN 和 LAN，只需要连接任意一个端口即可。</p>
+<figure>
+<img src="https://img.duanyll.com/img/20240901161545.png" loading="lazy" alt="WAN口和LAN口" />
+<figcaption aria-hidden="true">WAN口和LAN口</figcaption>
+</figure>
+<p>找到WAN口后，用网线将WAN口与网络插座连接，如下。</p>
+<figure>
+<img src="https://img.duanyll.com/img/20240901162039.png" loading="lazy" alt="WAN口连网络插座" />
+<figcaption aria-hidden="true">WAN口连网络插座</figcaption>
+</figure></li>
+<li><p>连接路由器的电源，打开路由器，等待路由器启动完成（可能需要 1-2 分钟）。</p></li>
+<li><p>如果您的电脑有网口，可以直接使用网线连接电脑和路由器的 LAN 口，如果没有网口，可以连接到路由器的无线网络。路由器的标签上写有默认的 WiFi 名称和密码（如果有密码），如下图：</p>
+<figure>
+<img src="https://img.duanyll.com/img/20240901162150.png" loading="lazy" alt="路由器的标签" />
+<figcaption aria-hidden="true">路由器的标签</figcaption>
+</figure></li>
+<li><p>连接到路由器后，在浏览器地址栏中输入网址，打开路由器的管理面板网站。路由器的标签上写有管理网址，可能是 <code>192.168.1.1</code>, <code>tplogin.cn</code>, <code>miwifi.com</code> 等，部分路由器首次连接后也会自动打开管理页面。有的路由器需要输入默认的用户名和密码，请查看路由器标签。</p></li>
+<li><p>随后路由器会自动弹出设置向导，通常会需要您设置自己的 WiFi 名称和密码，以及路由器的管理密码等，您可以按照个人需求设置。重要的选项是 WAN 口设置（可能被称为“上网设置”、“WAN 设置”等），您需要选择 “自动获取 IP 地址” 或 “DHCP” 等选项（相对应的，不能选择 “PPPoE”， “拨号上网”， “静态 IP” 等选项），完成设置后，路由器可能会自动重启，重启后你需要使用刚刚设置的 WiFi 名称和密码重新连接路由器。下图展示了一个常见的路由器的 “上网设置” 页面：</p>
+<p><img src="https://img.duanyll.com/img/20240901163058.png" loading="lazy" /></p></li>
+</ol>
+<h4 id="绑定运营商账号">绑定运营商账号</h4>
+<p>首次连接宿舍区网络，需要绑定运营商账号。你需要前往校内的中国电信、中国移动营业厅，<em>确保你的手机卡已经办理了宽带业务，并向运营商工作人员询问你的宽带账号和密码</em>。获得宽带账号和密码后，你需要将宽带账户绑定到学校统一身份认证账户上，操作方式如下：</p>
+<ol type="1">
+<li><p>在宿舍区，将电脑连接到上一步设置好的路由器或者直接连接到墙面网口。</p></li>
+<li><p>网络登陆页面可能会自动打开，如果没有打开，请手动访问 <a target="_blank" rel="noopener" href="http://10.0.253.235">http://10.253.0.235</a>。</p>
+<p><img src="https://img.duanyll.com/img/20240909193323.png" loading="lazy" /></p></li>
+<li><p>输入您的 <strong>学号和统一身份认证密码</strong>，点击 <strong>“自服务”</strong> (Self Service)。</p></li>
+<li><p>点击左侧的 <strong>“多运营商绑定”</strong> (Carriers Bound)。</p>
+<p><img src="https://img.duanyll.com/img/20240909193910.png" loading="lazy" /></p></li>
+<li><p>选择您的运营商（移动或电信），点击 <strong>“绑定”</strong>。</p>
+<p><img src="https://img.duanyll.com/img/20240909194033.png" loading="lazy" /></p></li>
+<li><p>输入您的宽带账号和密码，点击 <strong>“绑定”</strong>。</p>
+<p><img src="https://img.duanyll.com/img/20241119002324.png" loading="lazy" /></p>
+<p><img src="https://img.duanyll.com/img/20241119002541.png" loading="lazy" /></p>
+<ul>
+<li>移动用户可以发短信 <code>czkdmm</code> 到 <code>10086</code> 重置宽带密码。短信收到的账户是 <code>SCXY173xxxxxxxx</code>, 在绑定时需要输入 <code>SCXY173xxxxxxxx@cmccgx</code>, 密码是短信收到的密码。</li>
+<li>电信用户的账号就是手机号，密码一般是 <code>123456578</code>，如果不对，试试手机号后 8 位，或者联系电信客服重置密码。</li>
+<li>这里输错了账号和密码不会有任何提示，只有点击 “电信登录” 或 “移动登录” 后才会提示登录失败。</li>
+</ul></li>
+<li><p>绑定成功后，您可以在 “多运营商绑定” 页面查看绑定的账号。</p></li>
+</ol>
+<h4 id="登录校园网">登录校园网</h4>
+<p>完成绑定后，您可以使用统一身份认证账号登录校园网。操作方式如下：</p>
+<ol type="1">
+<li><p>打开浏览器，访问任意网站，会自动跳转到登录页面。或者手动访问 <a target="_blank" rel="noopener" href="http://10.0.253.235">http://10.253.0.235</a>。</p>
+<p><img src="https://img.duanyll.com/img/20240909193323.png" loading="lazy" /></p></li>
+<li><p>输入您的 <strong>学号和统一身份认证密码</strong>，根据您使用的运营商，点击 <strong>“移动登录”</strong> (Mobile Login) 或 <strong>“电信登录”</strong> (Telecom Login)。</p></li>
+<li><p>当你看到你的 IP 地址时，就说明你已经成功登录校园网。</p>
+<p><img src="https://img.duanyll.com/img/20240909193713.png" loading="lazy" /></p></li>
+</ol>
+<p>即使是设置妥当了，大约每周都需要重新登录一次。</p>
+<h2 id="常见问题">常见问题</h2>
+<ul>
+<li><p><strong>我无法打开登陆页面，提示“无法连接到网站”</strong></p>
+<ul>
+<li><p>可能有很多原因，首先请确保在登陆时已经关闭了任何代理服务器、VPN、加速器等软件。</p></li>
+<li><p>打开 Windows 设置应用，选择“网络和 Internet” -&gt; “代理”，关闭代理服务器。</p>
+<p><img src="https://img.duanyll.com/img/20240901155107.png" loading="lazy" /></p></li>
+<li><p>除了上面的代理设置，WireGuard、EasyConnect、ZeroTier 等 VPN 软件和<strong>游戏加速器</strong>也必须关闭。</p></li>
+<li><p>成功登录校园网后，可以重新打开这些软件。</p></li>
+</ul></li>
+<li><p><strong>我经常需要重新登录到校园网</strong></p>
+<ul>
+<li>UESTC-WiFi：请确保在 WiFi 详情中关闭了 “使用随机 MAC 地址” 或类似选项。</li>
+<li>教学区有线网络：同一个账号同时只能登录一台设备，如果您的账号在另一台设备上登录了，会导致之前的设备下线。重新启动电脑也必须重新登录。</li>
+<li>宿舍区网络：根据运营商的设置，通常每周需要重新登录一次。也请您检查墙面网口是否错误连接到了 LAN 口。运营商方面的设置也可能导致您需要反复重新登录，您需要联系运营商解决。</li>
+</ul></li>
+<li><p><strong>我在宿舍区无法访问某些教学区的服务器，比如图书馆等</strong></p>
+<ul>
+<li>宿舍区网络和教学区网络存在防火墙，部分教学区服务器不能直接连接，您可以尝试使用 <a target="_blank" rel="noopener" href="https://vpn.uestc.edu.cn">电子科技大学 VPN</a>。</li>
+<li>即使使用了电子科技大学 VPN，仍然存在少数服务器不能访问的情况，请联系管理服务器的老师或信息中心解决。</li>
+</ul></li>
+<li><p><strong>我给路由器设置了 DHCP 或自动获取 IP 地址，但路由器提示无法获取 IP 地址，或者获取到了 172 开头的 IP 地址。我打不开登录页面。</strong></p>
+<ul>
+<li>您的光猫故障了。请拨打 <code>61831192</code> 报修。</li>
+</ul></li>
+<li><p><strong>我在宿舍使用了路由器，但只有一台设备能同时上网，使用其他设备需要重新登陆或者不能上网</strong></p>
+<ul>
+<li>请确保路由器的 WAN 口连接了墙面网口，LAN 口连接了电脑或者其他设备。如果误把墙面网口连接到了 LAN 口，则会导致只有一台设备能上网。</li>
+</ul></li>
+<li><p><strong>我不知道我的宽带账号或密码</strong></p>
+<ul>
+<li>见这里 <a href="#绑定运营商账号">绑定运营商账号</a>。</li>
+<li>如果您绑定了错误的账号和密码，在绑定页面不会有任何提示，只有您点击 “电信登录” 或 “移动登录” 后才会提示登录失败。</li>
+</ul></li>
+<li><p><strong>我可以绑定其他人的宽带账号吗？</strong></p>
+<ul>
+<li>不能。绑定的宽带账号必须是您本人的。一个宽带账号只能绑定一个统一身份认证账号，否则会导致错误。</li>
+</ul></li>
+<li><p><strong>我在校园网登录页面输入了账号和密码，点击 “电信登录” 或 “移动登录” 后，弹出窗口提示登陆失败，还有英文的报错代码</strong></p>
+<ul>
+<li><strong>更新：当天办理的宽带业务，系统内可能没有更新信息，请等待一天再尝试登录。</strong></li>
+<li>请确认您输入的是统一身份认证账号和密码，而不是宽带账号和密码。</li>
+<li>请确认您已经绑定了正确的宽带账号，绑定成功后，您可以在 “自服务” -&gt; “多运营商绑定” 页面查看绑定的账号。</li>
+<li>如果您不能打开 “自服务” 页面，说明您输入的统一身份认证账号和密码错误。</li>
+<li>请确认您的手机卡没有欠费，宽带业务没有到期。</li>
+<li>如果您能打开 “自服务” 页面，能绑定账号，但仍然不能使用 “电信登录” 或 “移动登录” 按钮登录校园网，说明您的宽带账号密码错误，或者被运营商冻结了。请联系运营商客服，说明您的账号无法登录校园网，并告诉他们您看到的报错信息。</li>
+</ul></li>
+<li><p><strong>我能打开校园网登录页面，但输入统一身份认证账号和密码后，不能打开自服务页面</strong></p>
+<ul>
+<li>您可以使用手机网络打开 <a target="_blank" rel="noopener" href="https://idas.uestc.edu.cn/authserver/login">统一身份认证平台</a>，尝试重置密码。</li>
+<li>如果的统一身份认证账号存在问题，请联系信息中心 <code>61831184</code> 解决。</li>
+</ul></li>
+<li><p><strong>我从本科生变成了研究生，有了新的学号，还需要重新绑定宽带账号吗？</strong></p>
+<ul>
+<li>您的旧学号将很快被系统注销，您需要将宽带账号从旧学号迁移到新学号。</li>
+<li>如果您的旧学号还能登录校园网，您需要在旧账号的 “自服务” 页面解绑宽带账号，然后在新账号的 “自服务” 页面绑定宽带账号。</li>
+<li>如果您的旧学号已被注销，但是不能在新学号上绑定原来的宽带账号，请拨打 <code>61831184</code> 联系信息中心解决。</li>
+</ul></li>
+<li><p><strong>我打开了校园网登录页面，页面上显示我已成功登录，但我还是不能上网</strong></p>
+<ul>
+<li>请先按照第一条的方法检查是否有代理、VPN、加速器等软件打开。</li>
+<li>请确保您没有从书签栏、历史记录或者收藏夹中打开登陆界面，您需要重新输入网址，并确保浏览器没有自动补全网址后面的参数。（具体来说，如果您把成功登录的界面保存到了书签栏，那么每次打开书签栏的网址都会带上之前成功登录的参数，导致您只是看到了成功登录的界面，实际上并没有登录）</li>
+</ul></li>
+<li><p><strong>上面的方法都试过了，仍然不能上网</strong></p>
+<ul>
+<li>请拨打 <code>61831192</code> 报修。</li>
+</ul></li>
+</ul>
+
+  
+  
+<div class="article-footer"><section class="copyright-card" style="--marks:3"><div class="cc-title">上网指南（中文）</div><button type="button" class="cc-url" data-copy="https://duanyll.com/wiki/uestc-internet/cn" data-toast="复制成功" title="复制链接">https://duanyll.com/wiki/uestc-internet/cn</button><dl class="cc-meta"><div><dt>作者</dt><dd>duanyll</dd></div><div><dt>更新于</dt><dd><time datetime="2026-12-12T06:22:30.775Z">2026-12-12</time></dd></div><div><dt>许可协议</dt><dd><a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="license noopener" title="本文采用 署名-相同方式共享 4.0 国际 许可协议，转载请注明出处。">CC BY-SA 4.0</a></dd></div></dl><div class="cc-actions dis-select"><button type="button" class="cc-btn" title="微信扫码" aria-label="微信扫码" data-qr><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></svg></button><a class="cc-btn" title="分享到微博" aria-label="分享到微博" href="https://service.weibo.com/share/share.php?url=https%3A%2F%2Fduanyll.com%2Fwiki%2Fuestc-internet%2Fcn&title=%E4%B8%8A%E7%BD%91%E6%8C%87%E5%8D%97%EF%BC%88%E4%B8%AD%E6%96%87%EF%BC%89%20-%20duanyll" target="_blank" rel="external nofollow noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10.098 20.323c-3.977.391-7.414-1.406-7.672-4.02-.259-2.609 2.759-5.047 6.74-5.441 3.979-.394 7.413 1.404 7.671 4.018.259 2.6-2.759 5.049-6.737 5.439l-.002.004zM9.05 17.219c-.384.616-1.208.884-1.829.602-.612-.279-.793-.991-.406-1.593.379-.595 1.176-.861 1.793-.601.622.263.82.972.442 1.592zm1.27-1.627c-.141.237-.449.353-.689.253-.236-.09-.313-.361-.177-.586.138-.227.436-.346.672-.24.239.09.315.36.18.601l.014-.028zm.176-2.719c-1.893-.493-4.033.45-4.857 2.118-.836 1.704-.026 3.591 1.886 4.21 1.983.64 4.318-.341 5.132-2.179.8-1.793-.201-3.642-2.161-4.149zm7.563-1.224c-.346-.105-.57-.18-.405-.615.375-.977.42-1.804 0-2.404-.781-1.112-2.915-1.053-5.364-.03 0 0-.766.331-.571-.271.376-1.217.315-2.224-.27-2.809-1.338-1.337-4.869.045-7.888 3.08C1.309 10.87 0 13.273 0 15.348c0 3.981 5.099 6.395 10.086 6.395 6.536 0 10.888-3.801 10.888-6.82 0-1.822-1.547-2.854-2.915-3.284v.01zm1.908-5.092c-.766-.856-1.908-1.187-2.96-.962-.436.09-.706.511-.616.932.09.42.511.691.932.602.511-.105 1.067.044 1.442.465.376.421.466.977.316 1.473-.136.406.089.856.51.992.405.119.857-.105.992-.512.33-1.021.12-2.178-.646-3.035l.03.045zm2.418-2.195c-1.576-1.757-3.905-2.419-6.054-1.968-.496.104-.812.587-.706 1.081.104.496.586.813 1.082.707 1.532-.331 3.185.15 4.296 1.383 1.112 1.246 1.429 2.943.947 4.416-.165.48.106 1.007.586 1.157.479.165.991-.104 1.157-.586.675-2.088.241-4.478-1.338-6.235l.03.045z"/></svg></a><a class="cc-btn" title="邮件分享" aria-label="邮件分享" href="mailto:?subject=%E4%B8%8A%E7%BD%91%E6%8C%87%E5%8D%97%EF%BC%88%E4%B8%AD%E6%96%87%EF%BC%89%20-%20duanyll&amp;body=https%3A%2F%2Fduanyll.com%2Fwiki%2Fuestc-internet%2Fcn"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg></a><button type="button" class="cc-btn" title="复制链接" aria-label="复制链接" data-copy="https://duanyll.com/wiki/uestc-internet/cn" data-toast="复制成功"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13"/><path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11"/><path d="m9 15 6-6"/></svg></button><button type="button" class="cc-btn" title="打印" aria-label="打印" onclick="window.print()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg></button><a class="cc-btn" title="查看源码" aria-label="查看源码" href="https://github.com/duanyll/duanyll.com-hexo/blob/master/source/wiki/uestc-internet/cn.md" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg></a><a class="cc-star" href="https://github.com/duanyll/duanyll.com-hexo" target="_blank" rel="noopener" title="喜欢这个网站？在 GitHub 上给它一个 Star 吧！"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z"/></svg><span>Star</span><span class="count"></span></a></div><div class="cc-qr" hidden><img alt="" data-src="https://api.qrserver.com/v1/create-qr-code/?size=256x256&amp;data=https%3A%2F%2Fduanyll.com%2Fwiki%2Fuestc-internet%2Fcn"></div><div class="cc-mark cc-circles"><svg class="ico" viewBox="5.5 -3.5 64 64" fill="currentColor" aria-hidden="true"><path d="M37.441-3.5c8.951,0,16.572,3.125,22.857,9.372c3.008,3.009,5.295,6.448,6.857,10.314 c1.561,3.867,2.344,7.971,2.344,12.314c0,4.381-0.773,8.486-2.314,12.313c-1.543,3.828-3.82,7.21-6.828,10.143 c-3.123,3.085-6.666,5.448-10.629,7.086c-3.961,1.638-8.057,2.457-12.285,2.457s-8.276-0.808-12.143-2.429 c-3.866-1.618-7.333-3.961-10.4-7.027c-3.067-3.066-5.4-6.524-7-10.372S5.5,32.767,5.5,28.5c0-4.229,0.809-8.295,2.428-12.2 c1.619-3.905,3.972-7.4,7.057-10.486C21.08-0.394,28.565-3.5,37.441-3.5z M37.557,2.272c-7.314,0-13.467,2.553-18.458,7.657 c-2.515,2.553-4.448,5.419-5.8,8.6c-1.354,3.181-2.029,6.505-2.029,9.972c0,3.429,0.675,6.734,2.029,9.913 c1.353,3.183,3.285,6.021,5.8,8.516c2.514,2.496,5.351,4.399,8.515,5.715c3.161,1.314,6.476,1.971,9.943,1.971 c3.428,0,6.75-0.665,9.973-1.999c3.219-1.335,6.121-3.257,8.713-5.771c4.99-4.876,7.484-10.99,7.484-18.344 c0-3.543-0.648-6.895-1.943-10.057c-1.293-3.162-3.18-5.98-5.654-8.458C50.984,4.844,44.795,2.272,37.557,2.272z M37.156,23.187 l-4.287,2.229c-0.458-0.951-1.019-1.619-1.685-2c-0.667-0.38-1.286-0.571-1.858-0.571c-2.856,0-4.286,1.885-4.286,5.657 c0,1.714,0.362,3.084,1.085,4.113c0.724,1.029,1.791,1.544,3.201,1.544c1.867,0,3.181-0.915,3.944-2.743l3.942,2 c-0.838,1.563-2,2.791-3.486,3.686c-1.484,0.896-3.123,1.343-4.914,1.343c-2.857,0-5.163-0.875-6.915-2.629 c-1.752-1.752-2.628-4.19-2.628-7.313c0-3.048,0.886-5.466,2.657-7.257c1.771-1.79,4.009-2.686,6.715-2.686 C32.604,18.558,35.441,20.101,37.156,23.187z M55.613,23.187l-4.229,2.229c-0.457-0.951-1.02-1.619-1.686-2 c-0.668-0.38-1.307-0.571-1.914-0.571c-2.857,0-4.287,1.885-4.287,5.657c0,1.714,0.363,3.084,1.086,4.113 c0.723,1.029,1.789,1.544,3.201,1.544c1.865,0,3.18-0.915,3.941-2.743l4,2c-0.875,1.563-2.057,2.791-3.541,3.686 c-1.486,0.896-3.105,1.343-4.857,1.343c-2.896,0-5.209-0.875-6.941-2.629c-1.736-1.752-2.602-4.19-2.602-7.313 c0-3.048,0.885-5.466,2.658-7.257c1.77-1.79,4.008-2.686,6.713-2.686C51.117,18.558,53.938,20.101,55.613,23.187z"/></svg><svg class="ico" viewBox="5.5 -3.5 64 64" fill="currentColor" aria-hidden="true"><path d="M37.443-3.5c8.988,0,16.57,3.085,22.742,9.257C66.393,11.967,69.5,19.548,69.5,28.5c0,8.991-3.049,16.476-9.145,22.456 C53.879,57.319,46.242,60.5,37.443,60.5c-8.649,0-16.153-3.144-22.514-9.43C8.644,44.784,5.5,37.262,5.5,28.5 c0-8.761,3.144-16.342,9.429-22.742C21.101-0.415,28.604-3.5,37.443-3.5z M37.557,2.272c-7.276,0-13.428,2.553-18.457,7.657 c-5.22,5.334-7.829,11.525-7.829,18.572c0,7.086,2.59,13.22,7.77,18.398c5.181,5.182,11.352,7.771,18.514,7.771 c7.123,0,13.334-2.607,18.629-7.828c5.029-4.838,7.543-10.952,7.543-18.343c0-7.276-2.553-13.465-7.656-18.571 C50.967,4.824,44.795,2.272,37.557,2.272z M46.129,20.557v13.085h-3.656v15.542h-9.944V33.643h-3.656V20.557 c0-0.572,0.2-1.057,0.599-1.457c0.401-0.399,0.887-0.6,1.457-0.6h13.144c0.533,0,1.01,0.2,1.428,0.6 C45.918,19.5,46.129,19.986,46.129,20.557z M33.042,12.329c0-3.008,1.485-4.514,4.458-4.514s4.457,1.504,4.457,4.514 c0,2.971-1.486,4.457-4.457,4.457S33.042,15.3,33.042,12.329z"/></svg><svg class="ico" viewBox="5.5 -3.5 64 64" fill="currentColor" aria-hidden="true"><path d="M37.443-3.5c8.951,0,16.531,3.105,22.742,9.315C66.393,11.987,69.5,19.548,69.5,28.5c0,8.954-3.049,16.457-9.145,22.514 C53.918,57.338,46.279,60.5,37.443,60.5c-8.649,0-16.153-3.143-22.514-9.429C8.644,44.786,5.5,37.264,5.5,28.501 c0-8.723,3.144-16.285,9.429-22.685C21.138-0.395,28.643-3.5,37.443-3.5z M37.557,2.272c-7.276,0-13.428,2.572-18.457,7.715 c-5.22,5.296-7.829,11.467-7.829,18.513c0,7.125,2.59,13.257,7.77,18.4c5.181,5.182,11.352,7.771,18.514,7.771 c7.123,0,13.334-2.609,18.629-7.828c5.029-4.876,7.543-10.99,7.543-18.343c0-7.313-2.553-13.485-7.656-18.513 C51.004,4.842,44.832,2.272,37.557,2.272z M23.271,23.985c0.609-3.924,2.189-6.962,4.742-9.114 c2.552-2.152,5.656-3.228,9.314-3.228c5.027,0,9.029,1.62,12,4.856c2.971,3.238,4.457,7.391,4.457,12.457 c0,4.915-1.543,9-4.627,12.256c-3.088,3.256-7.086,4.886-12.002,4.886c-3.619,0-6.743-1.085-9.371-3.257 c-2.629-2.172-4.209-5.257-4.743-9.257H31.1c0.19,3.886,2.533,5.829,7.029,5.829c2.246,0,4.057-0.972,5.428-2.914 c1.373-1.942,2.059-4.534,2.059-7.771c0-3.391-0.629-5.971-1.885-7.743c-1.258-1.771-3.066-2.657-5.43-2.657 c-4.268,0-6.667,1.885-7.2,5.656h2.343l-6.342,6.343l-6.343-6.343L23.271,23.985L23.271,23.985z"/></svg></div></section></div>
+
+  </article>
+  
+<div class="related-wrap reveal" id="read-next"><section class="body"><div class="item" id="prev"></div><a class="item has-arrow" id="next" href="/wiki/uestc-internet/en"><span class="note">接下来阅读<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span><span class="title">Internet Guide (English)</span></a></section></div>
+
+  
+
+  <div class='related-wrap md-text reveal' id="comments">
+    <section class='header cmt-title cap'>
+      快来参与讨论吧
+    </section>
+    <section class='body cmt-body utterances'>
+      
+
+<!-- <svg class="loading" style="vertical-align: middle;fill: currentColor;overflow: hidden;" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2709"><path d="M832 512c0-176-144-320-320-320V128c211.2 0 384 172.8 384 384h-64zM192 512c0 176 144 320 320 320v64C300.8 896 128 723.2 128 512h64z" p-id="2710"></path></svg> -->
+
+<div id="utterances" repo="duanyll/duanyll.com-comment" issue-term="pathname" theme="switch" label="Comment" enabled="true" issue_term="pathname"></div>
+
+    </section>
+  </div>
+
+
+
+
+      
+      
+<footer class="page-footer reveal fs12"><hr><div class="sitemap"><div class="sitemap-group"><span class="fs14">博客</span><a href="/">近期</a><a href="/categories">分类</a><a href="/tags">标签</a><a href="/archives">归档</a></div><div class="sitemap-group"><span class="fs14">项目</span><a target="_blank" rel="noopener" href="https://github.com/duanyll">开源库</a><a href="/wiki/">文档</a><a target="_blank" rel="noopener" href="https://github.com/duanyll/scoop-bucket">Scoop Bucket</a></div><div class="sitemap-group"><span class="fs14">社交</span><a href="/about/#comments">留言板</a><a target="_blank" rel="noopener" href="https://netunion.org">NetUnion</a><a target="_blank" rel="noopener" href="https://www.travellings.cn/go.html">开往</a></div><div class="sitemap-group"><span class="fs14">更多</span><a href="/about">关于本站</a><a target="_blank" rel="noopener" href="https://github.com/duanyll/duanyll.com-hexo">GitHub 源码</a><a target="_blank" rel="noopener" href="https://duanyll.cloudflareaccess.com">Dashboard</a></div></div><div class="text"><p>本站主题受到 <a target="_blank" rel="noopener" href="https://github.com/xaoxuu/hexo-theme-stellar">Stellar</a> 和 <a target="_blank" rel="noopener" href="https://github.com/cworld1/astro-theme-pure">Pure</a> 的启发。 所有文章除特别声明外，均采用 <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> 许可协议，转载请注明出处。</p>
+</div></footer>
+
+      <div class='float-panel mobile-only blur' style='display:none'>
+  <button type='button' class='sidebar-toggle mobile' onclick='sidebar.toggle()'>
+    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+  </button>
+</div>
+
+    </div>
+  </div>
+  <div class='scripts'>
+    <script type="text/javascript">
+  const stellar = {
+    // 懒加载 css https://github.com/filamentgroup/loadCSS
+    loadCSS: (href, before, media, attributes) => {
+      var doc = window.document;
+      var ss = doc.createElement("link");
+      var ref;
+      if (before) {
+        ref = before;
+      } else {
+        var refs = (doc.body || doc.getElementsByTagName("head")[0]).childNodes;
+        ref = refs[refs.length - 1];
+      }
+      var sheets = doc.styleSheets;
+      if (attributes) {
+        for (var attributeName in attributes) {
+          if (attributes.hasOwnProperty(attributeName)) {
+            ss.setAttribute(attributeName, attributes[attributeName]);
+          }
+        }
+      }
+      ss.rel = "stylesheet";
+      ss.href = href;
+      ss.media = "only x";
+      function ready(cb) {
+        if (doc.body) {
+          return cb();
+        }
+        setTimeout(function () {
+          ready(cb);
+        });
+      }
+      ready(function () {
+        ref.parentNode.insertBefore(ss, before ? ref : ref.nextSibling);
+      });
+      var onloadcssdefined = function (cb) {
+        var resolvedHref = ss.href;
+        var i = sheets.length;
+        while (i--) {
+          if (sheets[i].href === resolvedHref) {
+            return cb();
+          }
+        }
+        setTimeout(function () {
+          onloadcssdefined(cb);
+        });
+      };
+      function loadCB() {
+        if (ss.addEventListener) {
+          ss.removeEventListener("load", loadCB);
+        }
+        ss.media = media || "all";
+      }
+      if (ss.addEventListener) {
+        ss.addEventListener("load", loadCB);
+      }
+      ss.onloadcssdefined = onloadcssdefined;
+      onloadcssdefined(loadCB);
+      return ss;
+    },
+
+    // 从 butterfly 和 volantis 获得灵感
+    loadScript: (src, opt) => new Promise((resolve, reject) => {
+      var script = document.createElement('script');
+      if (src.startsWith('/')){
+        // 主题自己的脚本带上版本号，见 scripts/helpers/asset_version.js
+        src = stellar.config.root + src.substring(1) + '?v=' + stellar.assetVersion;
+      }
+      script.src = src;
+      if (opt) {
+        for (let key of Object.keys(opt)) {
+          script[key] = opt[key]
+        }
+      } else {
+        // 默认异步，如果需要同步，第二个参数传入 {} 即可
+        script.async = true
+      }
+      script.onerror = reject
+      script.onload = script.onreadystatechange = function() {
+        const loadState = this.readyState
+        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+        script.onload = script.onreadystatechange = null
+        resolve()
+      }
+      document.head.appendChild(script)
+    }),
+
+    // https://github.com/jerryc127/hexo-theme-butterfly
+    jQuery: (fn) => {
+      if (typeof jQuery === 'undefined') {
+        stellar.loadScript(stellar.plugins.jQuery).then(fn)
+      } else {
+        fn()
+      }
+    }
+  };
+  stellar.version = '1.21.0';
+  stellar.assetVersion = '6f1d8b7a';
+  stellar.github = 'https://github.com/xaoxuu/hexo-theme-stellar/tree/1.21.0';
+  stellar.config = {
+    date_suffix: {
+      just: '刚刚',
+      min: '分钟前',
+      hour: '小时前',
+      day: '天前',
+      month: '个月前',
+    },
+    root : '/',
+    ghapi: 'https://api.github.com',
+  };
+
+  // required plugins (only load if needs)
+  stellar.plugins = {
+    jQuery: 'https://gcore.jsdelivr.net/npm/jquery@3.6.2/dist/jquery.min.js'
+  };
+
+  if ('local_search') {
+    stellar.search = {};
+    stellar.search.service = 'local_search';
+    if (stellar.search.service == 'local_search') {
+      let service_obj = Object.assign({}, {"field":"all","path":"/search.json","content":true,"sort":"-date"});
+      stellar.search[stellar.search.service] = service_obj;
+    }
+  }
+
+  // stellar js
+  stellar.plugins.stellar = Object.assign({"sites":"/js/plugins/sites.js","friends":"/js/plugins/friends.js","ghinfo":"/js/plugins/ghinfo.js","timeline":"/js/plugins/timeline.js","linkcard":"/js/plugins/linkcard.js","fcircle":"/js/plugins/fcircle.js","weibo":"/js/plugins/weibo.js","memos":"/js/plugins/memos.js"});
+
+  stellar.plugins.marked = Object.assign("https://cdn.bootcdn.net/ajax/libs/marked/4.0.18/marked.min.js");
+  // optional plugins
+  if ('false' == 'true') {
+    stellar.plugins.lazyload = Object.assign({"enable":false,"js":"https://gcore.jsdelivr.net/npm/vanilla-lazyload@17.8.3/dist/lazyload.min.js","transition":"blur"});
+  }
+  if ('' == 'true') {
+    stellar.plugins.scrollreveal = Object.assign({"enable":null,"js":"https://gcore.jsdelivr.net/npm/scrollreveal@4.0.9/dist/scrollreveal.min.js","distance":"8px","duration":500,"interval":100,"scale":1});
+  }
+  if ('true' == 'true') {
+    stellar.plugins.preload = Object.assign({"enable":true,"service":"flying_pages","instant_page":"https://gcore.jsdelivr.net/gh/volantis-x/cdn-volantis@4.1.2/js/instant_page.js","flying_pages":"https://gcore.jsdelivr.net/gh/gijo-varghese/flying-pages@2.1.2/flying-pages.min.js"});
+  }
+  if ('true' == 'true') {
+    stellar.plugins.fancybox = Object.assign({"enable":true,"js":"https://gcore.jsdelivr.net/npm/@fancyapps/ui@4.0/dist/fancybox.umd.js","css":"https://gcore.jsdelivr.net/npm/@fancyapps/ui@4.0/dist/fancybox.css","selector":".md-text.content img:not(.article-footer img)"});
+  }
+  if ('false' == 'true') {
+    stellar.plugins.heti = Object.assign({"enable":false,"css":"https://unpkg.com/heti@0.9.2/umd/heti.min.css","js":"https://unpkg.com/heti@0.9.2/umd/heti-addon.min.js"});
+  }
+  if ('true' == 'true') {
+    stellar.plugins.copycode = Object.assign({"enable":true,"js":"/js/plugins/copycode.js","default_text":"Copy","success_text":"Copied"});
+  }
+  if ('true' == 'true') {
+    stellar.plugins.plot = Object.assign({"enable":true,"js":"/js/plugins/plot.js","plotly":"https://gcore.jsdelivr.net/npm/plotly.js-dist-min@4.1.1/plotly.min.js"});
+  }
+</script>
+
+<!-- required -->
+
+  <script src="/js/main.js?v=6f1d8b7a" async></script>
+
+
+<!-- optional -->
+
+  <script>
+  function loadUtterances() {
+    const els = document.querySelectorAll("#comments #utterances");
+    if (els.length === 0) return;
+    els.forEach((el, i) => {
+      try {
+        el.innerHTML = '';
+      } catch (error) {
+        console.error(error);
+      }
+      var script = document.createElement('script');
+      script.src = 'https://utteranc.es/client.js';
+      script.async = true;
+      for (let key of Object.keys(el.attributes)) {
+        let attr = el.attributes[key];
+        if (['class', 'id'].includes(attr.name) === false) {
+          var name = attr.name;
+          var value = attr.value;
+          if (name == 'theme' && value == 'switch') {
+            value = window.currentTheme == 'dark' ? 'github-dark' : 'github-light';
+          }
+          script.setAttribute(name, value);
+        }
+      }
+      el.appendChild(script);
+    });
+  }
+  window.addEventListener('DOMContentLoaded', (event) => {
+      loadUtterances();
+  });
+</script>
+
+
+
+
+<!-- inject -->
+
+
+  </div>
+</body>
+</html>

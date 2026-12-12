@@ -1,0 +1,500 @@
+
+<!DOCTYPE html>
+<html lang='zh-CN'>
+
+<head>
+  <meta name="generator" content="Hexo 8.1.2">
+  <meta name="hexo-theme" content="https://github.com/xaoxuu/hexo-theme-stellar/tree/1.21.0">
+  <meta charset="utf-8">
+  
+
+  <meta http-equiv='x-dns-prefetch-control' content='on' />
+  <link rel='dns-prefetch' href='https://gcore.jsdelivr.net'>
+  <link rel="preconnect" href="https://gcore.jsdelivr.net" crossorigin>
+  <link rel='dns-prefetch' href='//unpkg.com'>
+
+  <meta name="renderer" content="webkit">
+  <meta name="force-rendering" content="webkit">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+  <meta name="HandheldFriendly" content="True" >
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="theme-color" content="#f8f8f8">
+
+  
+  
+  <title>NFS 日志图鉴：NFS 日志图鉴 - 客户端 RPC 与会话 - duanyll</title>
+
+  
+    <meta name="description" content="这一页是 NFS 客户端 sunrpc 和 NFSv4 状态机打出的日志，TCP 和 RDMA 都适用。B2、B3 不是内核主动打印的，内容来自 debugfs，见各条说明。环境和缩写见总览。 B1 nfs: server X not responding, still trying &#x2F; timed out &#x2F; OK 2026-06-01T16:32:44+08:00 villa-Super-Se">
+<meta property="og:type" content="website">
+<meta property="og:title" content="NFS 日志图鉴 - 客户端 RPC 与会话">
+<meta property="og:url" content="https://duanyll.com/wiki/nfs-logs/client">
+<meta property="og:site_name" content="duanyll">
+<meta property="og:description" content="这一页是 NFS 客户端 sunrpc 和 NFSv4 状态机打出的日志，TCP 和 RDMA 都适用。B2、B3 不是内核主动打印的，内容来自 debugfs，见各条说明。环境和缩写见总览。 B1 nfs: server X not responding, still trying &#x2F; timed out &#x2F; OK 2026-06-01T16:32:44+08:00 villa-Super-Se">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-12T06:22:30.773Z">
+<meta property="article:modified_time" content="2026-12-12T06:22:30.773Z">
+<meta property="article:author" content="duanyll">
+<meta name="twitter:card" content="summary">
+  
+  
+  
+  
+
+  <!-- feed -->
+  
+    <link rel="alternate" href="/atom.xml" title="duanyll" type="application/atom+xml">
+  
+
+  <link rel="preload" href="/fonts/red-hat-display/red-hat-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+  
+    <link rel="stylesheet" href="/css/main.css?v=6f1d8b7a">
+  
+
+  
+    <link rel="shortcut icon" href="https://cdn.duanyll.com/favicon.ico">
+  
+
+  
+
+  
+
+
+  
+
+  
+    <script>
+      var darkmodeSettings = localStorage.getItem('darkmode') || 'auto';
+      var enableDarkmode = darkmodeSettings == 'true' 
+        || (darkmodeSettings == 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      if (enableDarkmode) {
+        document.documentElement.classList.add('global-darkmode');
+      }
+      window.currentTheme = enableDarkmode ? 'dark' : 'light';
+      // 侧栏的明暗开关按这个属性显示对应的图标
+      document.documentElement.dataset.darkmode = darkmodeSettings;
+    </script>
+  
+</head>
+
+<body class="accent-scope" style="--accent-h:188.7">
+  <script>
+    // 侧栏搜索框下面的彩线（css/_layouts/widgets/search.styl）。要赶在侧栏画出来之前跑：
+    // 把上一页彩线的状态写成这一页过渡的起点，再按时钟定流动的相位，翻页前后就接得上。
+    // 会话存储里记的是色相，空串表示彩虹。
+    (function () {
+      var root = document.documentElement.style;
+      var hue = document.body.style.getPropertyValue('--accent-h').trim();
+      root.setProperty('--line-delay', -(Date.now() % 10000) + 'ms'); // 周期和样式表里的 $line-period 一致
+      try {
+        var prev = sessionStorage.getItem('line') || '';
+        if (prev !== '') {
+          root.setProperty('--line-from-t', 1);
+          // 两页都有强调色时，起点取离这一页色相近的那个角度，转的时候走近路
+          root.setProperty('--line-from-h', hue === '' ? prev : Math.round(+hue + ((prev - hue) % 360 + 540) % 360 - 180));
+        }
+        sessionStorage.setItem('line', hue);
+        // 从往返缓存里回来的页面不会重新跑这段脚本，显示出来时再记一遍
+        addEventListener('pageshow', function () { sessionStorage.setItem('line', hue); });
+      } catch (e) {}
+    })();
+  </script>
+  <div class='wash' aria-hidden='true'></div>
+  
+
+
+
+
+  <div class='l_body' id='start'>
+    <aside class='l_left' layout='wiki'>
+    
+
+  
+
+
+
+
+<div class="widgets"><widget class="widget-wrapper logo-wrap wiki"><div class="widget-body"><a class="wiki-home cap has-arrow" href="/"><svg class="arrow back" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>所有 Wiki</a><a class="title" href="/wiki/nfs-logs/overview"><div class="main" ff="title">NFS 日志图鉴</div><div class="sub cap">by duanyll</div></a></div></widget>
+<widget class="widget-wrapper search"><div class="widget-body"><div class="search-wrapper" id="search"><form class="search-form"><input type="text" class="search-input" id="search-input" data-filter="/wiki/nfs-logs/" placeholder="文章搜索"><svg class="ico search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg></form><div id="search-result"></div><div class="search-no-result">没有找到内容！</div></div></div></widget>
+
+
+
+
+<widget class="widget-wrapper toc multi" id="data-toc"><div class="widget-body fs14"><div class="doc-tree"><a class="doc-tree-link" href="/wiki/nfs-logs/overview#start"><span class="toc-text">NFS 日志图鉴 - 总览</span></a></div><div class="doc-tree"><a class="doc-tree-link" href="/wiki/nfs-logs/rdma"><span class="toc-text">NFS 日志图鉴 - RDMA 传输层</span></a></div><div class="doc-tree active"><a class="doc-tree-link active" href="/wiki/nfs-logs/client"><span class="toc-text">NFS 日志图鉴 - 客户端 RPC 与会话</span></a><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#b1"><span class="toc-text">B1 nfs: server X not responding, still trying &#x2F; timed out &#x2F; OK</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#b2"><span class="toc-text">B2 a:rpc_prepare_task [sunrpc] q:ForeChannel Slot table</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#b3"><span class="toc-text">B3 a:call_start [sunrpc] q:delayq</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#b4"><span class="toc-text">B4 nfs4_sequence_done: error&#x3D;-10063 (SEQ_MISORDERED)</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#b5"><span class="toc-text">B5 nfs4_schedule_state_manager: kthread_run: -4</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#b6"><span class="toc-text">B6 NFS: state manager: check lease failed on NFSv4 server X with error 13</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#b7"><span class="toc-text">B7 SUNRPC: reached max allowed number (1) did not add transport to server</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#b8"><span class="toc-text">B8 NFS: nfs4_handle_delegation_recall_error: unhandled error -512.</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#b9"><span class="toc-text">B9 Callback slot table overflowed</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#b10"><span class="toc-text">B10 RPC: Could not send backchannel reply error: -5</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#b11"><span class="toc-text">B11 refcount_warn_saturate ← nfs_start_delegation_return_locked</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#b12"><span class="toc-text">B12 NFS: 192.168.6.110: lost 1 locks</span></a></li></ol></div><div class="doc-tree"><a class="doc-tree-link" href="/wiki/nfs-logs/hung-task"><span class="toc-text">NFS 日志图鉴 - hung task 和 D 态栈</span></a></div><div class="doc-tree"><a class="doc-tree-link" href="/wiki/nfs-logs/server"><span class="toc-text">NFS 日志图鉴 - 服务端 nfsd 与 ZFS</span></a></div><div class="doc-tree"><a class="doc-tree-link" href="/wiki/nfs-logs/disk"><span class="toc-text">NFS 日志图鉴 - 硬盘</span></a></div><div class="doc-tree"><a class="doc-tree-link" href="/wiki/nfs-logs/iommu"><span class="toc-text">NFS 日志图鉴 - IOMMU</span></a></div><div class="doc-tree"><a class="doc-tree-link" href="/wiki/nfs-logs/downstream"><span class="toc-text">NFS 日志图鉴 - 下游症状和噪声</span></a></div></div></widget>
+
+
+
+<widget class="widget-wrapper related"><div class="widget-header cap dis-select"><span class="name">更多「文档」</span></div><div class="widget-body related-posts"><a class="item wiki" href="/wiki/uestc-internet/cn"><span class="title">UESTC 上网指南</span><span class="excerpt">电子科技大学清水河校区教学区和生活区网络使用指南。</span></a></div></widget>
+</div>
+
+
+    </aside>
+    <div class='l_main'>
+      
+
+      
+        
+
+  
+  
+<div class="bread-nav fs12"><div class="left"><div id="breadcrumb"><a class="cap breadcrumb" id="home" href="/">主页</a><span class="sep"></span><a class="cap breadcrumb" id="menu" href="/wiki/">Wiki</a><span class="sep"></span><a class="cap breadcrumb" id="proj" href="/wiki/nfs-logs/overview">NFS 日志图鉴</a></div><div id="post-meta">
+    <span>更新于&nbsp;<time datetime="2026-12-12T06:22:30.773Z">2026-12-12</time></span>
+    </div></div></div>
+
+  <article class='md-text content wiki'>
+  <h1 class="article-title"><span>NFS 日志图鉴 - 客户端 RPC 与会话</span></h1>
+  <p>这一页是 NFS 客户端 sunrpc 和 NFSv4 状态机打出的日志，TCP 和 RDMA 都适用。B2、B3 不是内核主动打印的，内容来自 debugfs，见各条说明。环境和缩写见<a href="/wiki/nfs-logs/overview">总览</a>。</p>
+<h2 id="b1">B1 <code>nfs: server X not responding, still trying</code> / <code>timed out</code> / <code>OK</code></h2>
+<div class="sourceCode" id="cb1" data-lang="text"><pre class="sourceCode default"><code class="sourceCode default"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>2026-06-01T16:32:44+08:00 villa-Super-Server-33 kernel: nfs: server 192.168.6.110 not responding, still trying</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>2026-06-01T16:33:19+08:00 villa-Super-Server-33 kernel: nfs: server 192.168.6.110 not responding, timed out</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>2026-06-01T16:36:19+08:00 villa-Super-Server-33 kernel: rpc_check_timeout: 20 callbacks suppressed</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>2026-06-01T16:39:54+08:00 villa-Super-Server-33 kernel: nfs: server 192.168.6.110 OK</span></code></pre></div>
+<p>一个 RPC 在一个大超时周期里没收到回复，就会打这一行。周期长短由挂载参数 timeo 和 retrans 决定，我们的 TCP 挂载是几分钟。</p>
+<ul>
+<li><code>still trying</code>：hard 挂载上的普通请求，会一直重试。</li>
+<li><code>timed out</code>：在 hard 挂载上，来自那些本来就允许超时放弃的后台 RPC，比如续租、状态恢复、委派归还（内核里带 <code>RPC_TASK_TIMEOUT</code> 标志的那些），不代表应用的 read、write 返回了错误。</li>
+<li><code>OK</code>：之后第一个回复到了。多台客户端同一秒打 OK，说明是服务端那边的事件。</li>
+<li><code>rpc_check_timeout: N callbacks suppressed</code>：这类消息被限流掉的条数。</li>
+</ul>
+<p>这是自愈的停顿。我们所有 not responding 到 OK 的窗口，原因都在服务端：I/O 饱和（月度 scrub，或者随机小读把 raidz2 打满），或者服务端重启、IP 被别的机器接管。7 月以后它全部指向 node36，全部等到了 OK。看到它就去服务端看 <code>/proc/pressure/io</code> 和 nfsd 的栈（<a href="/wiki/nfs-logs/server#d1">D1</a>）。</p>
+<p>反过来，我们所有的永久挂死都没有 not responding：传输层一切正常，RPC 卡在客户端内部。只有 hung task、始终没有 not responding 的，去查 <a href="#b2">B2</a>、<a href="#b3">B3</a>。</p>
+<h2 id="b2">B2 <code>a:rpc_prepare_task [sunrpc] q:ForeChannel Slot table</code></h2>
+<div class="sourceCode" id="cb2" data-lang="text"><pre class="sourceCode default"><code class="sourceCode default"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>2026-06-12T18:29:20+08:00 villa-Super-Server-33 kernel: 57548 c084      0 c277f80b        0        0 cd6be083 nfsv4 GETATTR a:rpc_prepare_task [sunrpc] q:ForeChannel Slot table</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>2026-06-12T18:29:20+08:00 villa-Super-Server-33 kernel: 32185 c005      0 4fad1ab7        0        0 ed75fa77 nfsv4 COMMIT a:rpc_prepare_task [sunrpc] q:ForeChannel Slot table</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>2026-06-12T18:29:20+08:00 villa-Super-Server-33 kernel: 32276 5085      0 4fad1ab7        0        0 b6a5e0f1 nfsv4 DELEGRETURN a:rpc_prepare_task [sunrpc] q:ForeChannel Slot table</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>2026-06-12T18:29:20+08:00 villa-Super-Server-33 kernel:  1035 5285      0 897f8f67        0        0  f8be518 nfsv4 SEQUENCE a:rpc_prepare_task [sunrpc] q:ForeChannel Slot table</span></code></pre></div>
+<p>这些行内核不会主动打印。内容来自 <code>/sys/kernel/debug/sunrpc/rpc_clnt/&lt;n&gt;/tasks</code>，当时我们把它写进了 kmsg，所以带着 <code>kernel:</code> 前缀。客户端是 node33（6.12.85），RDMA 和纯 TCP 上都见过：6/12 node33 走 RDMA，181 个任务里有 130 个卡在这里。6/17 node35 走纯 TCP。</p>
+<p>每行是一个 rpc_task，最要紧的是最后两段：<code>a:</code> 是下一步要执行的状态机函数，<code>q:</code> 是它睡在哪个等待队列上。<code>a:rpc_prepare_task q:ForeChannel Slot table</code> 表示这个任务还没拿到会话 slot，排在 fore channel 的 slot 表上。</p>
+<p>连 SEQUENCE 这种恢复流程自己发的探针都排在这里，说明 slot 表处于 draining 状态，在等一次永远结束不了的会话恢复，已经死锁了。这时 <code>/sys/kernel/debug/sunrpc/rpc_xprt/*/info</code> 显示 <code>state: 0x12</code>（CONNECTED|BOUND），服务端那边这个客户端的租约也还活着。</p>
+<p>这是永久挂死的签名，不会自愈，只能重启，方法见<a href="/wiki/nfs-logs/overview#reboot">总览</a>。</p>
+<h2 id="b3">B3 <code>a:call_start [sunrpc] q:delayq</code></h2>
+<div class="sourceCode" id="cb3" data-lang="text"><pre class="sourceCode default"><code class="sourceCode default"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>2026-06-12T18:29:20+08:00 villa-Super-Server-33 kernel: 32064 c005      0 4fad1ab7        0     2524 29a5c838 nfsv4 WRITE a:call_start [sunrpc] q:delayq</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>2026-06-12T18:29:20+08:00 villa-Super-Server-33 kernel: 32005 c085      0 4fad1ab7        0     2524 2e1becc9 nfsv4 OPEN_NOATTR a:call_start [sunrpc] q:delayq</span></code></pre></div>
+<p>来源同 <a href="#b2">B2</a>。任务被 <code>rpc_delay</code> 挂在 delayq 上，定时器到点后回到 <code>call_start</code> 重发。我们见过的几次：</p>
+<ul>
+<li>6/12 node33，RDMA，51 个任务；</li>
+<li>6/22 node32，Ubuntu 6.8，TCP，5 个 WRITE；</li>
+<li>6/28 node35，6.12.85，TCP，2 个 WRITE。</li>
+</ul>
+<p>两种不同的死法在这里长得一模一样：</p>
+<ol type="1">
+<li>定时器不再触发。6/12 那 51 个任务的 8 秒退避，过了 90 分钟也没醒，这是 xprtrdma 丢了唤醒。6/22 node32 的 5 个 WRITE 一直没发出去，进程的 <code>write_bytes</code> 30 分钟不变。</li>
+<li>定时器准点触发，请求真的发了出去，服务端真的回了错，任务又被挂回来。这就是 6/28 的 SEQ_MISORDERED 活锁，见 <a href="#b4">B4</a>。</li>
+</ol>
+<p>区分方法是隔几秒采两次。第 6 列是剩余超时（jiffies），如果它倒数到底后又重置，而且 mountstats 里这个操作的 errors 在涨，就是活锁，可以用 B4 的 expire 救回来。数值冻住不动，就是丢了唤醒，只能重启。</p>
+<h2 id="b4">B4 <code>nfs4_sequence_done: error=-10063 (SEQ_MISORDERED)</code></h2>
+<div class="sourceCode" id="cb4" data-lang="text"><pre class="sourceCode default"><code class="sourceCode default"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a># node35 tracepoint（nfs4_sequence_done、rpc_task_end、xprt_transmit、rpc_stats_latency），2026-06-28</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a># 手抄自当时的记录，... 是记录时省略的字段</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>xprt_transmit:     task:0000bf3a@1 xid=... seqno=0 status=0</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>rpc_task_end:      task:0000bf3b@1 ... runstate=RUNNING|ACTIVE status=-10063 action=rpc_exit_task</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>rpc_stats_latency: task:0000bf3b@1 nfsv4 WRITE backlog=15103041 rtt=1152 execute=15104212</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>nfs4_sequence_done: error=-10063 (SEQ_MISORDERED) session=0x39186e25 slot_nr=10 seq_nr=1 highest_slotid=0 target_highest_slotid=0</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>nfs4_sequence_done: error=-10063 (SEQ_MISORDERED) session=0x39186e25 slot_nr=11 seq_nr=1 highest_slotid=0 target_highest_slotid=0</span></code></pre></div>
+<p>客户端 node35（Debian 13，6.12.85），纯 TCP，nconnect=4，服务端是 node36（PVE 9，7.0.2）。当时是一个普通的扩散模型训练在写 checkpoint，没有 agent，没有委派，也没有 RDMA。dmesg 里只留下一串 <a href="/wiki/nfs-logs/hung-task#c3">C3</a> 那样的 hung task，这几行是事后打开 tracepoint 才看到的。</p>
+<p>服务端说 slot 10、11 的 seqid 乱序（NFS4ERR_SEQ_MISORDERED 就是 10063）。6.12 客户端在 <code>nfs41_sequence_process</code> 里只做一件事：把 seq_nr 设回已发送过的最大值，<code>rpc_delay</code> 15 秒，再重发。它有一条发 solo SEQUENCE 自愈的分支，条件是 seq_nr 比 last_acked 大 1 以上。新启用的 slot 是 seq_nr=1、last_acked=0，差值正好是 1，进不了这个分支。这条代码路径上也到不了会话恢复。于是每 15 秒一轮，永远停不下来。<code>backlog=15103041</code>（微秒）就是那 15 秒。</p>
+<p>源头在服务端：</p>
+<ol type="1">
+<li>6.14 起，nfsd 在内存回收时会缩小会话的 slot 数，通告给客户端的 target 变小（这里是 <code>target_highest_slotid=0</code>）；</li>
+<li>客户端随即释放高位 slot；</li>
+<li>之后突发写入，客户端重新启用这些 slot，seq_nr 从 1 开始；</li>
+<li>服务端那一侧没有把它们当新 slot 处理，于是回了 SEQ_MISORDERED。</li>
+</ol>
+<p>这是永久挂死（活锁）。不用重启就能救：在服务端执行 <code>echo expire &gt; /proc/fs/nfsd/clients/&lt;id&gt;/ctl</code>，客户端几秒内会重建会话。根治是让服务端不再缩减 slot，我们给 nfsd 打了补丁，让 <code>reduce_session_slots()</code> 直接返回，经过见<a href="/2026/12/1/NFS-Saga/#补丁">这篇文章</a>。服务端看到的样子见 <a href="/wiki/nfs-logs/server#d10">D10</a>。</p>
+<h2 id="b5">B5 <code>nfs4_schedule_state_manager: kthread_run: -4</code></h2>
+<div class="sourceCode" id="cb5" data-lang="text"><pre class="sourceCode default"><code class="sourceCode default"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>2026-06-19T12:57:55+08:00 villa-Super-Server-33 kernel: nfs4_schedule_state_manager: kthread_run: -4</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>2026-06-21T10:30:13+08:00 villa-Super-Server-33 kernel: nfs4_schedule_state_manager: kthread_run: -4</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>2026-06-22T16:50:38+08:00 villa-Super-Server-33 kernel: nfs4_schedule_state_manager: kthread_run: -4</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>2026-06-22T22:33:56+08:00 villa-Super-Server-33 kernel: nfs4_schedule_state_manager: kthread_run: -4</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>2026-06-22T23:01:41+08:00 villa-Super-Server-33 kernel: nfs4_schedule_state_manager: kthread_run: -4</span></code></pre></div>
+<p>客户端要做 NFSv4 状态恢复时，会在当前进程的上下文里调用 <code>kthread_run</code> 创建状态管理线程。如果这个进程恰好收到了 SIGKILL，<code>kthread_create</code> 里的 <code>wait_for_completion_killable</code> 会被打断，返回 -EINTR（-4），恢复线程就没创建出来。这一轮恢复就此作废，等着恢复的请求只能等下一次别的事件再触发。</p>
+<p>我们只在 node33（Debian 13，6.12.85，/home 已经走 TCP）上见过，一共 7 次。其中 6/19 到 6/22 有 5 次，6/23 11:37 /home 整体挂死。</p>
+<p>这是永久挂死的前兆。出现一次就说明这台机器上有进程在 NFS 状态恢复途中被 SIGKILL。我们见到它的那段时间，SIGKILL 主要来自 agent harness 超时清理子进程，OOM killer 也会造成同样的结果。</p>
+<h2 id="b6">B6 <code>NFS: state manager: check lease failed on NFSv4 server X with error 13</code></h2>
+<div class="sourceCode" id="cb6" data-lang="text"><pre class="sourceCode default"><code class="sourceCode default"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>2026-05-12T21:04:15+0800 villa-Super-Server-17 kernel: NFS: state manager: check lease failed on NFSv4 server 192.168.6.110 with error 13</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>2026-06-20T06:19:55+0800 villa-Super-Server-13 kernel: NFS: state manager: check lease failed on NFSv4 server 192.168.6.111 with error 13</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>2026-06-20T06:19:56+0800 villa-Super-Server-13 kernel: NFS: state manager: check lease failed on NFSv4 server 192.168.6.111 with error 13</span></code></pre></div>
+<p>状态管理器检查租约时拿到 error 13，也就是 EACCES：服务端拒绝了这个客户端的请求。可能是 RPC 层的认证被拒，也可能是 NFS 层回了 NFS4ERR_ACCESS，这一行分不出来。状态管理器失败后睡 1 秒再试，没有次数上限，所以约每秒一行。</p>
+<p>我们见过两种情形：</p>
+<ol type="1">
+<li>5/12 21:04，旧 TrueNAS 的 IP（.110）切到 node36，nfsd 刚启动。几台客户端各打了约 20 条，20 秒内恢复。</li>
+<li>node13、node22、node25、node28 对已经不再提供服务的 node11（.111）连着刷了几天到几周。node13 一台机器 9 天刷了 69 万行 journald，kern.log 另有 220 万行。</li>
+</ol>
+<p>第一种会自愈。第二种是无限重试，日志洪水会把 journald 里同期的其他证据挤掉，node13、node22 的 hung task 记录就是这样丢的。</p>
+<p>服务端刚启动的，等导出加载完就好。服务端是故意下线的，就在客户端 <code>umount -f -l</code> 掉这个挂载，再清掉 fstab 和 automount。撤掉一台 NFS 服务端之前，最好先把客户端卸干净。</p>
+<h2 id="b7">B7 <code>SUNRPC: reached max allowed number (1) did not add transport to server</code></h2>
+<div class="sourceCode" id="cb7" data-lang="text"><pre class="sourceCode default"><code class="sourceCode default"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>2026-06-08T19:54:16+08:00 villa-Super-Server-33 kernel: SUNRPC: reached max allowed number (1) did not add transport to server: 192.168.6.110</span></code></pre></div>
+<p>NFSv4.1 发现两个地址属于同一台服务器（session trunking），想把新地址加成一条额外的传输，但 <code>max_connect</code> 默认是 1，于是不加。打出来的是原有那条传输的地址。</p>
+<p>我们这里 node36 同时持有旧 cold1 的 .110 和自己的 .136，后挂上的 .136 挂载被并进了 .110 的会话，node32 到 node36 的流量因此一直走旧 IP。这是良性噪声。如果不想让两个地址合并，就别让同一台服务器在同一网段对同一批客户端暴露两个 IP。</p>
+<h2 id="b8">B8 <code>NFS: nfs4_handle_delegation_recall_error: unhandled error -512.</code></h2>
+<div class="sourceCode" id="cb8" data-lang="text"><pre class="sourceCode default"><code class="sourceCode default"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>2026-05-19T09:32:43+08:00 villa-Super-Server-33 kernel: NFS: nfs4_handle_delegation_recall_error: unhandled error -512.</span></code></pre></div>
+<p>node33（6.12.85）的 /home 经 RDMA 挂在 node23（6.17）上，当时服务端还开着写委派。服务端召回委派时，客户端要把委派覆盖的 open、lock 换成真正的服务端状态，这个 RPC 被信号打断了（-512 是 ERESTARTSYS）。这个函数的 switch 里没有对应分支，打一行日志就把错误返回上去。</p>
+<p>它和 <a href="#b5">B5</a> 同源，都是进程在 NFS 状态切换的中途被杀，本身不会让挂载挂死。服务端内核 6.6 起默认发写委派，用不上可以 <code>sysctl fs.leases-enable=0</code> 关掉。我们关掉以后，挂死照样发生。</p>
+<h2 id="b9">B9 <code>Callback slot table overflowed</code></h2>
+<div class="sourceCode" id="cb9" data-lang="text"><pre class="sourceCode default"><code class="sourceCode default"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>2026-05-18T07:10:12+0000 villa-super-server-34 kernel: Callback slot table overflowed</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>2026-05-18T07:10:12+0000 villa-super-server-34 kernel: Callback slot table overflowed</span></code></pre></div>
+<p>Linux 客户端的 backchannel 只有 1 个回调 slot（<code>NFS41_BC_MAX_CALLBACKS</code> 是 1）。服务端在上一个回调（比如 CB_RECALL）还没结束时又发来一个，客户端找不到空闲的 backchannel 请求，打这一行，然后关掉这条 TCP 连接，等服务端重连后重发。</p>
+<p>我们在 node34（Ubuntu 6.8）走 TCP 挂 node36（7.0.2）时见过，当时服务端开着写委派。它会自愈，但会在流量进行中拆一次连接。关掉委派能大幅减少回调，见 <a href="#b8">B8</a>。</p>
+<h2 id="b10">B10 <code>RPC: Could not send backchannel reply error: -5</code></h2>
+<div class="sourceCode" id="cb10" data-lang="text"><pre class="sourceCode default"><code class="sourceCode default"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>2026-04-24T22:15:32+08:00 villa-Super-Server-33 kernel: RPC: Could not send backchannel reply error: -5</span></code></pre></div>
+<p>客户端处理完一个服务端回调，回复没发出去（-5 是 EIO，那一刻传输是坏的），只能丢掉，等服务端重连后重发。服务端那边，回调一直失败就会把这个客户端的 callback 标成 DOWN，并在 SEQUENCE 回复里带上 <code>SEQ4_STATUS_CB_PATH_DOWN</code>，客户端看到后会重新绑定连接（BIND_CONN_TO_SESSION）。</p>
+<p>我们在 node33（6.12.74 inbox）走 RDMA 挂 node23 时见过一次，是刷完固件重启后约 1.5 小时。单条可以忽略，成片出现时去服务端看 <a href="/wiki/nfs-logs/server#d10">D10</a> 里的 callback state。</p>
+<h2 id="b11">B11 <code>refcount_warn_saturate</code> ← <code>nfs_start_delegation_return_locked</code></h2>
+<div class="sourceCode" id="cb11" data-lang="text"><pre class="sourceCode default"><code class="sourceCode default"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a># WARNING 头一行没有逐字保留下来，下面是同一秒的栈帧</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>2026-01-23T23:55:36+0000 villa-super-server-32 kernel:  nfs_start_delegation_return_locked+0xb5/0xc0 [nfsv4]</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>2026-01-23T23:55:36+0000 villa-super-server-32 kernel:  nfs4_inode_return_delegation+0x20/0xc0 [nfsv4]</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>2026-01-23T23:55:36+0000 villa-super-server-32 kernel:  nfs4_proc_remove+0x11e/0x130 [nfsv4]</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>2026-01-23T23:55:36+0000 villa-super-server-32 kernel:  nfs_safe_remove+0x85/0x1f0 [nfs]</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>2026-01-23T23:55:36+0000 villa-super-server-32 kernel:  nfs_unlink+0x88/0x1d0 [nfs]</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a># 同一秒的第二份 WARNING：</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>2026-01-23T23:55:36+0000 villa-super-server-32 kernel:  nfs_put_delegation+0x7e/0x90 [nfsv4]</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>2026-01-23T23:55:36+0000 villa-super-server-32 kernel:  nfs_end_delegation_return+0xc9/0x170 [nfsv4]</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>2026-01-23T23:55:36+0000 villa-super-server-32 kernel:  nfs4_inode_return_delegation+0x8e/0xc0 [nfsv4]</span></code></pre></div>
+<p>WARNING 头一行的位置是 <code>lib/refcount.c</code> 里的 <code>refcount_warn_saturate</code>。unlink 之前要先归还这个文件的委派，归还路径上委派对象的引用计数出了错，同一秒在 start 和 end 两处各报一次。这是客户端委派代码的 bug，我们在 node32（Ubuntu 6.8，DOCA DKMS）上只见过这一次，没有后续影响。</p>
+<h2 id="b12">B12 <code>NFS: 192.168.6.110: lost 1 locks</code></h2>
+<div class="sourceCode" id="cb12" data-lang="text"><pre class="sourceCode default"><code class="sourceCode default"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>2026-03-13T10:50:51+0000 villa-super-server-32 kernel: NFS: 192.168.6.110: lost 1 locks</span></code></pre></div>
+<p>状态恢复之后，有 1 把 POSIX 锁没能重新拿回来。应用以为自己还拿着这把锁，实际已经丢了。客户端会给这把锁标上 lost，之后用它做的 I/O 返回 EIO。nfs 模块参数 <code>recover_lost_locks</code> 默认是关的，不会再去抢回来。</p>
+<p>我们在 node32（Ubuntu 6.8）走 TCP 挂旧 TrueNAS（.110）时见过，当时 TrueNAS 整个池停滞（<a href="/wiki/nfs-logs/server#d2">D2</a>）。这是服务端问题的后果，有数据一致性风险。看到它，就去查当时是什么程序持着锁（SQLite、git 的 index.lock 之类），检查它的数据。</p>
+
+  
+  
+<div class="article-footer"><section class="copyright-card" style="--marks:3"><div class="cc-title">NFS 日志图鉴 - 客户端 RPC 与会话</div><button type="button" class="cc-url" data-copy="https://duanyll.com/wiki/nfs-logs/client" data-toast="复制成功" title="复制链接">https://duanyll.com/wiki/nfs-logs/client</button><dl class="cc-meta"><div><dt>作者</dt><dd>duanyll</dd></div><div><dt>更新于</dt><dd><time datetime="2026-12-12T06:22:30.773Z">2026-12-12</time></dd></div><div><dt>许可协议</dt><dd><a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="license noopener" title="本文采用 署名-相同方式共享 4.0 国际 许可协议，转载请注明出处。">CC BY-SA 4.0</a></dd></div></dl><div class="cc-actions dis-select"><button type="button" class="cc-btn" title="微信扫码" aria-label="微信扫码" data-qr><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></svg></button><a class="cc-btn" title="分享到微博" aria-label="分享到微博" href="https://service.weibo.com/share/share.php?url=https%3A%2F%2Fduanyll.com%2Fwiki%2Fnfs-logs%2Fclient&title=NFS%20%E6%97%A5%E5%BF%97%E5%9B%BE%E9%89%B4%20-%20%E5%AE%A2%E6%88%B7%E7%AB%AF%20RPC%20%E4%B8%8E%E4%BC%9A%E8%AF%9D%20-%20duanyll" target="_blank" rel="external nofollow noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10.098 20.323c-3.977.391-7.414-1.406-7.672-4.02-.259-2.609 2.759-5.047 6.74-5.441 3.979-.394 7.413 1.404 7.671 4.018.259 2.6-2.759 5.049-6.737 5.439l-.002.004zM9.05 17.219c-.384.616-1.208.884-1.829.602-.612-.279-.793-.991-.406-1.593.379-.595 1.176-.861 1.793-.601.622.263.82.972.442 1.592zm1.27-1.627c-.141.237-.449.353-.689.253-.236-.09-.313-.361-.177-.586.138-.227.436-.346.672-.24.239.09.315.36.18.601l.014-.028zm.176-2.719c-1.893-.493-4.033.45-4.857 2.118-.836 1.704-.026 3.591 1.886 4.21 1.983.64 4.318-.341 5.132-2.179.8-1.793-.201-3.642-2.161-4.149zm7.563-1.224c-.346-.105-.57-.18-.405-.615.375-.977.42-1.804 0-2.404-.781-1.112-2.915-1.053-5.364-.03 0 0-.766.331-.571-.271.376-1.217.315-2.224-.27-2.809-1.338-1.337-4.869.045-7.888 3.08C1.309 10.87 0 13.273 0 15.348c0 3.981 5.099 6.395 10.086 6.395 6.536 0 10.888-3.801 10.888-6.82 0-1.822-1.547-2.854-2.915-3.284v.01zm1.908-5.092c-.766-.856-1.908-1.187-2.96-.962-.436.09-.706.511-.616.932.09.42.511.691.932.602.511-.105 1.067.044 1.442.465.376.421.466.977.316 1.473-.136.406.089.856.51.992.405.119.857-.105.992-.512.33-1.021.12-2.178-.646-3.035l.03.045zm2.418-2.195c-1.576-1.757-3.905-2.419-6.054-1.968-.496.104-.812.587-.706 1.081.104.496.586.813 1.082.707 1.532-.331 3.185.15 4.296 1.383 1.112 1.246 1.429 2.943.947 4.416-.165.48.106 1.007.586 1.157.479.165.991-.104 1.157-.586.675-2.088.241-4.478-1.338-6.235l.03.045z"/></svg></a><a class="cc-btn" title="邮件分享" aria-label="邮件分享" href="mailto:?subject=NFS%20%E6%97%A5%E5%BF%97%E5%9B%BE%E9%89%B4%20-%20%E5%AE%A2%E6%88%B7%E7%AB%AF%20RPC%20%E4%B8%8E%E4%BC%9A%E8%AF%9D%20-%20duanyll&amp;body=https%3A%2F%2Fduanyll.com%2Fwiki%2Fnfs-logs%2Fclient"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg></a><button type="button" class="cc-btn" title="复制链接" aria-label="复制链接" data-copy="https://duanyll.com/wiki/nfs-logs/client" data-toast="复制成功"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13"/><path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11"/><path d="m9 15 6-6"/></svg></button><button type="button" class="cc-btn" title="打印" aria-label="打印" onclick="window.print()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg></button><a class="cc-btn" title="查看源码" aria-label="查看源码" href="https://github.com/duanyll/duanyll.com-hexo/blob/master/source/wiki/nfs-logs/client.md" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg></a><a class="cc-star" href="https://github.com/duanyll/duanyll.com-hexo" target="_blank" rel="noopener" title="喜欢这个网站？在 GitHub 上给它一个 Star 吧！"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z"/></svg><span>Star</span><span class="count"></span></a></div><div class="cc-qr" hidden><img alt="" data-src="https://api.qrserver.com/v1/create-qr-code/?size=256x256&amp;data=https%3A%2F%2Fduanyll.com%2Fwiki%2Fnfs-logs%2Fclient"></div><div class="cc-mark cc-circles"><svg class="ico" viewBox="5.5 -3.5 64 64" fill="currentColor" aria-hidden="true"><path d="M37.441-3.5c8.951,0,16.572,3.125,22.857,9.372c3.008,3.009,5.295,6.448,6.857,10.314 c1.561,3.867,2.344,7.971,2.344,12.314c0,4.381-0.773,8.486-2.314,12.313c-1.543,3.828-3.82,7.21-6.828,10.143 c-3.123,3.085-6.666,5.448-10.629,7.086c-3.961,1.638-8.057,2.457-12.285,2.457s-8.276-0.808-12.143-2.429 c-3.866-1.618-7.333-3.961-10.4-7.027c-3.067-3.066-5.4-6.524-7-10.372S5.5,32.767,5.5,28.5c0-4.229,0.809-8.295,2.428-12.2 c1.619-3.905,3.972-7.4,7.057-10.486C21.08-0.394,28.565-3.5,37.441-3.5z M37.557,2.272c-7.314,0-13.467,2.553-18.458,7.657 c-2.515,2.553-4.448,5.419-5.8,8.6c-1.354,3.181-2.029,6.505-2.029,9.972c0,3.429,0.675,6.734,2.029,9.913 c1.353,3.183,3.285,6.021,5.8,8.516c2.514,2.496,5.351,4.399,8.515,5.715c3.161,1.314,6.476,1.971,9.943,1.971 c3.428,0,6.75-0.665,9.973-1.999c3.219-1.335,6.121-3.257,8.713-5.771c4.99-4.876,7.484-10.99,7.484-18.344 c0-3.543-0.648-6.895-1.943-10.057c-1.293-3.162-3.18-5.98-5.654-8.458C50.984,4.844,44.795,2.272,37.557,2.272z M37.156,23.187 l-4.287,2.229c-0.458-0.951-1.019-1.619-1.685-2c-0.667-0.38-1.286-0.571-1.858-0.571c-2.856,0-4.286,1.885-4.286,5.657 c0,1.714,0.362,3.084,1.085,4.113c0.724,1.029,1.791,1.544,3.201,1.544c1.867,0,3.181-0.915,3.944-2.743l3.942,2 c-0.838,1.563-2,2.791-3.486,3.686c-1.484,0.896-3.123,1.343-4.914,1.343c-2.857,0-5.163-0.875-6.915-2.629 c-1.752-1.752-2.628-4.19-2.628-7.313c0-3.048,0.886-5.466,2.657-7.257c1.771-1.79,4.009-2.686,6.715-2.686 C32.604,18.558,35.441,20.101,37.156,23.187z M55.613,23.187l-4.229,2.229c-0.457-0.951-1.02-1.619-1.686-2 c-0.668-0.38-1.307-0.571-1.914-0.571c-2.857,0-4.287,1.885-4.287,5.657c0,1.714,0.363,3.084,1.086,4.113 c0.723,1.029,1.789,1.544,3.201,1.544c1.865,0,3.18-0.915,3.941-2.743l4,2c-0.875,1.563-2.057,2.791-3.541,3.686 c-1.486,0.896-3.105,1.343-4.857,1.343c-2.896,0-5.209-0.875-6.941-2.629c-1.736-1.752-2.602-4.19-2.602-7.313 c0-3.048,0.885-5.466,2.658-7.257c1.77-1.79,4.008-2.686,6.713-2.686C51.117,18.558,53.938,20.101,55.613,23.187z"/></svg><svg class="ico" viewBox="5.5 -3.5 64 64" fill="currentColor" aria-hidden="true"><path d="M37.443-3.5c8.988,0,16.57,3.085,22.742,9.257C66.393,11.967,69.5,19.548,69.5,28.5c0,8.991-3.049,16.476-9.145,22.456 C53.879,57.319,46.242,60.5,37.443,60.5c-8.649,0-16.153-3.144-22.514-9.43C8.644,44.784,5.5,37.262,5.5,28.5 c0-8.761,3.144-16.342,9.429-22.742C21.101-0.415,28.604-3.5,37.443-3.5z M37.557,2.272c-7.276,0-13.428,2.553-18.457,7.657 c-5.22,5.334-7.829,11.525-7.829,18.572c0,7.086,2.59,13.22,7.77,18.398c5.181,5.182,11.352,7.771,18.514,7.771 c7.123,0,13.334-2.607,18.629-7.828c5.029-4.838,7.543-10.952,7.543-18.343c0-7.276-2.553-13.465-7.656-18.571 C50.967,4.824,44.795,2.272,37.557,2.272z M46.129,20.557v13.085h-3.656v15.542h-9.944V33.643h-3.656V20.557 c0-0.572,0.2-1.057,0.599-1.457c0.401-0.399,0.887-0.6,1.457-0.6h13.144c0.533,0,1.01,0.2,1.428,0.6 C45.918,19.5,46.129,19.986,46.129,20.557z M33.042,12.329c0-3.008,1.485-4.514,4.458-4.514s4.457,1.504,4.457,4.514 c0,2.971-1.486,4.457-4.457,4.457S33.042,15.3,33.042,12.329z"/></svg><svg class="ico" viewBox="5.5 -3.5 64 64" fill="currentColor" aria-hidden="true"><path d="M37.443-3.5c8.951,0,16.531,3.105,22.742,9.315C66.393,11.987,69.5,19.548,69.5,28.5c0,8.954-3.049,16.457-9.145,22.514 C53.918,57.338,46.279,60.5,37.443,60.5c-8.649,0-16.153-3.143-22.514-9.429C8.644,44.786,5.5,37.264,5.5,28.501 c0-8.723,3.144-16.285,9.429-22.685C21.138-0.395,28.643-3.5,37.443-3.5z M37.557,2.272c-7.276,0-13.428,2.572-18.457,7.715 c-5.22,5.296-7.829,11.467-7.829,18.513c0,7.125,2.59,13.257,7.77,18.4c5.181,5.182,11.352,7.771,18.514,7.771 c7.123,0,13.334-2.609,18.629-7.828c5.029-4.876,7.543-10.99,7.543-18.343c0-7.313-2.553-13.485-7.656-18.513 C51.004,4.842,44.832,2.272,37.557,2.272z M23.271,23.985c0.609-3.924,2.189-6.962,4.742-9.114 c2.552-2.152,5.656-3.228,9.314-3.228c5.027,0,9.029,1.62,12,4.856c2.971,3.238,4.457,7.391,4.457,12.457 c0,4.915-1.543,9-4.627,12.256c-3.088,3.256-7.086,4.886-12.002,4.886c-3.619,0-6.743-1.085-9.371-3.257 c-2.629-2.172-4.209-5.257-4.743-9.257H31.1c0.19,3.886,2.533,5.829,7.029,5.829c2.246,0,4.057-0.972,5.428-2.914 c1.373-1.942,2.059-4.534,2.059-7.771c0-3.391-0.629-5.971-1.885-7.743c-1.258-1.771-3.066-2.657-5.43-2.657 c-4.268,0-6.667,1.885-7.2,5.656h2.343l-6.342,6.343l-6.343-6.343L23.271,23.985L23.271,23.985z"/></svg></div></section></div>
+
+  </article>
+  
+<div class="related-wrap reveal" id="read-next"><section class="body"><a class="item has-arrow" id="prev" href="/wiki/nfs-logs/rdma"><span class="note"><svg class="arrow back" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>回顾上一篇</span><span class="title">NFS 日志图鉴 - RDMA 传输层</span></a><a class="item has-arrow" id="next" href="/wiki/nfs-logs/hung-task"><span class="note">接下来阅读<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span><span class="title">NFS 日志图鉴 - hung task 和 D 态栈</span></a></section></div>
+
+  
+
+  <div class='related-wrap md-text reveal' id="comments">
+    <section class='header cmt-title cap'>
+      快来参与讨论吧
+    </section>
+    <section class='body cmt-body utterances'>
+      
+
+<!-- <svg class="loading" style="vertical-align: middle;fill: currentColor;overflow: hidden;" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2709"><path d="M832 512c0-176-144-320-320-320V128c211.2 0 384 172.8 384 384h-64zM192 512c0 176 144 320 320 320v64C300.8 896 128 723.2 128 512h64z" p-id="2710"></path></svg> -->
+
+<div id="utterances" repo="duanyll/duanyll.com-comment" issue-term="pathname" theme="switch" label="Comment" enabled="true" issue_term="pathname"></div>
+
+    </section>
+  </div>
+
+
+
+
+      
+      
+<footer class="page-footer reveal fs12"><hr><div class="sitemap"><div class="sitemap-group"><span class="fs14">博客</span><a href="/">近期</a><a href="/categories">分类</a><a href="/tags">标签</a><a href="/archives">归档</a></div><div class="sitemap-group"><span class="fs14">项目</span><a target="_blank" rel="noopener" href="https://github.com/duanyll">开源库</a><a href="/wiki/">文档</a><a target="_blank" rel="noopener" href="https://github.com/duanyll/scoop-bucket">Scoop Bucket</a></div><div class="sitemap-group"><span class="fs14">社交</span><a href="/about/#comments">留言板</a><a target="_blank" rel="noopener" href="https://netunion.org">NetUnion</a><a target="_blank" rel="noopener" href="https://www.travellings.cn/go.html">开往</a></div><div class="sitemap-group"><span class="fs14">更多</span><a href="/about">关于本站</a><a target="_blank" rel="noopener" href="https://github.com/duanyll/duanyll.com-hexo">GitHub 源码</a><a target="_blank" rel="noopener" href="https://duanyll.cloudflareaccess.com">Dashboard</a></div></div><div class="text"><p>本站主题受到 <a target="_blank" rel="noopener" href="https://github.com/xaoxuu/hexo-theme-stellar">Stellar</a> 和 <a target="_blank" rel="noopener" href="https://github.com/cworld1/astro-theme-pure">Pure</a> 的启发。 所有文章除特别声明外，均采用 <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> 许可协议，转载请注明出处。</p>
+</div></footer>
+
+      <div class='float-panel mobile-only blur' style='display:none'>
+  <button type='button' class='sidebar-toggle mobile' onclick='sidebar.toggle()'>
+    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+  </button>
+</div>
+
+    </div>
+  </div>
+  <div class='scripts'>
+    <script type="text/javascript">
+  const stellar = {
+    // 懒加载 css https://github.com/filamentgroup/loadCSS
+    loadCSS: (href, before, media, attributes) => {
+      var doc = window.document;
+      var ss = doc.createElement("link");
+      var ref;
+      if (before) {
+        ref = before;
+      } else {
+        var refs = (doc.body || doc.getElementsByTagName("head")[0]).childNodes;
+        ref = refs[refs.length - 1];
+      }
+      var sheets = doc.styleSheets;
+      if (attributes) {
+        for (var attributeName in attributes) {
+          if (attributes.hasOwnProperty(attributeName)) {
+            ss.setAttribute(attributeName, attributes[attributeName]);
+          }
+        }
+      }
+      ss.rel = "stylesheet";
+      ss.href = href;
+      ss.media = "only x";
+      function ready(cb) {
+        if (doc.body) {
+          return cb();
+        }
+        setTimeout(function () {
+          ready(cb);
+        });
+      }
+      ready(function () {
+        ref.parentNode.insertBefore(ss, before ? ref : ref.nextSibling);
+      });
+      var onloadcssdefined = function (cb) {
+        var resolvedHref = ss.href;
+        var i = sheets.length;
+        while (i--) {
+          if (sheets[i].href === resolvedHref) {
+            return cb();
+          }
+        }
+        setTimeout(function () {
+          onloadcssdefined(cb);
+        });
+      };
+      function loadCB() {
+        if (ss.addEventListener) {
+          ss.removeEventListener("load", loadCB);
+        }
+        ss.media = media || "all";
+      }
+      if (ss.addEventListener) {
+        ss.addEventListener("load", loadCB);
+      }
+      ss.onloadcssdefined = onloadcssdefined;
+      onloadcssdefined(loadCB);
+      return ss;
+    },
+
+    // 从 butterfly 和 volantis 获得灵感
+    loadScript: (src, opt) => new Promise((resolve, reject) => {
+      var script = document.createElement('script');
+      if (src.startsWith('/')){
+        // 主题自己的脚本带上版本号，见 scripts/helpers/asset_version.js
+        src = stellar.config.root + src.substring(1) + '?v=' + stellar.assetVersion;
+      }
+      script.src = src;
+      if (opt) {
+        for (let key of Object.keys(opt)) {
+          script[key] = opt[key]
+        }
+      } else {
+        // 默认异步，如果需要同步，第二个参数传入 {} 即可
+        script.async = true
+      }
+      script.onerror = reject
+      script.onload = script.onreadystatechange = function() {
+        const loadState = this.readyState
+        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+        script.onload = script.onreadystatechange = null
+        resolve()
+      }
+      document.head.appendChild(script)
+    }),
+
+    // https://github.com/jerryc127/hexo-theme-butterfly
+    jQuery: (fn) => {
+      if (typeof jQuery === 'undefined') {
+        stellar.loadScript(stellar.plugins.jQuery).then(fn)
+      } else {
+        fn()
+      }
+    }
+  };
+  stellar.version = '1.21.0';
+  stellar.assetVersion = '6f1d8b7a';
+  stellar.github = 'https://github.com/xaoxuu/hexo-theme-stellar/tree/1.21.0';
+  stellar.config = {
+    date_suffix: {
+      just: '刚刚',
+      min: '分钟前',
+      hour: '小时前',
+      day: '天前',
+      month: '个月前',
+    },
+    root : '/',
+    ghapi: 'https://api.github.com',
+  };
+
+  // required plugins (only load if needs)
+  stellar.plugins = {
+    jQuery: 'https://gcore.jsdelivr.net/npm/jquery@3.6.2/dist/jquery.min.js'
+  };
+
+  if ('local_search') {
+    stellar.search = {};
+    stellar.search.service = 'local_search';
+    if (stellar.search.service == 'local_search') {
+      let service_obj = Object.assign({}, {"field":"all","path":"/search.json","content":true,"sort":"-date"});
+      stellar.search[stellar.search.service] = service_obj;
+    }
+  }
+
+  // stellar js
+  stellar.plugins.stellar = Object.assign({"sites":"/js/plugins/sites.js","friends":"/js/plugins/friends.js","ghinfo":"/js/plugins/ghinfo.js","timeline":"/js/plugins/timeline.js","linkcard":"/js/plugins/linkcard.js","fcircle":"/js/plugins/fcircle.js","weibo":"/js/plugins/weibo.js","memos":"/js/plugins/memos.js"});
+
+  stellar.plugins.marked = Object.assign("https://cdn.bootcdn.net/ajax/libs/marked/4.0.18/marked.min.js");
+  // optional plugins
+  if ('false' == 'true') {
+    stellar.plugins.lazyload = Object.assign({"enable":false,"js":"https://gcore.jsdelivr.net/npm/vanilla-lazyload@17.8.3/dist/lazyload.min.js","transition":"blur"});
+  }
+  if ('' == 'true') {
+    stellar.plugins.scrollreveal = Object.assign({"enable":null,"js":"https://gcore.jsdelivr.net/npm/scrollreveal@4.0.9/dist/scrollreveal.min.js","distance":"8px","duration":500,"interval":100,"scale":1});
+  }
+  if ('true' == 'true') {
+    stellar.plugins.preload = Object.assign({"enable":true,"service":"flying_pages","instant_page":"https://gcore.jsdelivr.net/gh/volantis-x/cdn-volantis@4.1.2/js/instant_page.js","flying_pages":"https://gcore.jsdelivr.net/gh/gijo-varghese/flying-pages@2.1.2/flying-pages.min.js"});
+  }
+  if ('true' == 'true') {
+    stellar.plugins.fancybox = Object.assign({"enable":true,"js":"https://gcore.jsdelivr.net/npm/@fancyapps/ui@4.0/dist/fancybox.umd.js","css":"https://gcore.jsdelivr.net/npm/@fancyapps/ui@4.0/dist/fancybox.css","selector":".md-text.content img:not(.article-footer img)"});
+  }
+  if ('false' == 'true') {
+    stellar.plugins.heti = Object.assign({"enable":false,"css":"https://unpkg.com/heti@0.9.2/umd/heti.min.css","js":"https://unpkg.com/heti@0.9.2/umd/heti-addon.min.js"});
+  }
+  if ('true' == 'true') {
+    stellar.plugins.copycode = Object.assign({"enable":true,"js":"/js/plugins/copycode.js","default_text":"Copy","success_text":"Copied"});
+  }
+  if ('true' == 'true') {
+    stellar.plugins.plot = Object.assign({"enable":true,"js":"/js/plugins/plot.js","plotly":"https://gcore.jsdelivr.net/npm/plotly.js-dist-min@4.1.1/plotly.min.js"});
+  }
+</script>
+
+<!-- required -->
+
+  <script src="/js/main.js?v=6f1d8b7a" async></script>
+
+
+<!-- optional -->
+
+  <script>
+  function loadUtterances() {
+    const els = document.querySelectorAll("#comments #utterances");
+    if (els.length === 0) return;
+    els.forEach((el, i) => {
+      try {
+        el.innerHTML = '';
+      } catch (error) {
+        console.error(error);
+      }
+      var script = document.createElement('script');
+      script.src = 'https://utteranc.es/client.js';
+      script.async = true;
+      for (let key of Object.keys(el.attributes)) {
+        let attr = el.attributes[key];
+        if (['class', 'id'].includes(attr.name) === false) {
+          var name = attr.name;
+          var value = attr.value;
+          if (name == 'theme' && value == 'switch') {
+            value = window.currentTheme == 'dark' ? 'github-dark' : 'github-light';
+          }
+          script.setAttribute(name, value);
+        }
+      }
+      el.appendChild(script);
+    });
+  }
+  window.addEventListener('DOMContentLoaded', (event) => {
+      loadUtterances();
+  });
+</script>
+
+
+
+
+<!-- inject -->
+
+
+  </div>
+</body>
+</html>

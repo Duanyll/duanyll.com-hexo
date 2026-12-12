@@ -1,0 +1,384 @@
+
+<!DOCTYPE html>
+<html lang='zh-CN'>
+
+<head>
+  <meta name="generator" content="Hexo 8.1.2">
+  <meta name="hexo-theme" content="https://github.com/xaoxuu/hexo-theme-stellar/tree/1.21.0">
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex,follow">
+
+  <meta http-equiv='x-dns-prefetch-control' content='on' />
+  <link rel='dns-prefetch' href='https://gcore.jsdelivr.net'>
+  <link rel="preconnect" href="https://gcore.jsdelivr.net" crossorigin>
+  <link rel='dns-prefetch' href='//unpkg.com'>
+
+  <meta name="renderer" content="webkit">
+  <meta name="force-rendering" content="webkit">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+  <meta name="HandheldFriendly" content="True" >
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="theme-color" content="#f8f8f8">
+
+  
+  
+  <title>标签：数据结构 - duanyll</title>
+
+  
+    <meta name="description" content="Hi, I&#39;m duanyll. Nice to meet you.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="duanyll">
+<meta property="og:url" content="https://duanyll.com/tags/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/">
+<meta property="og:site_name" content="duanyll">
+<meta property="og:description" content="Hi, I&#39;m duanyll. Nice to meet you.">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="duanyll">
+<meta name="twitter:card" content="summary">
+  
+  
+  
+  
+
+  <!-- feed -->
+  
+    <link rel="alternate" href="/atom.xml" title="duanyll" type="application/atom+xml">
+  
+
+  <link rel="preload" href="/fonts/red-hat-display/red-hat-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+  
+    <link rel="stylesheet" href="/css/main.css?v=6f1d8b7a">
+  
+
+  
+    <link rel="shortcut icon" href="https://cdn.duanyll.com/favicon.ico">
+  
+
+  
+
+  
+
+
+  
+
+  
+    <script>
+      var darkmodeSettings = localStorage.getItem('darkmode') || 'auto';
+      var enableDarkmode = darkmodeSettings == 'true' 
+        || (darkmodeSettings == 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      if (enableDarkmode) {
+        document.documentElement.classList.add('global-darkmode');
+      }
+      window.currentTheme = enableDarkmode ? 'dark' : 'light';
+      // 侧栏的明暗开关按这个属性显示对应的图标
+      document.documentElement.dataset.darkmode = darkmodeSettings;
+    </script>
+  
+</head>
+
+<body>
+  <script>
+    // 侧栏搜索框下面的彩线（css/_layouts/widgets/search.styl）。要赶在侧栏画出来之前跑：
+    // 把上一页彩线的状态写成这一页过渡的起点，再按时钟定流动的相位，翻页前后就接得上。
+    // 会话存储里记的是色相，空串表示彩虹。
+    (function () {
+      var root = document.documentElement.style;
+      var hue = document.body.style.getPropertyValue('--accent-h').trim();
+      root.setProperty('--line-delay', -(Date.now() % 10000) + 'ms'); // 周期和样式表里的 $line-period 一致
+      try {
+        var prev = sessionStorage.getItem('line') || '';
+        if (prev !== '') {
+          root.setProperty('--line-from-t', 1);
+          // 两页都有强调色时，起点取离这一页色相近的那个角度，转的时候走近路
+          root.setProperty('--line-from-h', hue === '' ? prev : Math.round(+hue + ((prev - hue) % 360 + 540) % 360 - 180));
+        }
+        sessionStorage.setItem('line', hue);
+        // 从往返缓存里回来的页面不会重新跑这段脚本，显示出来时再记一遍
+        addEventListener('pageshow', function () { sessionStorage.setItem('line', hue); });
+      } catch (e) {}
+    })();
+  </script>
+  <div class='wash' aria-hidden='true'></div>
+  
+
+
+  <div class='l_body' id='start'>
+    <aside class='l_left' layout=''>
+    
+
+  
+
+<header class="header"><div class="logo-wrap"><a class="avatar" href="/about/"><div class="bg" style="opacity:0;background-image:url(https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.4/avatar/round/rainbow64@3x.webp);"></div><img no-lazy class="avatar" src="https://cdn.duanyll.com/android-chrome-192x192.png"></a><a class="title" href="/"><div class="main" ff="title">duanyll</div><div class="sub normal cap">qwq</div><div class="sub hover cap" style="opacity:0"> QWQ</div></a></div>
+
+<nav class="menu dis-select" style="--n:3;--i:0"><span class="pill" aria-hidden="true"></span><a class="nav-item active" href="/">文章</a><a class="nav-item" href="/wiki/">Wiki</a><a class="nav-item" href="/about/">关于</a></nav>
+</header>
+
+
+<div class="widgets">
+<widget class="widget-wrapper search"><div class="widget-body"><div class="search-wrapper" id="search"><form class="search-form"><input type="text" class="search-input" id="search-input" data-filter="/" placeholder="文章搜索"><svg class="ico search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg></form><div id="search-result"></div><div class="search-no-result">没有找到内容！</div></div></div></widget>
+
+<widget class="widget-wrapper recent"><div class="widget-header cap dis-select"><span class="name">最近更新</span></div><div class="widget-body related-posts fs14"><a class="item title" href="/2026/12/2/Make-AD102-Great-Again/"><span class="title">Make AD102 Great Again - 终极 4090 炼丹指南</span></a><a class="item title" href="/2026/12/1/NFS-Saga/"><span class="title">深度学习场景现代内核 NFS 踩坑实战</span></a><a class="item title" href="/2026/7/13/4090-48G-P2P/"><span class="title">给 48G 魔改 4090 解锁 PCIe P2P：动态 BAR1 映射的实现</span></a><a class="item title" href="/2026/1/19/NFS-Over-RDMA/"><span class="title">Mellanox Connect-X 5 网卡 SN2700 交换机 NFS Over RDMA (RoCEv2) 配置指北</span></a><a class="item title" href="/2025/11/26/HPE-cx555a/"><span class="title">HPE cx555a 100G 网卡刷入以太网固件指北</span></a></div></widget>
+
+
+</div>
+<footer class="footer dis-select"><div class="social-wrap"><a class="social" title="GitHub" href="https://github.com/duanyll" target="_blank" rel="external nofollow noopener noreferrer" aria-label="GitHub"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a><a class="social" title="留言板" href="/about/#comments" rel="noopener noreferrer" aria-label="留言板"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg></a><a class="social" title="RSS" href="/atom.xml" rel="noopener noreferrer" aria-label="RSS"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg></a><a class="social" title="开往" href="https://www.travellings.cn/go.html" target="_blank" rel="external nofollow noopener noreferrer" aria-label="开往"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.1V7a4 4 0 0 0 8 0V3.1"/><path d="m9 15-1-1"/><path d="m15 15 1-1"/><path d="M9 19c-2.8 0-5-2.2-5-5v-4a8 8 0 0 1 16 0v4c0 2.8-2.2 5-5 5Z"/><path d="m8 19-2 3"/><path d="m16 19 2 3"/></svg></a><a class="social" title="切换明暗" href="javascript:darkmode.next()" rel="noopener noreferrer" aria-label="切换明暗"><svg class="ico dm-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v2"/><path d="M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715"/><path d="M16 12a4 4 0 0 0-4-4"/><path d="m19 5-1.256 1.256"/><path d="M20 12h2"/></svg><svg class="ico dm-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg><svg class="ico dm-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></a></div></footer>
+
+    </aside>
+    <div class='l_main list'>
+      
+  
+
+<header class="header mobile-only"><div class="logo-wrap"><a class="avatar" href="/about/"><div class="bg" style="opacity:0;background-image:url(https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.4/avatar/round/rainbow64@3x.webp);"></div><img no-lazy class="avatar" src="https://cdn.duanyll.com/android-chrome-192x192.png"></a><a class="title" href="/"><div class="main" ff="title">duanyll</div><div class="sub normal cap">qwq</div><div class="sub hover cap" style="opacity:0"> QWQ</div></a></div></header>
+
+
+
+      
+        
+
+  
+
+
+  
+
+<div class="nav-wrap"><nav class="sub post cap"><a href="/">近期发布</a><a href="/categories">分类</a><a class="active" href="/tags">标签：数据结构</a><a href="/archives">归档</a><a href="/wiki/tags/%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0/">笔记</a><a target="_blank" rel="noopener" href="https://www.travellings.cn/go.html">开往</a></nav></div>
+  <div class="post-list post"><div class="post-card post has-arrow accent-scope cover-fade" style="--accent-h:300.8;--cover:radial-gradient(ellipse 79.3% 64.2% at 20.7% 99.4% in oklab,oklch(0.803 0.144 300.8) 0%,oklch(0.803 0.144 300.8/0) 100%),radial-gradient(ellipse 74.7% 41.2% at 53.4% 86.4% in oklab,oklch(0.741 0.146 338) 0%,oklch(0.741 0.146 338/0) 100%),radial-gradient(ellipse 66.2% 61.4% at 48.5% 62.4% in oklab,oklch(0.811 0.124 270.9) 0%,oklch(0.811 0.124 270.9/0) 100%),radial-gradient(ellipse 48.2% 40.1% at 64.8% 68.9% in oklab,oklch(0.798 0.135 11.8) 0%,oklch(0.798 0.135 11.8/0) 100%),radial-gradient(ellipse 81.3% 46.2% at 29.3% 22% in oklab,oklch(0.818 0.126 315.7) 0%,oklch(0.818 0.126 315.7/0) 100%),linear-gradient(16.7deg in oklab,oklch(0.852 0.135 338),oklch(0.782 0.15 300.8) 38%,oklch(0.824 0.09 11.8) 62%,oklch(0.852 0.135 338)),linear-gradient(oklch(.94 .03 300.8),oklch(.94 .03 300.8));--cover-dark:radial-gradient(ellipse 79.3% 64.2% at 20.7% 99.4% in oklab,oklch(0.439 0.124 300.8) 0%,oklch(0.439 0.124 300.8/0) 100%),radial-gradient(ellipse 74.7% 41.2% at 53.4% 86.4% in oklab,oklch(0.342 0.127 338) 0%,oklch(0.342 0.127 338/0) 100%),radial-gradient(ellipse 66.2% 61.4% at 48.5% 62.4% in oklab,oklch(0.451 0.107 270.9) 0%,oklch(0.451 0.107 270.9/0) 100%),radial-gradient(ellipse 48.2% 40.1% at 64.8% 68.9% in oklab,oklch(0.431 0.117 11.8) 0%,oklch(0.431 0.117 11.8/0) 100%),radial-gradient(ellipse 81.3% 46.2% at 29.3% 22% in oklab,oklch(0.462 0.109 315.7) 0%,oklch(0.462 0.109 315.7/0) 100%),linear-gradient(16.7deg in oklab,oklch(0.516 0.117 338),oklch(0.406 0.13 300.8) 38%,oklch(0.472 0.078 11.8) 62%,oklch(0.516 0.117 338)),linear-gradient(oklch(.22 .04 300.8),oklch(.22 .04 300.8))"><div class="card-cover" style="view-transition-name:cover-f993k3"><div class="cover-art"></div></div>
+<article class="card-body"><div class="card-meta"><time datetime="2022-05-21T00:00:00.000Z">2022-05-21</time><span class="cat">OI</span></div><h2 class="post-title"><span>2022 UESTC ICPC Training for Data Structures</span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></h2><p class="excerpt">http://acm-uestc-edu-cn-s.vpn.uestc.edu.cn:8118/contest/171/summaryhttp://acm-uestc-edu-cn-s.vpn.uestc.edu.cn:8118/contest/171/summary
+A
+首先对于每个物品，连续整除 d，匹配到能打开的最小钥匙。在钥匙编号从大到小排序后，可以  完成这一过程。容易理解，要使不...</p>
+<div class="article-tags"><a class="tag" href="/tags/%E9%A2%98%E8%A7%A3/">题解</a><a class="tag" href="/tags/oi/">oi</a><a class="tag" href="/tags/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/">数据结构</a></div>
+</article>
+<a class="card-cover-link" href="/2022/5/21/UESTC-ICPC-Training-Data-Structure/" aria-label="2022 UESTC ICPC Training for Data Structures"></a></div><div class="post-card post has-arrow accent-scope cover-fade" style="--accent-h:86;--cover:radial-gradient(ellipse 89.1% 87.5% at 83.5% 49.1% in oklab,oklch(0.872 0.136 86) 0%,oklch(0.872 0.136 86/0) 100%),radial-gradient(ellipse 57.2% 44.7% at 46.9% 15.7% in oklab,oklch(0.863 0.126 105.9) 0%,oklch(0.863 0.126 105.9/0) 100%),radial-gradient(ellipse 61.6% 59.3% at 91% 48.1% in oklab,oklch(0.895 0.139 70.1) 0%,oklch(0.895 0.139 70.1/0) 100%),radial-gradient(ellipse 69.1% 68.6% at 67.3% 36.9% in oklab,oklch(0.854 0.093 141.3) 0%,oklch(0.854 0.093 141.3/0) 100%),radial-gradient(ellipse 83.2% 56.8% at 81.2% 28.1% in oklab,oklch(0.868 0.118 94) 0%,oklch(0.868 0.118 94/0) 100%),linear-gradient(oklch(.94 .03 86),oklch(.94 .03 86));--cover-dark:radial-gradient(ellipse 89.1% 87.5% at 83.5% 49.1% in oklab,oklch(0.471 0.118 86) 0%,oklch(0.471 0.118 86/0) 100%),radial-gradient(ellipse 57.2% 44.7% at 46.9% 15.7% in oklab,oklch(0.437 0.11 105.9) 0%,oklch(0.437 0.11 105.9/0) 100%),radial-gradient(ellipse 61.6% 59.3% at 91% 48.1% in oklab,oklch(0.547 0.121 70.1) 0%,oklch(0.547 0.121 70.1/0) 100%),radial-gradient(ellipse 69.1% 68.6% at 67.3% 36.9% in oklab,oklch(0.51 0.081 141.3) 0%,oklch(0.51 0.081 141.3/0) 100%),radial-gradient(ellipse 83.2% 56.8% at 81.2% 28.1% in oklab,oklch(0.445 0.103 94) 0%,oklch(0.445 0.103 94/0) 100%),linear-gradient(oklch(.22 .04 86),oklch(.22 .04 86))"><div class="card-cover" style="view-transition-name:cover-1pb7by1"><div class="cover-art"></div></div>
+<article class="card-body"><div class="card-meta"><time datetime="2019-10-17T00:00:00.000Z">2019-10-17</time><span class="cat">OI</span></div><h2 class="post-title"><span>CSP 初赛数据结构与算法复习</span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></h2><p class="excerpt">数制转换
+K进制转10进制: 按权展开, 小数点左边第位的权为, 右边第位的权为.
+10进制转K进制: 整数部分除K取余, 小数部分乘K取整.
+栈
+先进后出.
+
+
+image.png
+
+进栈序列对应的出栈序列总数: Catalan 数
+二叉树
+
+
+image.png
+
+
+
+
+先序遍历
+根
+左
+右
+2 7 1 6 5 3 8 9 4
+
+
+中序遍历
+左
+根
+右
+1 7 5 6 3 2 8 4 9...</p>
+<div class="article-tags"><a class="tag" href="/tags/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/">数据结构</a></div>
+</article>
+<a class="card-cover-link" href="/2019/10/17/CSP-Data-Structure-And-Algorithm/" aria-label="CSP 初赛数据结构与算法复习"></a></div><div class="post-card post has-arrow accent-scope cover-fade" style="--accent-h:168.4;--cover:radial-gradient(ellipse 61.9% 86% at 2.8% 62.6% in oklab,oklch(0.769 0.133 168.4) 0%,oklch(0.769 0.133 168.4/0) 100%),radial-gradient(ellipse 48.3% 84.8% at 93.7% 71.1% in oklab,oklch(0.841 0.115 197.9) 0%,oklch(0.841 0.115 197.9/0) 100%),radial-gradient(ellipse 63.3% 86% at 75.3% 66.3% in oklab,oklch(0.841 0.127 144.8) 0%,oklch(0.841 0.127 144.8/0) 100%),radial-gradient(ellipse 51.2% 41.3% at 68.1% 60% in oklab,oklch(0.88 0.13 83.9) 0%,oklch(0.88 0.13 83.9/0) 100%),radial-gradient(ellipse 50.5% 68.2% at 8.5% 92.5% in oklab,oklch(0.862 0.144 180.2) 0%,oklch(0.862 0.144 180.2/0) 100%),linear-gradient(oklch(.94 .03 168.4),oklch(.94 .03 168.4));--cover-dark:radial-gradient(ellipse 61.9% 86% at 2.8% 62.6% in oklab,oklch(0.386 0.116 168.4) 0%,oklch(0.386 0.116 168.4/0) 100%),radial-gradient(ellipse 48.3% 84.8% at 93.7% 71.1% in oklab,oklch(0.499 0.1 197.9) 0%,oklch(0.499 0.1 197.9/0) 100%),radial-gradient(ellipse 63.3% 86% at 75.3% 66.3% in oklab,oklch(0.498 0.11 144.8) 0%,oklch(0.498 0.11 144.8/0) 100%),radial-gradient(ellipse 51.2% 41.3% at 68.1% 60% in oklab,oklch(0.489 0.112 83.9) 0%,oklch(0.489 0.112 83.9/0) 100%),radial-gradient(ellipse 50.5% 68.2% at 8.5% 92.5% in oklab,oklch(0.532 0.125 180.2) 0%,oklch(0.532 0.125 180.2/0) 100%),linear-gradient(oklch(.22 .04 168.4),oklch(.22 .04 168.4))"><div class="card-cover" style="view-transition-name:cover-1qeeyea"><div class="cover-art"></div></div>
+<article class="card-body"><div class="card-meta"><time datetime="2019-10-07T00:00:00.000Z">2019-10-07</time><span class="cat">OI</span></div><h2 class="post-title"><span>树状数组的奇妙运用</span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></h2><p class="excerpt">树状数组是一种能够在线维护前缀和的数据结构, 其写法简单常数小… 不具体介绍了, 看看一些奇妙的操作吧.
+人人都会的
+
+单点修改, 区间查询: 基本维护前缀和
+区间修改, 单点查询: 维护差分
+
+区间修改, 区间查询
+引入数组, 表示区间中需要加值的差分, 进行区间加法时, 就直接对操作, 对加上, 对减去. 查询前缀和时, 设为区间的元素和, 易得
+
+发现我们需要维护, , 的前缀和. 代...</p>
+<div class="article-tags"><a class="tag" href="/tags/oi/">oi</a><a class="tag" href="/tags/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/">数据结构</a></div>
+</article>
+<a class="card-cover-link" href="/2019/10/7/Fenwick/" aria-label="树状数组的奇妙运用"></a></div></div>
+  
+
+
+
+
+
+      
+      
+<footer class="page-footer reveal fs12"><hr><div class="sitemap"><div class="sitemap-group"><span class="fs14">博客</span><a href="/">近期</a><a href="/categories">分类</a><a href="/tags">标签</a><a href="/archives">归档</a></div><div class="sitemap-group"><span class="fs14">项目</span><a target="_blank" rel="noopener" href="https://github.com/duanyll">开源库</a><a href="/wiki/">文档</a><a target="_blank" rel="noopener" href="https://github.com/duanyll/scoop-bucket">Scoop Bucket</a></div><div class="sitemap-group"><span class="fs14">社交</span><a href="/about/#comments">留言板</a><a target="_blank" rel="noopener" href="https://netunion.org">NetUnion</a><a target="_blank" rel="noopener" href="https://www.travellings.cn/go.html">开往</a></div><div class="sitemap-group"><span class="fs14">更多</span><a href="/about">关于本站</a><a target="_blank" rel="noopener" href="https://github.com/duanyll/duanyll.com-hexo">GitHub 源码</a><a target="_blank" rel="noopener" href="https://duanyll.cloudflareaccess.com">Dashboard</a></div></div><div class="text"><p>本站主题受到 <a target="_blank" rel="noopener" href="https://github.com/xaoxuu/hexo-theme-stellar">Stellar</a> 和 <a target="_blank" rel="noopener" href="https://github.com/cworld1/astro-theme-pure">Pure</a> 的启发。 所有文章除特别声明外，均采用 <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> 许可协议，转载请注明出处。</p>
+</div></footer>
+
+      <div class='float-panel mobile-only blur' style='display:none'>
+  <button type='button' class='sidebar-toggle mobile' onclick='sidebar.toggle()'>
+    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+  </button>
+</div>
+
+    </div>
+  </div>
+  <div class='scripts'>
+    <script type="text/javascript">
+  const stellar = {
+    // 懒加载 css https://github.com/filamentgroup/loadCSS
+    loadCSS: (href, before, media, attributes) => {
+      var doc = window.document;
+      var ss = doc.createElement("link");
+      var ref;
+      if (before) {
+        ref = before;
+      } else {
+        var refs = (doc.body || doc.getElementsByTagName("head")[0]).childNodes;
+        ref = refs[refs.length - 1];
+      }
+      var sheets = doc.styleSheets;
+      if (attributes) {
+        for (var attributeName in attributes) {
+          if (attributes.hasOwnProperty(attributeName)) {
+            ss.setAttribute(attributeName, attributes[attributeName]);
+          }
+        }
+      }
+      ss.rel = "stylesheet";
+      ss.href = href;
+      ss.media = "only x";
+      function ready(cb) {
+        if (doc.body) {
+          return cb();
+        }
+        setTimeout(function () {
+          ready(cb);
+        });
+      }
+      ready(function () {
+        ref.parentNode.insertBefore(ss, before ? ref : ref.nextSibling);
+      });
+      var onloadcssdefined = function (cb) {
+        var resolvedHref = ss.href;
+        var i = sheets.length;
+        while (i--) {
+          if (sheets[i].href === resolvedHref) {
+            return cb();
+          }
+        }
+        setTimeout(function () {
+          onloadcssdefined(cb);
+        });
+      };
+      function loadCB() {
+        if (ss.addEventListener) {
+          ss.removeEventListener("load", loadCB);
+        }
+        ss.media = media || "all";
+      }
+      if (ss.addEventListener) {
+        ss.addEventListener("load", loadCB);
+      }
+      ss.onloadcssdefined = onloadcssdefined;
+      onloadcssdefined(loadCB);
+      return ss;
+    },
+
+    // 从 butterfly 和 volantis 获得灵感
+    loadScript: (src, opt) => new Promise((resolve, reject) => {
+      var script = document.createElement('script');
+      if (src.startsWith('/')){
+        // 主题自己的脚本带上版本号，见 scripts/helpers/asset_version.js
+        src = stellar.config.root + src.substring(1) + '?v=' + stellar.assetVersion;
+      }
+      script.src = src;
+      if (opt) {
+        for (let key of Object.keys(opt)) {
+          script[key] = opt[key]
+        }
+      } else {
+        // 默认异步，如果需要同步，第二个参数传入 {} 即可
+        script.async = true
+      }
+      script.onerror = reject
+      script.onload = script.onreadystatechange = function() {
+        const loadState = this.readyState
+        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+        script.onload = script.onreadystatechange = null
+        resolve()
+      }
+      document.head.appendChild(script)
+    }),
+
+    // https://github.com/jerryc127/hexo-theme-butterfly
+    jQuery: (fn) => {
+      if (typeof jQuery === 'undefined') {
+        stellar.loadScript(stellar.plugins.jQuery).then(fn)
+      } else {
+        fn()
+      }
+    }
+  };
+  stellar.version = '1.21.0';
+  stellar.assetVersion = '6f1d8b7a';
+  stellar.github = 'https://github.com/xaoxuu/hexo-theme-stellar/tree/1.21.0';
+  stellar.config = {
+    date_suffix: {
+      just: '刚刚',
+      min: '分钟前',
+      hour: '小时前',
+      day: '天前',
+      month: '个月前',
+    },
+    root : '/',
+    ghapi: 'https://api.github.com',
+  };
+
+  // required plugins (only load if needs)
+  stellar.plugins = {
+    jQuery: 'https://gcore.jsdelivr.net/npm/jquery@3.6.2/dist/jquery.min.js'
+  };
+
+  if ('local_search') {
+    stellar.search = {};
+    stellar.search.service = 'local_search';
+    if (stellar.search.service == 'local_search') {
+      let service_obj = Object.assign({}, {"field":"all","path":"/search.json","content":true,"sort":"-date"});
+      stellar.search[stellar.search.service] = service_obj;
+    }
+  }
+
+  // stellar js
+  stellar.plugins.stellar = Object.assign({"sites":"/js/plugins/sites.js","friends":"/js/plugins/friends.js","ghinfo":"/js/plugins/ghinfo.js","timeline":"/js/plugins/timeline.js","linkcard":"/js/plugins/linkcard.js","fcircle":"/js/plugins/fcircle.js","weibo":"/js/plugins/weibo.js","memos":"/js/plugins/memos.js"});
+
+  stellar.plugins.marked = Object.assign("https://cdn.bootcdn.net/ajax/libs/marked/4.0.18/marked.min.js");
+  // optional plugins
+  if ('false' == 'true') {
+    stellar.plugins.lazyload = Object.assign({"enable":false,"js":"https://gcore.jsdelivr.net/npm/vanilla-lazyload@17.8.3/dist/lazyload.min.js","transition":"blur"});
+  }
+  if ('' == 'true') {
+    stellar.plugins.scrollreveal = Object.assign({"enable":null,"js":"https://gcore.jsdelivr.net/npm/scrollreveal@4.0.9/dist/scrollreveal.min.js","distance":"8px","duration":500,"interval":100,"scale":1});
+  }
+  if ('true' == 'true') {
+    stellar.plugins.preload = Object.assign({"enable":true,"service":"flying_pages","instant_page":"https://gcore.jsdelivr.net/gh/volantis-x/cdn-volantis@4.1.2/js/instant_page.js","flying_pages":"https://gcore.jsdelivr.net/gh/gijo-varghese/flying-pages@2.1.2/flying-pages.min.js"});
+  }
+  if ('true' == 'true') {
+    stellar.plugins.fancybox = Object.assign({"enable":true,"js":"https://gcore.jsdelivr.net/npm/@fancyapps/ui@4.0/dist/fancybox.umd.js","css":"https://gcore.jsdelivr.net/npm/@fancyapps/ui@4.0/dist/fancybox.css","selector":".md-text.content img:not(.article-footer img)"});
+  }
+  if ('false' == 'true') {
+    stellar.plugins.heti = Object.assign({"enable":false,"css":"https://unpkg.com/heti@0.9.2/umd/heti.min.css","js":"https://unpkg.com/heti@0.9.2/umd/heti-addon.min.js"});
+  }
+  if ('true' == 'true') {
+    stellar.plugins.copycode = Object.assign({"enable":true,"js":"/js/plugins/copycode.js","default_text":"Copy","success_text":"Copied"});
+  }
+  if ('true' == 'true') {
+    stellar.plugins.plot = Object.assign({"enable":true,"js":"/js/plugins/plot.js","plotly":"https://gcore.jsdelivr.net/npm/plotly.js-dist-min@4.1.1/plotly.min.js"});
+  }
+</script>
+
+<!-- required -->
+
+  <script src="/js/main.js?v=6f1d8b7a" async></script>
+
+
+<!-- optional -->
+
+
+
+<!-- inject -->
+
+
+  </div>
+</body>
+</html>
