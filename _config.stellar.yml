@@ -179,16 +179,14 @@ footer:
       icon: github
       title: GitHub
       url: https://github.com/duanyll
-    # music:
-    #   icon: '<img src="https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.4/social/3845874.svg"/>'
-    #   url: /
-    # unsplash:
-    #   icon: '<img src="https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.4/social/3616429.svg"/>'
-    #   url: /
     comments:
       icon: message-circle
       title: 留言板
       url: /about/#comments
+    rss:
+      icon: rss
+      title: RSS
+      url: /atom.xml
     travelling:
       icon: train-front
       title: 开往
