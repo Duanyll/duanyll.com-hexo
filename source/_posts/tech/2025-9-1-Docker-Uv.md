@@ -4,6 +4,10 @@ tags:
   - 炼丹
   - docker
   - 指北
+cover_icons:
+  - simple-icons:docker
+  - simple-icons:uv
+  - simple-icons:pytorch
 repo: Duanyll/torch-devcontainer
 ---
 

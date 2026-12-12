@@ -3,6 +3,10 @@ title: 更好的 VSCode 粘贴上传图床插件
 tags:
   - vscode
   - 指北
+cover_icons:
+  - lucide:clipboard-paste
+  - lucide:image-up
+  - simple-icons:visualstudiocode
 repo: Duanyll/paste-and-upload
 ---
 

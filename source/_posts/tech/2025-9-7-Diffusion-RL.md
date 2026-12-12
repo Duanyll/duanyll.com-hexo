@@ -3,6 +3,9 @@ title: RL in Diffusion Models
 tags:
   - 炼丹
   - 强化学习
+cover_icons:
+  - lucide:trophy
+  - lucide:sparkles
 hidden: true
 ---
 

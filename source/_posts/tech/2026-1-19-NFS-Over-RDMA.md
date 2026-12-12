@@ -3,6 +3,10 @@ title: Mellanox Connect-X 5 网卡 SN2700 交换机 NFS Over RDMA (RoCEv2) 配�
 tags:
   - 指北
   - infra
+cover_icons:
+  - lucide:ethernet-port
+  - lucide:zap
+  - lucide:server
 ---
 
 目前 CX555 网卡和 SN2700 交换机的价格已经能让 100G 以太网走进寻常百姓家。配置 RoCEv2 和 NFS Over RDMA 其实并不复杂，但网上的资料比较零散，而且有些已经过时。本文记录一下我个人的配置经验，供大家参考。

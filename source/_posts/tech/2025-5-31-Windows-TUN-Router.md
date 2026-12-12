@@ -3,6 +3,10 @@ title: Windows TUN 分流旁路由指北
 tags:
   - 指北
   - 网络
+cover_icons:
+  - lucide:router
+  - lucide:split
+  - simple-icons:windows
 ---
 
 ## 为什么要使用（不使用）TUN
