@@ -56,6 +56,17 @@ function typeset(content) {
   // 没有公式的文章原样返回
   if (Array.from(html.math).length === 0) return content;
 
+  // 每条公式里在 SVG 前面放一份 TeX 源码，行内的写成 $...$，行间的写成 $$...$$。
+  // 它在页面上看不见（主题的 css/_common/mathjax.styl），但复制正文时会跟着出来，
+  // 只取文字的程序（抓网页的 AI agent、屏幕阅读器）也读得到公式。SVG 标上 aria-hidden，屏幕阅读器只读 TeX。
+  // 放在前面而不是后面：带编号的行间公式 SVG 宽 100%，放在后面会伸出容器 1px，每条都冒出滚动条
+  for (const math of html.math) {
+    const tex = math.display ? `$$${math.math.trim()}$$` : `$${math.math.trim()}$`;
+    const svg = adaptor.firstChild(math.typesetRoot);
+    adaptor.setAttribute(svg, "aria-hidden", "true");
+    adaptor.insert(adaptor.node("span", { class: "mjx-tex" }, [adaptor.text(tex)]), svg);
+  }
+
   // font_cache 为 global 时 MathJax 把字形表放在最后。挪到最前面，
   // 这样页面还没下载完时，已经到达的公式就能画出来
   const body = adaptor.body(html.document);

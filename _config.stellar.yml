@@ -201,9 +201,9 @@ footer:
   sitemap:
     '博客':
       - '[近期](/)'
-      - '[分类](/categories)'
-      - '[标签](/tags)'
-      - '[归档](/archives)'
+      - '[分类](/categories/)'
+      - '[标签](/tags/)'
+      - '[归档](/archives/)'
     '项目':
       - '[开源库](https://github.com/duanyll)'
       - '[文档](/wiki/)'
@@ -213,7 +213,7 @@ footer:
       - '[NetUnion](https://netunion.org)'
       - '[开往](https://www.travellings.cn/go.html)'
     '更多':
-      - '[关于本站](/about)'
+      - '[关于本站](/about/)'
       - '[GitHub 源码](https://github.com/duanyll/duanyll.com-hexo)'
       - '[Dashboard](https://duanyll.cloudflareaccess.com)'
   content: | # 支持 Markdown 格式

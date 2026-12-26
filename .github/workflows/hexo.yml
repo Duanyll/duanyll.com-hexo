@@ -36,8 +36,10 @@ jobs:
       # placeholder in the page (pandoc/ipynb2md.js). List the pages that have one and fail.
       - name: Check notebook posts
         run: "! grep -rl 'class=\"cell-error\"' public"
-      - name: Normalize URLs
-        run: yarn normalize-slash
+      # Pages are written as foo/index.html (scripts/page-path.js). A foo.html would be
+      # linked as /foo, which GitHub Pages redirects to http:// behind Cloudflare.
+      - name: Check page paths
+        run: "! find public -name '*.html' ! -name index.html ! -name 404.html | grep ."
       - name: Deploy
         uses: peaceiris/actions-gh-pages@v4
         if: github.ref == 'refs/heads/master' && github.event_name == 'push'

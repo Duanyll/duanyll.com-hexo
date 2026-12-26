@@ -13,8 +13,7 @@
     "prepare": "husky",
     "clean-ali-oss": "node utils/clean-ali-oss.js",
     "make-pdf": "node utils/make-pdf.js",
-    "migrate-image": "node utils/migrate-image.js",
-    "normalize-slash": "node utils/normalize-slash.js"
+    "migrate-image": "node utils/migrate-image.js"
   },
   "hexo": {
     "version": "8.1.2"

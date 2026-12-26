@@ -3,6 +3,10 @@
 --   [文字](./2023-7-12-Python-CMake.md#标题)   ->  /2023/7/12/Python-CMake/#标题
 --   [文字](/source/wiki/pve/disk.md)           ->  /wiki/pve/disk/
 --   [文字](./2026-12-3-Distill-Layout.ipynb)   ->  /2026/12/3/Distill-Layout/
+--   [文字](./client#b1)                        ->  /wiki/nfs-logs/client/#b1
+--
+-- 页面地址都以斜杠结尾（scripts/page-path.js），没有扩展名的路径补上斜杠，
+-- 免得点过去先被 GitHub Pages 301 一次。
 --
 -- 相对路径要知道当前文件在哪，由元数据 source-path 给出（相对 source/ 的路径）。
 -- 给了元数据 site-url 时（出 PDF 用），结果再拼成完整网址。
@@ -42,6 +46,9 @@ local function rewrite(url)
     end
   end
   file = file:gsub('^/source', ''):gsub('%.md$', '/'):gsub('%.ipynb$', '/')
+  if file:find('^/') and not file:find('/$') and not file:find('%.[^/]*$') then
+    file = file .. '/'
+  end
   if anchor ~= '' then file = file .. '#' .. anchor end
   if file:sub(1, 1) == '/' then file = site_url .. file end
   return file
